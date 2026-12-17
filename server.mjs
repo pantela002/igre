@@ -40,8 +40,8 @@ export function createGameServer() {
     const file = files.get(['/', '/test', '/test/'].includes(path) ? '/index.html' : path);
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('Referrer-Policy', 'no-referrer');
-    const { address, port } = server.address();
-    res.setHeader('Content-Security-Policy', `default-src 'self'; connect-src 'self' ws://${address}:${port}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'`);
+    const host = /^[a-z0-9.:\[\]-]+$/i.test(req.headers.host ?? '') ? req.headers.host : 'localhost';
+    res.setHeader('Content-Security-Policy', `default-src 'self'; connect-src 'self' ws://${host} wss://${host}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'`);
     if (path === '/health') {
       res.setHeader('Content-Type', 'application/json');
       return res.end('{"status":"ok","game":"visoke-igre"}');
@@ -60,7 +60,8 @@ export function createGameServer() {
   sockets.on('error', error => console.error('Veza sa kontrolerima:', error.message));
   sockets.on('connection', (ws, req) => {
     ws.on('error', error => console.warn('Veza:', error.message));
-    if (req.headers.origin !== `http://${req.headers.host}`) return ws.close(4003, 'Origin');
+    const origin = req.headers.origin;
+    if (origin !== `http://${req.headers.host}` && origin !== `https://${req.headers.host}`) return ws.close(4003, 'Origin');
     const url = new URL(req.url, 'http://localhost');
     const code = /^\/signal\/room\/([A-Z]{4})$/.exec(url.pathname)?.[1];
     const role = url.searchParams.get('role');
@@ -162,13 +163,15 @@ function openGame(url) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Hosted mode (Railway and similar): the platform sets PORT and routes public traffic in.
+  const hosted = Boolean(process.env.PORT);
   const lan = process.argv.includes('--lan');
-  const host = lan ? lanAddress() : '127.0.0.1';
+  const host = hosted ? '0.0.0.0' : lan ? lanAddress() : '127.0.0.1';
   if (!host) {
     console.error('Poveži računar na lokalnu Wi-Fi mrežu ili pokreni Probaj.cmd za igru sa botovima.');
     process.exitCode = 1;
   } else {
-    const port = lan ? 3213 : 3212;
+    const port = hosted ? Number(process.env.PORT) : lan ? 3213 : 3212;
     const url = `http://${host}:${port}${process.argv.includes('--test') ? '/test' : '/'}`;
     const server = createGameServer();
     server.on('error', async error => {
