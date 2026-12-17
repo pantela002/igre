@@ -1,0 +1,59 @@
+VISOKE IGRE · lokalno izdanje
+
+Za Windows x64 raspakuj celu fasciklu. Prenosivi paket ne zahteva instalaciju,
+nalog, pristup internetu ili povezivanje sa tuđim serverom.
+
+PROBA NA JEDNOM RAČUNARU
+
+Otvori Probaj.cmd ili http://127.0.0.1:3212/test ako je proba već pokrenuta.
+Izaberi broj igrača (ti i botovi), pa jednu od 22 igre. Sa desne strane je
+kontroler. Pritisni SPREMAN/NA! i prati sliku na glavnom ekranu. Ponovi
+vraća istu igru na početak, a Izbor igara vraća katalog.
+
+Koristi miš, dodir ili tastaturu dok je kontroler u fokusu. WASD ili strelice
+pokreću džojstik. Razmak i X su prvo i drugo dugme, a brojevi 1–7 odgovori.
+Za Zmijice koristi strelice levo i desno. Za crtanje koristi papir na
+kontroleru. U igri Ko laže? asocijacije se izgovaraju naglas u društvu.
+Botovi služe za isprobavanje; ne učestvuju u razgovoru.
+
+IGRA SA TELEFONIMA
+
+1. Poveži računar i telefone na istu pouzdanu kućnu Wi-Fi mrežu. Pokreni
+   Pokreni.cmd. Ostavi taj prozor otvoren. Ako Windows zatraži pristup mreži,
+   koristi samo privatnu mrežu. Ne otvaraj port na internet.
+2. Na TV-u ili računaru koji prikazuje igru izaberi NAPRAVI SOBU.
+   Telefoni skeniraju QR ili otvaraju adresu ispod koda i unose četiri slova.
+   Adresa 127.0.0.1 važi samo na računaru, ne i na telefonima.
+3. Izaberi ime i izgled, zatim PRIDRUŽI SE! Telefon će zatražiti ceo ekran
+   ako pregledač to omogućava. U Kontrole možeš podesiti veličine, stranu
+   džojstika, fiksni centar, vibraciju i način aktivacije u lavirintu.
+4. Prvi telefon nosi krunu. TV i kapiten mogu menjati broj igara (1, 3, 5 ili
+   7), izbor igara i zvuk. Uključivanje svih igara ne menja trajanje partije.
+   Dugme Samo na telefonu bira jednu konkretnu igru. Nema ponavljanja unutar
+   partije; ako je izbor manji, igra se onoliko koliko je dostupno.
+5. U sobi ima mesta za 2–8 učesnika, uključujući botove. Ko laže? traži
+   najmanje tri. Timske igre raspoređuju ekipe točkom. U Posadi broda
+   četvrti član ekipe, kopilot, preuzima turbo.
+6. Na kraju igre kapiten može pauzirati odbrojavanje ili preći na sledeću
+   igru. Finale vredi dvostruko. Posle podijuma vrati se u sobu ili ponovi
+   partiju. Za kraj zatvori komandni prozor ili pritisni Ctrl+C.
+
+Na TV-u: F za ceo ekran, N za merenje FPS-a i mreže, B za dodavanje bota
+u sobi, Shift+B za uklanjanje. Drži aktivan tab sa glavnim ekranom: on
+izračunava igru 60 puta u sekundi. Stvarni broj prikazanih kadrova zavisi
+od ekrana, grafike, opterećenja i režima štednje energije.
+
+Igra koristi lokalni WebSocket server. Port 3212 je samo za računar,
+a 3213 je na privatnoj mrežnoj adresi koju Pokreni.cmd ispiše u prozoru.
+U slučaju prekida veze otvori isti tab. Kratko osvežavanje telefona
+crtača vraća crtež. Osvežavanje TV-a prekida trenutnu rundu.
+
+U glavnom pregledaču čuva se istorija odigranih pitanja i reči. Zbirka ima
+445 pitanja i 500 pojmova, plus 20 skica za botove. Proba ima zasebnu
+istoriju. Lokalno izdanje koristi priloženi TV kod, grafiku i stilove.
+Kontroler i lokalni server napravljeni su zasebno.
+
+Za rad iz izvornog koda: Node.js 20 ili noviji, npm ci, npm test.
+npm start pokreće lokalni server, npm run lan igru za privatnu mrežu.
+Licence za Node, Baloo 2 i ws su uz njihove fajlove, a za biblioteke
+za QR kod u fascikli licenses.

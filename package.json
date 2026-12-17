@@ -1,0 +1,16 @@
+{
+  "name": "visoke-igre-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "lan": "node server.mjs --lan --open",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "5.3.1",
+    "ws": "8.23.2"
+  }
+}
