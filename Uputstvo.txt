@@ -6,7 +6,7 @@ Probaj.cmd ili Pokreni.cmd. Za izvorni kod prati uputstvo na kraju.
 PROBA NA JEDNOM RAČUNARU
 
 Otvori Probaj.cmd ili http://127.0.0.1:3212/test ako je proba već pokrenuta.
-Izaberi broj igrača (ti i botovi), pa jednu od 22 igre. Sa desne strane je
+Izaberi broj igrača (ti i botovi), pa jednu od 27 igara. Sa desne strane je
 kontroler. Pritisni SPREMAN/NA! i prati sliku na glavnom ekranu. Ponovi
 vraća istu igru na početak, a Izbor igara vraća katalog.
 
@@ -46,8 +46,11 @@ od ekrana, grafike, opterećenja i režima štednje energije.
 
 CILJ I KOMANDE
 
- 1. Formule — tri kruga za najviše 120 sekundi. Prati strelice, drži drift
-    u krivinama i koristi turbo na pravcu. Žuta polja daju dodatni zalet.
+ 1. Formule — tri kruga za najviše 120 sekundi. Okreni telefon vodoravno.
+    Drži palac na strelici za pun gas ili povuci plavo dugme iz sredine
+    u željenom smeru na TV-u. Manji pomeraj daje manje gasa. Puštanjem
+    prekidaš gas. Drugim palcem drži DRIFT u krivini ili dodirni TURBO
+    na pravcu. Žuta polja daju dodatni zalet.
     Staze se smenjuju: Velika nagrada, Dve ukosnice, Šikana, Serpentina
     i Nadvožnjak. Na nadvožnjaku se vozila na različitim nivoima ne sudaraju.
  2. Brzi prst — u osam zadataka sačekaj traženi znak, boju, račun ili reč.
@@ -88,6 +91,25 @@ CILJ I KOMANDE
 22. Posada broda — pilot upravlja, topdžija cilja, mehaničar popravlja,
     a u četvoročlanoj posadi kopilot daje turbo. Uloge se menjaju na 25
     sekundi. Prvi tim koji tri puta onesposobi protivnički brod pobeđuje.
+23. Tačkice — tri puta gledaj TV po dve sekunde. Upiši broj pokretnih
+    tačkica (10–200) na telefonu u roku od 12 sekundi.
+24. Podeli liniju — u tri runde označi procenat ili razlomak od žutog
+    kraja linije, sleva ili zdesna. Povuci oznaku i potvrdi za 14 sekundi.
+    U obe igre procene najbliži dobija onoliko poena koliko ima igrača,
+    sledeći jedan manje itd. Jednaka greška daje isti broj poena. Potpuno
+    tačan odgovor donosi još 2 poena. Bez odgovora nema poena.
+25. Lov na krugove — džojstikom skupljaj zlatne krugove 35 sekundi.
+    Zalet koristi u pokretu. Svaki krug vredi jedan poen.
+26. Piksel pamćenje — na TV-u se na dve sekunde oboji 5, zatim 7 i na
+    kraju 10 polja mreže 5×5. Ponovi raspored na telefonu za 18 sekundi.
+    Dodirni ponovo za poništavanje. Svako pogođeno polje vredi poen.
+27. Signalna mreža — za 75 sekundi poveži brojeve 1–6 redom kroz sva
+    polja. Dodiruj ili prevlači vodoravno i uspravno. Ne prelazi crvene
+    zidove i ne koristi polje dvaput. Dodir ranijeg polja skraćuje put.
+    Najbrže rešenje pobeđuje. Ako niko ne završi, broje se pređeni koraci.
+
+Poeni iz rundi određuju plasman u mini-igri. Za ukupnu tabelu važi isto
+bodovanje po mestu kao u drugim solo igrama, uključujući duplo finale.
 
 Igra koristi lokalni WebSocket server. Port 3212 je samo za računar,
 a 3213 je na privatnoj mrežnoj adresi koju Pokreni.cmd ispiše u prozoru.

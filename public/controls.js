@@ -27,24 +27,38 @@ function stick(element, fixed, change, release, signal) {
   const base = element.querySelector('.base');
   const knob = base.querySelector('.knob');
   let x, y, radius, moved;
+  const aim = element.classList.contains('aim');
+  function resize() {
+    const max = aim ? 108 : Number(getComputedStyle(element).getPropertyValue('--diameter')) || 232;
+    const diameter = Math.max(1, Math.min(max, element.clientWidth - 14, element.clientHeight - (aim ? 30 : 14)));
+    base.style.width = base.style.height = `${diameter}px`;
+  }
+  resize();
+  const observer = new ResizeObserver(resize);
+  observer.observe(element);
+  signal.addEventListener('abort', () => observer.disconnect(), { once: true });
   function move(event) {
     const dx = (event.clientX - x) / radius;
     const dy = (event.clientY - y) / radius;
     const length = Math.hypot(dx, dy);
-    const scale = length <= .12 ? 0 : (Math.min(length, 1) - .12) / (.88 * length);
+    const scale = length <= .08 ? 0 : (Math.min(length, 1) - .08) / (.92 * length);
     knob.style.transform = `translate(${dx * scale * radius}px,${dy * scale * radius}px)`;
     moved ||= scale > 0;
-    change(dx * scale, dy * scale);
+    change(dx * scale, dy * scale, event.type === 'pointerdown');
   }
   return track(element, event => {
     const rect = element.getBoundingClientRect();
-    const half = base.getBoundingClientRect().width / 2;
+    const ring = base.getBoundingClientRect();
+    const half = ring.width / 2;
     const left = rect.left + element.clientLeft;
     const top = rect.top + element.clientTop;
-    radius = Math.max(1, half * .57);
+    radius = Math.max(1, half * .56);
     moved = false;
-    x = fixed ? left + element.clientWidth / 2 : clamp(event.clientX, left + half, left + element.clientWidth - half);
-    y = fixed ? top + element.clientHeight / 2 : clamp(event.clientY, top + half, top + element.clientHeight - half);
+    const cx = ring.left + half, cy = ring.top + ring.height / 2;
+    // Touching a direction on the visible ring must never recenter it under the finger.
+    const anchored = fixed || Math.hypot(event.clientX - cx, event.clientY - cy) <= half;
+    x = anchored ? cx : clamp(event.clientX, left + half, left + element.clientWidth - half);
+    y = anchored ? cy : clamp(event.clientY, top + half, top + element.clientHeight - half);
     base.style.left = `${x - left}px`;
     base.style.top = `${y - top}px`;
     base.classList.add('down');
@@ -56,18 +70,36 @@ function stick(element, fixed, change, release, signal) {
   }, signal);
 }
 
-const base = '<div class="base"><div class="knob"></div></div>';
+const arrows = `<svg class="arrows" viewBox="0 0 100 100" aria-hidden="true">
+  ${[0, 90, 180, 270].map(angle => `<path transform="rotate(${angle} 50 50)" d="M44 12 50 6 56 12"/>`).join('')}
+</svg>`;
+const base = `<div class="base">${arrows}<div class="knob"></div></div>`;
+const raceIcons = [
+  '<path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor"/>',
+  '<path d="M4 21c0-6 12-4 12-10 0-3-3-5-9-5m4-4L7 6l4 4M10 21c0-3 10-3 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+];
 
-export function pad(root, view, gen, prefs, send, latency, signal) {
+export function pad(root, view, gen, prefs, send, latency, signal, profile) {
+  const race = view.steering;
+  root.classList.toggle('with-stick', view.stick);
+  root.classList.toggle('with-actions', !!view.btns.length);
+  root.classList.toggle('racing', !!race);
   const split = !view.stick && view.btns[0].l.includes('LEVO');
+  const raceButton = i => `<svg viewBox="0 0 24 24" aria-hidden="true">${raceIcons[i]}</svg>
+    <strong>${i ? 'DRIFT' : 'TURBO'}</strong><small>${i ? 'Drži u krivini' : 'Dodirni'}</small>`;
   const buttons = view.btns.map((button, i) => `
     <button class="pbtn${button.aim ? ' aim' : ''}" style="--c:${button.c}" data-pad="${i}">
-      ${button.aim ? `<span class="al">${esc(button.l)}</span>${base}` : esc(button.l)}
+      ${button.aim ? `<span class="al">${esc(button.l)}</span>${base}` : race ? raceButton(i) : esc(button.l)}
     </button>`).join('');
-  root.innerHTML = `<div class="hud" id="hud">${esc(view.title || '')}</div>
-    ${view.stick ? `<div class="zone" aria-label="Džojstik">${base}<div class="zl">DŽOJSTIK</div></div>` : ''}
-    ${buttons ? `<div class="bs${!view.stick && view.btns.length === 1 ? ' solo' : ''}${split ? ' lr' : ''}">${buttons}</div>` : ''}
-    <div class="stat" id="stat" hidden></div>`;
+  root.innerHTML = `<header class="pad-head">
+      <b class="player-tag"><i></i>${esc(profile.name)}</b>
+      <div class="hud" id="hud">${esc(view.title || (race ? 'Formule' : ''))}</div>
+      <div class="stat" id="stat" hidden></div></header>
+    ${view.stick ? `<div class="steering">
+      <div class="zone" aria-label="${race ? 'Smer i gas' : 'Džojstik'}">${base}</div>
+      <div class="stick-label">${race ? 'SMER I GAS' : 'KRETANJE'}<span class="direction">Povuci palcem</span></div>
+    </div>` : ''}
+    ${buttons ? `<div class="bs${!view.stick && view.btns.length === 1 ? ' solo' : ''}${split ? ' lr' : ''}">${buttons}</div>` : ''}`;
   const session = crypto.getRandomValues(new Uint32Array(1))[0];
   const presses = [0, 0], aim = [0, 0, 0, 0], keys = new Set();
   const cancel = [];
@@ -82,6 +114,17 @@ export function pad(root, view, gen, prefs, send, latency, signal) {
   const schedule = () => { animation ??= requestAnimationFrame(transmit); };
   const controls = [...root.querySelectorAll('[data-pad]')];
   const stickBase = root.querySelector('.zone .base');
+  const direction = root.querySelector('.direction');
+  function steer(dx, dy, immediate) {
+    x = dx;
+    y = dy;
+    const power = Math.min(1, Math.hypot(x, y));
+    const angle = Math.round(Math.atan2(y, x) * 4 / Math.PI);
+    const label = power ? `${'→↘↓↙←↖↑↗'[(angle + 8) % 8]}  ${Math.round(power * 100)}%` : 'Povuci palcem';
+    if (direction.textContent !== label) direction.textContent = label;
+    if (immediate) transmit();
+    else schedule();
+  }
   function press(i, down, completed = true) {
     if (!controls[i] || !!(held & 1 << i) === down) return;
     if (down) held |= 1 << i;
@@ -91,14 +134,9 @@ export function pad(root, view, gen, prefs, send, latency, signal) {
     transmit();
   }
   if (view.stick) {
-    cancel.push(stick(root.querySelector('.zone'), prefs.fixed, (dx, dy) => {
-      x = dx;
-      y = dy;
-      schedule();
-    }, (completed, moved) => {
-      x = y = 0;
+    cancel.push(stick(root.querySelector('.zone'), prefs.fixed, steer, (completed, moved) => {
       if (completed && moved && view.fire && prefs.release) presses[0]++;
-      transmit();
+      steer(0, 0, true);
     }, signal));
   }
   controls.forEach((element, i) => {
@@ -132,7 +170,7 @@ export function pad(root, view, gen, prefs, send, latency, signal) {
       const distance = 55 / Math.max(1, Math.hypot(x, y));
       stickBase.classList.toggle('down', !!(x || y));
       stickBase.querySelector('.knob').style.transform = `translate(${distance * x}%,${distance * y}%)`;
-      transmit();
+      steer(x, y, true);
     }
   }
   function reset() {
@@ -141,6 +179,7 @@ export function pad(root, view, gen, prefs, send, latency, signal) {
     if (stickBase) {
       stickBase.classList.remove('down');
       stickBase.querySelector('.knob').style.transform = '';
+      direction.textContent = 'Povuci palcem';
     }
     controls.forEach(button => button.classList.remove('down'));
     x = y = held = 0;

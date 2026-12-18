@@ -1763,11 +1763,12 @@ var k = class {
           , n = this.team(1 - e).length;
         return t && n > t ? Math.min(3, n / t) : 1
     }
-    pad(e, t=!0, n=!1) {
+    pad(e, t=!0, n=!1, steering=false) {
         for (let r of this.ps)
             r.setView({
                 v: `pad`,
                 stick: t,
+                steering,
                 btns: e,
                 tint: n ? r.tcol : r.col
             })
@@ -3423,6 +3424,7 @@ var qt = 60
 }
 ;
 import { circuit, circuitCount, startingGrid, tangent } from './circuits.js';
+import { newGames } from './challenges.js';
 const $t = 9;
 var nn = class {
     constructor(e) {
@@ -3511,7 +3513,7 @@ var nn = class {
         }, {
             l: `DRIFT`,
             c: `#2e86ff`
-        }]);
+        }], true, false, true);
         const grid = startingGrid(this.pts, this.cars.length);
         l(this.cars).forEach((car, slot) => Object.assign(car, grid[slot]));
     }
@@ -6209,7 +6211,7 @@ var wn = 8, Tn = class extends k {
         this.teamScore(t)
     }
 }
-, Gn = `🕹️`, F = [{
+, Gn = `🕹️`, F = [...newGames(k, { text: e, box: n, circle: _, avatar: g, shuffle: l, clamp: u }), {
     id: `race`,
     name: `Formule`,
     emoji: `🏎️`,
@@ -6994,7 +6996,7 @@ function Lr(e) {
 var Rr = () => [`pick`, `wheel`, `intro`, `count`, `play`, `end`].includes(L);
 function zr(e, t) {
     let n = e.id === V;
-    if ([`choice`, `text`, `draw`, `clear`, `undo`, `fill`].includes(t.a))
+    if ([`choice`, `text`, `draw`, `clear`, `undo`, `fill`, `answer`, `route`].includes(t.a))
         L === `play` && G && K.includes(e) && t.gen === e.gen && Wr( () => G.act(e, t));
     else if (t.a === `ready`)
         L === `intro` && K.includes(e) && (e.ready = !0,
@@ -7153,14 +7155,14 @@ function Z(e) {
                 sub: `Gledaj u glavni ekran`,
                 emoji: `👀`
             });
-        [`quiz`, `draw`, `liar`].includes(W.id) || G.start()
+        W.startOnPlay || [`quiz`, `draw`, `liar`].includes(W.id) || G.start()
     }
     )))) {
         if (e === `play`) {
             for (let e of K)
                 e.clearPresses();
             D.music(W.music || `play`),
-            [`quiz`, `draw`, `liar`].includes(W.id) && Wr( () => G.start())
+            (W.startOnPlay || [`quiz`, `draw`, `liar`].includes(W.id)) && Wr( () => G.start())
         }
         if (e === `end`) {
             D.music(`off`),

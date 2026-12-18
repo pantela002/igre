@@ -3,13 +3,14 @@ import {
   newId, portrait, relay, storage
 } from './paint-4vwk3EW5.js';
 import { drawing, pad } from './controls.js';
+import { challengePad } from './challenge-pad.js';
 
 const app = document.getElementById('app');
 const panel = document.getElementById('panel');
 const net = document.getElementById('netbar');
 const params = new URLSearchParams(location.search);
 const testing = params.has('test') && window.parent !== window;
-const prefs = { fixed: false, swap: false, release: true, vibrate: true, stick: 1, buttons: 1,
+const prefs = { fixed: true, swap: false, release: true, vibrate: true, stick: 1, buttons: 1,
   ...storage.get('local', 'vi_controls') };
 const profile = testing ? { name: 'Ti', color: 1, avatar: 0 } :
   storage.get('local', 'vi_profile') ?? { name: '', color: 0, avatar: 0 };
@@ -195,6 +196,7 @@ function render(message) {
   events?.abort();
   events = new AbortController();
   view = message.view;
+  if (view.v === 'ready' || view.v === 'challenge') document.querySelector('.boom')?.remove();
   gen = message.gen;
   paper = null;
   if (panel.open) {
@@ -203,8 +205,9 @@ function render(message) {
   }
   document.documentElement.style.setProperty('--tint', view.tint ?? colors[profile.color]);
   app.className = view.v;
-  if (view.v === 'pad') pad(app, view, gen, prefs, send, () => lastLatency, events.signal);
+  if (view.v === 'pad') pad(app, view, gen, prefs, send, () => lastLatency, events.signal, profile);
   else if (view.v === 'draw') paper = drawing(app, view, act, events.signal);
+  else if (view.v === 'challenge') challengePad(app, view, act, events.signal);
   else app.innerHTML = pageContent();
   app.scrollTop = scroll;
   if (testing) {
