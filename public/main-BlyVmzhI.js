@@ -2023,7 +2023,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             e.setView({
                 v: `pad`,
                 stick: !0,
-                fire: !0,
+                turret: true,
                 tint: e.col,
                 btns: [{
                     l: `PUCAJ 💥`,
@@ -2108,7 +2108,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             e.x = Et + (n + .5) * A,
             e.y = Dt + (r + .5) * A,
             e.r = 25,
-            e.face = y(0, f)
+            e.face = y(0, f),
+            e.turret = e.face
         }
         ),
         this.bg = x(e => {
@@ -2142,6 +2143,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
                 a = Math.max(0, Math.cos(t - r.face)) * i,
                 r.walk += e * 10
             }
+            const aim = r.p.aim[0];
+            if (Math.hypot(aim.x, aim.y) > .1) r.turret = Math.atan2(aim.y, aim.x);
             if (r.vx = Math.cos(r.face) * 190 * a,
             r.vy = Math.sin(r.face) * 190 * a,
             r.x += r.vx * e,
@@ -2149,10 +2152,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             r.solid(this.wallsAt(r.x, r.y)),
             r.p.pressed(0) && r.cd <= 0 && !n && this.sh.filter(e => e.o === r && e.k !== `p`).length < 4) {
                 r.cd = .28;
-                let e = r.x + Math.cos(r.face) * 34
-                  , n = r.y + Math.sin(r.face) * 34
-                  , i = Math.cos(r.face)
-                  , a = Math.sin(r.face);
+                let i = Math.cos(r.turret), a = Math.sin(r.turret)
+                  , e = r.x + i * 34, n = r.y + a * 34;
                 this.wallsAt(e, n).some(r => t(e, n, r, 7)) && (e = r.x,
                 n = r.y);
                 let o = this.gun.get(r)
@@ -2288,6 +2289,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
                     t.fillRect(-20 + n * 12 + a.walk % 1 * 5, e * 18 - 4, 4, 8)
             }
             n(t, -20, -17, 40, 34, 9, a.p.col, 4),
+            t.rotate(a.turret - a.face),
             n(t, 4, -6, 32, 12, 4, r(a.p.col, -.2), 4),
             _(t, 0, 0, 13, r(a.p.col, .25), 4),
             t.restore(),
@@ -2910,25 +2912,11 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
     "Bajka i mašta": [`zmaj`, `vampir`, `duh`, `veštica`, `kralj`, `robot`, `vanzemaljac`, `jednorog`, `sirena`, `gusar`],
     Priroda: [`duga`, `vulkan`, `sneško`, `drvo`, `munja`, `mesec`, `kaktus`, `ostrvo`, `tornado`, `suncokret`]
 }
-  , Vt = {
-    "🌍 Geografija": [[`Koji je glavni grad Australije?`, `Kanbera`, `Sidnej`, `Melburn`, `Pert`], [`Najduža reka u Evropi je:`, `Volga`, `Dunav`, `Rajna`, `Dnjepar`], [`Glavni grad Kanade je:`, `Otava`, `Toronto`, `Vankuver`, `Montreal`], [`Glavni grad Turske je:`, `Ankara`, `Istanbul`, `Izmir`, `Antalija`], [`Koja je najmanja država na svetu?`, `Vatikan`, `Monako`, `San Marino`, `Malta`], [`Koji okean je najveći?`, `Tihi`, `Atlantski`, `Indijski`, `Severni ledeni`], [`U kojoj državi je Maču Pikču?`, `Peru`, `Meksiko`, `Čile`, `Bolivija`], [`Koje je najdublje jezero na svetu?`, `Bajkalsko`, `Viktorijino`, `Tanganjika`, `Ohridsko`], [`Koji moreuz razdvaja Evropu i Afriku?`, `Gibraltarski`, `Bosfor`, `Beringov`, `Lamanš`], [`Glavni grad Novog Zelanda je:`, `Velington`, `Okland`, `Krajstčerč`, `Kvinstaun`], [`Glavni grad Švajcarske (sedište vlade) je:`, `Bern`, `Cirih`, `Ženeva`, `Bazel`], [`Kojoj državi pripada Grenland?`, `Danskoj`, `Norveškoj`, `Kanadi`, `Islandu`], [`Koja afrička država ima najviše stanovnika?`, `Nigerija`, `Egipat`, `Etiopija`, `Južna Afrika`], [`Kroz koji grad protiče Temza?`, `London`, `Pariz`, `Dablin`, `Amsterdam`], [`U kojoj državi je vulkan Etna?`, `Italija`, `Grčka`, `Island`, `Španija`], [`Koji je najviši vrh Afrike?`, `Kilimandžaro`, `Kenija`, `Atlas`, `Elbrus`], [`Koji je glavni grad Maroka?`, `Rabat`, `Kazablanka`, `Marakeš`, `Fes`], [`Koja država ima najveću površinu?`, `Rusija`, `Kanada`, `Kina`, `SAD`], [`Na kom poluostrvu se nalazi Portugal?`, `Pirinejskom`, `Apeninskom`, `Balkanskom`, `Skandinavskom`], [`Koji grad leži na dva kontinenta?`, `Istanbul`, `Atina`, `Kairo`, `Moskva`]],
-    "🏛️ Istorija": [[`Koje godine je potonuo Titanik?`, `1912.`, `1905.`, `1920.`, `1898.`], [`Koje godine je pao Berlinski zid?`, `1989.`, `1991.`, `1985.`, `1979.`], [`Ko je prvi kročio na Mesec?`, `Nil Armstrong`, `Baz Oldrin`, `Jurij Gagarin`, `Majkl Kolins`], [`Ko je bio prvi čovek u svemiru?`, `Jurij Gagarin`, `Nil Armstrong`, `Džon Glen`, `Alan Šepard`], [`Koje godine je počeo Prvi svetski rat?`, `1914.`, `1912.`, `1918.`, `1939.`], [`Koje godine je počela Francuska revolucija?`, `1789.`, `1776.`, `1804.`, `1848.`], [`U kojoj bici je Napoleon konačno poražen 1815?`, `Kod Vaterloa`, `Kod Austerlica`, `Kod Borodina`, `Kod Trafalgara`], [`Koji car je 313. proglasio Milanski edikt sa Licinijem?`, `Konstantin Veliki`, `Dioklecijan`, `Neron`, `Trajan`], [`Ko je bio prvi predsednik SAD?`, `Džordž Vašington`, `Abraham Linkoln`, `Tomas Džeferson`, `Džon Adams`], [`Koji narod je izgradio Maču Pikču?`, `Inke`, `Maje`, `Asteci`, `Olmeci`], [`Ko je izumeo štampariju sa pokretnim slovima u Evropi?`, `Johan Gutenberg`, `Martin Luter`, `Galileo Galilej`, `Isak Njutn`], [`Koje godine je Kolumbo stigao u Ameriku?`, `1492.`, `1453.`, `1519.`, `1607.`], [`Ko je vodio Prvi srpski ustanak?`, `Karađorđe`, `Miloš Obrenović`, `Vuk Karadžić`, `Hajduk Veljko`], [`Koji car je doneo zakonik 1349. godine?`, `Dušan`, `Uroš`, `Lazar`, `Stefan Nemanja`], [`Koji grad je 1453. pao pod Osmanlije?`, `Konstantinopolj`, `Beograd`, `Atina`, `Solun`], [`Koji grad je uništila erupcija Vezuva 79. godine?`, `Pompeja`, `Kartagina`, `Troja`, `Sparta`], [`Na koji grad je bačena prva atomska bomba?`, `Hirošima`, `Nagasaki`, `Tokio`, `Osaka`]],
-    "🔬 Nauka i priroda": [[`Koja planeta je najveća u Sunčevom sistemu?`, `Jupiter`, `Saturn`, `Neptun`, `Zemlja`], [`Koliko srca ima hobotnica?`, `3`, `1`, `2`, `8`], [`Koji hemijski simbol ima zlato?`, `Au`, `Ag`, `Zl`, `Go`], [`Koliko kostiju ima odrastao čovek?`, `206`, `186`, `226`, `306`], [`Koji gas biljke uzimaju za fotosintezu?`, `Ugljen-dioksid`, `Kiseonik`, `Azot`, `Vodonik`], [`Koji je najveći organ čoveka?`, `Koža`, `Jetra`, `Pluća`, `Mozak`], [`Koji vitamin koža stvara uz pomoć sunca?`, `D`, `C`, `A`, `B12`], [`Koji metal je tečan na sobnoj temperaturi?`, `Živa`, `Olovo`, `Kalaj`, `Cink`], [`Kog gasa ima najviše u vazduhu?`, `Azota`, `Kiseonika`, `Argona`, `Ugljen-dioksida`], [`Koja planeta je najbliža Suncu?`, `Merkur`, `Venera`, `Mars`, `Zemlja`], [`Koji hemijski element ima atomski broj 1?`, `Vodonik`, `Helijum`, `Kiseonik`, `Ugljenik`], [`Ko je formulisao opštu teoriju relativnosti?`, `Albert Ajnštajn`, `Isak Njutn`, `Nils Bor`, `Maks Plank`], [`Ko je otkrio penicilin?`, `Aleksandar Fleming`, `Luj Paster`, `Robert Koh`, `Marija Kiri`], [`Koja jedinica meri električni otpor?`, `Om`, `Volt`, `Amper`, `Vat`], [`Koliko hromozoma ima ljudska telesna ćelija?`, `46`, `23`, `48`, `44`], [`Koja životinja je najveća na svetu?`, `Plavi kit`, `Afrički slon`, `Ajkula kit`, `Žirafa`], [`Koji sisar može aktivno da leti?`, `Slepi miš`, `Leteća veverica`, `Lemur`, `Kuna`], [`Koji je najtvrđi prirodni mineral?`, `Dijamant`, `Kvarc`, `Topaz`, `Rubin`], [`Koliko iznosi broj pi na pet decimala?`, `3,14159`, `3,14519`, `3,14951`, `3,14195`], [`Šta proučava ornitologija?`, `Ptice`, `Insekte`, `Ribe`, `Gljive`], [`Koji organ proizvodi insulin?`, `Pankreas`, `Jetra`, `Slezina`, `Bubreg`], [`Kako se zove galaksija u kojoj živimo?`, `Mlečni put`, `Andromeda`, `Sombrero`, `Vrtlog`]],
-    "📚 Književnost i jezik": [[`Ko je napisao roman „Na Drini ćuprija“?`, `Ivo Andrić`, `Meša Selimović`, `Branko Ćopić`, `Miloš Crnjanski`], [`Ko je napisao „Derviš i smrt“?`, `Meša Selimović`, `Ivo Andrić`, `Danilo Kiš`, `Dobrica Ćosić`], [`Ko je napisao „Romea i Juliju“?`, `Vilijam Šekspir`, `Čarls Dikens`, `Molijer`, `Gete`], [`Ko je napisao „Zločin i kaznu“?`, `Dostojevski`, `Tolstoj`, `Čehov`, `Gogolj`], [`Ko je napisao „Rat i mir“?`, `Tolstoj`, `Dostojevski`, `Puškin`, `Turgenjev`], [`Ko je napisao „Don Kihota“?`, `Migel de Servantes`, `Garsija Lorka`, `Markes`, `Borhes`], [`Ko je autor romana „1984“?`, `Džordž Orvel`, `Oldos Haksli`, `Rej Bredberi`, `H. Dž. Vels`], [`Kome se pripisuju „Ilijada“ i „Odiseja“?`, `Homeru`, `Sofoklu`, `Vergiliju`, `Platonu`], [`Ko je napisao „Gorski vijenac“?`, `Njegoš`, `Vuk Karadžić`, `Laza Kostić`, `Jovan Dučić`], [`Ko je napisao „Malog princa“?`, `Sent Egziperi`, `Žil Vern`, `Viktor Igo`, `Alber Kami`], [`Ko je napisao „Seobe“?`, `Miloš Crnjanski`, `Ivo Andrić`, `Milorad Pavić`, `Bora Stanković`], [`Ko je napisao „Hazarski rečnik“?`, `Milorad Pavić`, `Danilo Kiš`, `Borislav Pekić`, `Meša Selimović`], [`Ko je stvorio lik Šerloka Holmsa?`, `Artur Konan Dojl`, `Agata Kristi`, `Edgar Alan Po`, `Žorž Simenon`], [`Koje godine je Ivo Andrić dobio Nobelovu nagradu?`, `1961.`, `1951.`, `1971.`, `1975.`], [`Koji jezik se najviše govori u Brazilu?`, `Portugalski`, `Španski`, `Italijanski`, `Francuski`], [`Koliko slova ima srpska azbuka?`, `30`, `28`, `32`, `26`]],
-    "🎨 Umetnost i mitologija": [[`Ko je naslikao „Mona Lizu“?`, `Leonardo da Vinči`, `Mikelanđelo`, `Rafael`, `Van Gog`], [`Ko je naslikao „Zvezdanu noć“?`, `Vinsent van Gog`, `Klod Mone`, `Pablo Pikaso`, `Pol Gogen`], [`Ko je naslikao „Gerniku“?`, `Pablo Pikaso`, `Salvador Dali`, `Huan Miro`, `Fransisko Goja`], [`Ko je oslikao svod Sikstinske kapele?`, `Mikelanđelo`, `Leonardo da Vinči`, `Rafael`, `Botičeli`], [`U kom muzeju je „Mona Liza“?`, `Luvr`, `Prado`, `Ufici`, `Ermitaž`], [`Ko je naslikao „Seobu Srba“?`, `Paja Jovanović`, `Uroš Predić`, `Nadežda Petrović`, `Sava Šumanović`], [`Ko je vrhovni bog grčke mitologije?`, `Zevs`, `Posejdon`, `Had`, `Apolon`], [`Ko je grčki bog mora?`, `Posejdon`, `Ares`, `Hermes`, `Hefest`], [`Koji nordijski bog nosi čekić?`, `Tor`, `Odin`, `Loki`, `Baldur`], [`Koji arhitekta je projektovao Sagradu Familiju?`, `Antoni Gaudi`, `Le Korbizje`, `Gistav Ajfel`, `Frenk Geri`], [`Kom pokretu pripada Salvador Dali?`, `Nadrealizmu`, `Kubizmu`, `Impresionizmu`, `Baroku`], [`Gde se nalazi manastir Hilandar?`, `Na Svetoj gori`, `Na Meteorima`, `Na Olimpu`, `Na Krfu`], [`Koji filozof je bio učitelj Aleksandra Velikog?`, `Aristotel`, `Sokrat`, `Platon`, `Pitagora`]],
-    "🎬 Muzika i film": [[`Ko je pevao u grupi Queen?`, `Fredi Merkjuri`, `Mik Džeger`, `Elton Džon`, `Dejvid Bouvi`], [`Ko je režirao film „Titanik“?`, `Džejms Kameron`, `Stiven Spilberg`, `Ridli Skot`, `Martin Skorseze`], [`Ko je režirao film „Podzemlje“?`, `Emir Kusturica`, `Goran Paskaljević`, `Srđan Dragojević`, `Dušan Makavejev`], [`U kom gradu se dodeljuje Zlatna palma?`, `Kan`, `Venecija`, `Berlin`, `Pariz`], [`Ko je komponovao „Četiri godišnja doba“?`, `Antonio Vivaldi`, `Johan Sebastijan Bah`, `Mocart`, `Betoven`], [`Ko je komponovao „Labudovo jezero“?`, `Čajkovski`, `Šopen`, `Verdi`, `Štraus`], [`Koliko dirki ima klasičan klavir?`, `88`, `76`, `92`, `64`], [`Iz kog grada potiču Bitlsi?`, `Liverpul`, `London`, `Mančester`, `Birmingem`], [`Koji kompozitor je pred kraj života bio gluv?`, `Betoven`, `Mocart`, `Hajdn`, `List`], [`Ko je režirao film „Psiho“ iz 1960?`, `Alfred Hičkok`, `Stenli Kjubrik`, `Orson Vels`, `Bili Vajlder`], [`Ko je komponovao operu „Aida“?`, `Đuzepe Verdi`, `Đakomo Pučini`, `Rihard Vagner`, `Rosini`], [`Ko glumi glavnu ulogu u filmu „Forest Gamp“?`, `Tom Henks`, `Bred Pit`, `Robert de Niro`, `Kevin Kostner`], [`Koliko žica ima violina?`, `4`, `5`, `6`, `3`]],
-    "🏅 Sport": [[`Koja država je osvojila fudbalski Mundijal 2022?`, `Argentina`, `Francuska`, `Hrvatska`, `Brazil`], [`Koliko prstenova ima olimpijski simbol?`, `5`, `4`, `6`, `7`], [`Gde su održane prve moderne Olimpijske igre 1896?`, `Atina`, `Pariz`, `London`, `Rim`], [`U kom gradu su održane Zimske olimpijske igre 1984?`, `Sarajevo`, `Beograd`, `Oslo`, `Insbruk`], [`Koliko polja ima šahovska tabla?`, `64`, `81`, `49`, `100`], [`Na kojoj podlozi se igra Rolan Garos?`, `Šljaka`, `Trava`, `Beton`, `Tepih`], [`Kolika je dužina maratona (približno)?`, `42,2 km`, `40 km`, `38,5 km`, `45 km`], [`Koji reprezentativni tim je osvojio najviše fudbalskih Mundijala?`, `Brazil`, `Nemačka`, `Italija`, `Argentina`], [`Koliko igrača jednog tima je na terenu u odbojci?`, `6`, `5`, `7`, `8`], [`Iz koje zemlje potiče džudo?`, `Japan`, `Kina`, `Koreja`, `Tajland`]],
-    "💡 Razno": [[`Koja je valuta Japana?`, `Jen`, `Juan`, `Von`, `Dolar`], [`Šta meri Rihterova skala?`, `Jačinu zemljotresa`, `Brzinu vetra`, `Temperaturu`, `Pritisak`], [`Koliko bita ima jedan bajt?`, `8`, `4`, `16`, `10`], [`Šta znači skraćenica „www“?`, `World Wide Web`, `World Web Wide`, `Wide World Web`, `Web World Wide`], [`Ko je rođen u Smiljanu 1856?`, `Nikola Tesla`, `Mihajlo Pupin`, `Milutin Milanković`, `Jovan Cvijić`], [`Koji rimski broj označava 50?`, `L`, `C`, `D`, `X`], [`U kom gradu je sedište Ujedinjenih nacija?`, `Njujork`, `Ženeva`, `Vašington`, `Brisel`], [`Ko dodeljuje Nobelovu nagradu za mir?`, `Norveški komitet`, `Švedska akademija`, `Ujedinjene nacije`, `Švajcarski savet`], [`Koji začin je najskuplji po gramu?`, `Šafran`, `Vanila`, `Kardamom`, `Biber`], [`Koliko karata ima standardni špil bez džokera?`, `52`, `54`, `48`, `56`], [`Koji svetski kanal spaja Sredozemno i Crveno more?`, `Suecki`, `Panamski`, `Kilski`, `Korintski`], [`Koliko sekundi ima jedan sat?`, `3600`, `6000`, `2400`, `3200`], [`Šta je hijeroglif?`, `Pismo starog Egipta`, `Grčki hram`, `Rimski novac`, `Majanski kalendar`], [`Ko je osnovao psihoanalizu?`, `Sigmund Frojd`, `Karl Jung`, `Ivan Pavlov`, `Alfred Adler`]]
-}
   , testing = location.pathname === '/test' || location.pathname === '/test/'
   , Ht = new Set(testing ? [] : re.get('local', 'vi_seen') ?? []);
 const response = await fetch('/sr.json');
 if (!response.ok) throw Error(`Ne mogu da učitam zbirku pitanja: ${response.status}`);
 const bank = await response.json();
-for (const item of bank.questions) {
-    const category = Object.keys(Vt).find(name => name.endsWith(' ' + item.category));
-    Vt[category].push([item.prompt, item.correct, ...item.wrong]);
-}
 for (const item of bank.words) (Bt[item.category] ??= []).push(item.word);
 
 function Ut(pool, key, offered = []) {
@@ -2956,7 +2944,7 @@ var Wt = (t, n, r) => {
     constructor(...e) {
         super(...e),
         b(this, `hideTimer`, !0),
-        b(this, `cats`, l(Object.keys(Vt))),
+        b(this, `asked`, []),
         b(this, `cat`, ``),
         b(this, `rounds`, 8),
         b(this, `n`, 0),
@@ -2980,12 +2968,13 @@ var Wt = (t, n, r) => {
         this.phase = `q`,
         this.pt = 15,
         this.ans.clear(),
-        this.gain.clear(),
-        this.cat = this.cats[(this.n - 1) % this.cats.length];
-        let e = Ut(Vt[this.cat], e => `q` + e[0]);
-        this.q = e[0],
-        this.opts = l(e.slice(1)),
-        this.ok = this.opts.indexOf(e[1]);
+        this.gain.clear();
+        const item = Ut(bank.questions, q => `q` + q.prompt, this.asked);
+        this.asked.push(item);
+        this.cat = item.category;
+        this.q = item.prompt;
+        this.opts = l([item.correct, ...item.wrong]);
+        this.ok = this.opts.indexOf(item.correct);
         for (let e of this.ps)
             e.setView({
                 v: `choice`,
@@ -3036,7 +3025,7 @@ var Wt = (t, n, r) => {
         Wt(t, this.t, `#3b6fd6`),
         e(t, `${this.cat} · ${this.n}/${this.rounds}`, 800, 60, 38, `#ffd93d`),
         n(t, 120, 110, 1360, 190, 36, `#fff`, 8),
-        d(t, this.q, 800, 205, 54, 1280, `#241a45`, !1),
+        d(t, this.q, 800, 205, this.q.length > 70 ? 44 : 54, 1280, `#241a45`, !1),
         this.phase === `q` && ve(t, 250, 325, 1100, 24, Math.max(0, this.pt / 15), this.pt < 4 ? `#ff4757` : `#2ed573`);
         let r = [`#ff4757`, `#2e86ff`, `#ffb300`, `#27ae60`]
           , i = [`▲`, `◆`, `●`, `■`];
@@ -3425,6 +3414,8 @@ var qt = 60
 ;
 import { circuit, circuitCount, startingGrid, tangent } from './circuits.js';
 import { newGames } from './challenges.js';
+import { arenaGames } from './arenas.js';
+const gameArt = { text: e, box: n, circle: _, avatar: g, shuffle: l, clamp: u, tiles: _e, teams: C };
 const $t = 9;
 var nn = class {
     constructor(e) {
@@ -6211,7 +6202,7 @@ var wn = 8, Tn = class extends k {
         this.teamScore(t)
     }
 }
-, Gn = `🕹️`, F = [...newGames(k, { text: e, box: n, circle: _, avatar: g, shuffle: l, clamp: u }), {
+, Gn = `🕹️`, F = [...arenaGames(k, gameArt), ...newGames(k, gameArt), {
     id: `race`,
     name: `Formule`,
     emoji: `🏎️`,
@@ -6243,7 +6234,7 @@ var wn = 8, Tn = class extends k {
     limit: 150,
     color: `#c9804a`,
     desc: `Meci se odbijaju od zidova – mogu da pogode i tebe! Tri runde.`,
-    keys: [[Gn, `Vožnja`], [`💥`, `Dugme ili pusti džojstik`]],
+    keys: [[Gn, `Vožnja levo`], [`🎯`, `Nišani desno`], [`💥`, `Pucaj samo na dodir`]],
     make: e => new Ot(e)
 }, {
     id: `sumo`,
@@ -6293,13 +6284,13 @@ var wn = 8, Tn = class extends k {
     make: e => new zt(e)
 }, {
     id: `quiz`,
-    name: `Kviz`,
+    name: `Trivia`,
     emoji: `🧠`,
     team: !1,
     min: 2,
     limit: 240,
     color: `#2e86ff`,
-    desc: `Osam pitanja iz opšte kulture. Što brže tačno odgovoriš, više poena dobijaš.`,
+    desc: `Osam lakih pitanja iz opšteg znanja. Brži tačan odgovor donosi više poena.`,
     keys: [[`📱`, `Biraj odgovor na telefonu`]],
     music: `tense`,
     make: e => new Gt(e)
@@ -6996,7 +6987,7 @@ function Lr(e) {
 var Rr = () => [`pick`, `wheel`, `intro`, `count`, `play`, `end`].includes(L);
 function zr(e, t) {
     let n = e.id === V;
-    if ([`choice`, `text`, `draw`, `clear`, `undo`, `fill`, `answer`, `route`].includes(t.a))
+    if ([`choice`, `text`, `draw`, `clear`, `undo`, `fill`, `answer`, `route`, `clock`].includes(t.a))
         L === `play` && G && K.includes(e) && t.gen === e.gen && Wr( () => G.act(e, t));
     else if (t.a === `ready`)
         L === `intro` && K.includes(e) && (e.ready = !0,

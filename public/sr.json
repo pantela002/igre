@@ -3,9 +3,569 @@
   "language": "sr-Latn",
   "questions": [
     {
-      "id": "q-geo01",
+      "id": "trivia-1",
       "category": "Geografija",
-      "difficulty": 1,
+      "prompt": "Najduža reka u Evropi je:",
+      "correct": "Volga",
+      "wrong": [
+        "Dunav",
+        "Rajna",
+        "Dnjepar"
+      ]
+    },
+    {
+      "id": "trivia-2",
+      "category": "Geografija",
+      "prompt": "Glavni grad Turske je:",
+      "correct": "Ankara",
+      "wrong": [
+        "Istanbul",
+        "Izmir",
+        "Antalija"
+      ]
+    },
+    {
+      "id": "trivia-3",
+      "category": "Geografija",
+      "prompt": "Koja je najmanja država na svetu?",
+      "correct": "Vatikan",
+      "wrong": [
+        "Monako",
+        "San Marino",
+        "Malta"
+      ]
+    },
+    {
+      "id": "trivia-4",
+      "category": "Geografija",
+      "prompt": "Koji okean je najveći?",
+      "correct": "Tihi",
+      "wrong": [
+        "Atlantski",
+        "Indijski",
+        "Severni ledeni"
+      ]
+    },
+    {
+      "id": "trivia-5",
+      "category": "Geografija",
+      "prompt": "Kroz koji grad protiče Temza?",
+      "correct": "London",
+      "wrong": [
+        "Pariz",
+        "Dablin",
+        "Amsterdam"
+      ]
+    },
+    {
+      "id": "trivia-6",
+      "category": "Geografija",
+      "prompt": "Koja država ima najveću površinu?",
+      "correct": "Rusija",
+      "wrong": [
+        "Kanada",
+        "Kina",
+        "SAD"
+      ]
+    },
+    {
+      "id": "trivia-7",
+      "category": "Istorija",
+      "prompt": "Ko je prvi kročio na Mesec?",
+      "correct": "Nil Armstrong",
+      "wrong": [
+        "Baz Oldrin",
+        "Jurij Gagarin",
+        "Majkl Kolins"
+      ]
+    },
+    {
+      "id": "trivia-8",
+      "category": "Istorija",
+      "prompt": "Ko je bio prvi čovek u svemiru?",
+      "correct": "Jurij Gagarin",
+      "wrong": [
+        "Nil Armstrong",
+        "Džon Glen",
+        "Alan Šepard"
+      ]
+    },
+    {
+      "id": "trivia-9",
+      "category": "Istorija",
+      "prompt": "Koje godine je počeo Prvi svetski rat?",
+      "correct": "1914.",
+      "wrong": [
+        "1912.",
+        "1918.",
+        "1939."
+      ]
+    },
+    {
+      "id": "trivia-10",
+      "category": "Istorija",
+      "prompt": "Ko je bio prvi predsednik SAD?",
+      "correct": "Džordž Vašington",
+      "wrong": [
+        "Abraham Linkoln",
+        "Tomas Džeferson",
+        "Džon Adams"
+      ]
+    },
+    {
+      "id": "trivia-11",
+      "category": "Istorija",
+      "prompt": "Ko je vodio Prvi srpski ustanak?",
+      "correct": "Karađorđe",
+      "wrong": [
+        "Miloš Obrenović",
+        "Vuk Karadžić",
+        "Hajduk Veljko"
+      ]
+    },
+    {
+      "id": "trivia-12",
+      "category": "Istorija",
+      "prompt": "Na koji grad je bačena prva atomska bomba?",
+      "correct": "Hirošima",
+      "wrong": [
+        "Nagasaki",
+        "Tokio",
+        "Osaka"
+      ]
+    },
+    {
+      "id": "trivia-13",
+      "category": "Nauka i priroda",
+      "prompt": "Koja planeta je najveća u Sunčevom sistemu?",
+      "correct": "Jupiter",
+      "wrong": [
+        "Saturn",
+        "Neptun",
+        "Zemlja"
+      ]
+    },
+    {
+      "id": "trivia-14",
+      "category": "Nauka i priroda",
+      "prompt": "Koji hemijski simbol ima zlato?",
+      "correct": "Au",
+      "wrong": [
+        "Ag",
+        "Zl",
+        "Go"
+      ]
+    },
+    {
+      "id": "trivia-15",
+      "category": "Nauka i priroda",
+      "prompt": "Koji gas biljke uzimaju za fotosintezu?",
+      "correct": "Ugljen-dioksid",
+      "wrong": [
+        "Kiseonik",
+        "Azot",
+        "Vodonik"
+      ]
+    },
+    {
+      "id": "trivia-16",
+      "category": "Nauka i priroda",
+      "prompt": "Koji je najveći organ čoveka?",
+      "correct": "Koža",
+      "wrong": [
+        "Jetra",
+        "Pluća",
+        "Mozak"
+      ]
+    },
+    {
+      "id": "trivia-17",
+      "category": "Nauka i priroda",
+      "prompt": "Koji vitamin koža stvara uz pomoć sunca?",
+      "correct": "D",
+      "wrong": [
+        "C",
+        "A",
+        "B12"
+      ]
+    },
+    {
+      "id": "trivia-18",
+      "category": "Nauka i priroda",
+      "prompt": "Kog gasa ima najviše u vazduhu?",
+      "correct": "Azota",
+      "wrong": [
+        "Kiseonika",
+        "Argona",
+        "Ugljen-dioksida"
+      ]
+    },
+    {
+      "id": "trivia-19",
+      "category": "Nauka i priroda",
+      "prompt": "Koja planeta je najbliža Suncu?",
+      "correct": "Merkur",
+      "wrong": [
+        "Venera",
+        "Mars",
+        "Zemlja"
+      ]
+    },
+    {
+      "id": "trivia-20",
+      "category": "Nauka i priroda",
+      "prompt": "Ko je formulisao opštu teoriju relativnosti?",
+      "correct": "Albert Ajnštajn",
+      "wrong": [
+        "Isak Njutn",
+        "Nils Bor",
+        "Maks Plank"
+      ]
+    },
+    {
+      "id": "trivia-21",
+      "category": "Nauka i priroda",
+      "prompt": "Koja životinja je najveća na svetu?",
+      "correct": "Plavi kit",
+      "wrong": [
+        "Afrički slon",
+        "Ajkula kit",
+        "Žirafa"
+      ]
+    },
+    {
+      "id": "trivia-22",
+      "category": "Nauka i priroda",
+      "prompt": "Koji je najtvrđi prirodni mineral?",
+      "correct": "Dijamant",
+      "wrong": [
+        "Kvarc",
+        "Topaz",
+        "Rubin"
+      ]
+    },
+    {
+      "id": "trivia-23",
+      "category": "Nauka i priroda",
+      "prompt": "Kako se zove galaksija u kojoj živimo?",
+      "correct": "Mlečni put",
+      "wrong": [
+        "Andromeda",
+        "Sombrero",
+        "Vrtlog"
+      ]
+    },
+    {
+      "id": "trivia-24",
+      "category": "Književnost i jezik",
+      "prompt": "Ko je napisao roman „Na Drini ćuprija“?",
+      "correct": "Ivo Andrić",
+      "wrong": [
+        "Meša Selimović",
+        "Branko Ćopić",
+        "Miloš Crnjanski"
+      ]
+    },
+    {
+      "id": "trivia-25",
+      "category": "Književnost i jezik",
+      "prompt": "Ko je napisao „Romea i Juliju“?",
+      "correct": "Vilijam Šekspir",
+      "wrong": [
+        "Čarls Dikens",
+        "Molijer",
+        "Gete"
+      ]
+    },
+    {
+      "id": "trivia-26",
+      "category": "Književnost i jezik",
+      "prompt": "Ko je napisao „Don Kihota“?",
+      "correct": "Migel de Servantes",
+      "wrong": [
+        "Garsija Lorka",
+        "Markes",
+        "Borhes"
+      ]
+    },
+    {
+      "id": "trivia-27",
+      "category": "Književnost i jezik",
+      "prompt": "Ko je napisao „Malog princa“?",
+      "correct": "Sent Egziperi",
+      "wrong": [
+        "Žil Vern",
+        "Viktor Igo",
+        "Alber Kami"
+      ]
+    },
+    {
+      "id": "trivia-28",
+      "category": "Književnost i jezik",
+      "prompt": "Koji jezik se najviše govori u Brazilu?",
+      "correct": "Portugalski",
+      "wrong": [
+        "Španski",
+        "Italijanski",
+        "Francuski"
+      ]
+    },
+    {
+      "id": "trivia-29",
+      "category": "Književnost i jezik",
+      "prompt": "Koliko slova ima srpska azbuka?",
+      "correct": "30",
+      "wrong": [
+        "28",
+        "32",
+        "26"
+      ]
+    },
+    {
+      "id": "trivia-30",
+      "category": "Umetnost i mitologija",
+      "prompt": "Ko je naslikao „Mona Lizu“?",
+      "correct": "Leonardo da Vinči",
+      "wrong": [
+        "Mikelanđelo",
+        "Rafael",
+        "Van Gog"
+      ]
+    },
+    {
+      "id": "trivia-31",
+      "category": "Umetnost i mitologija",
+      "prompt": "U kom muzeju je „Mona Liza“?",
+      "correct": "Luvr",
+      "wrong": [
+        "Prado",
+        "Ufici",
+        "Ermitaž"
+      ]
+    },
+    {
+      "id": "trivia-32",
+      "category": "Umetnost i mitologija",
+      "prompt": "Ko je vrhovni bog grčke mitologije?",
+      "correct": "Zevs",
+      "wrong": [
+        "Posejdon",
+        "Had",
+        "Apolon"
+      ]
+    },
+    {
+      "id": "trivia-33",
+      "category": "Umetnost i mitologija",
+      "prompt": "Ko je grčki bog mora?",
+      "correct": "Posejdon",
+      "wrong": [
+        "Ares",
+        "Hermes",
+        "Hefest"
+      ]
+    },
+    {
+      "id": "trivia-34",
+      "category": "Umetnost i mitologija",
+      "prompt": "Koji nordijski bog nosi čekić?",
+      "correct": "Tor",
+      "wrong": [
+        "Odin",
+        "Loki",
+        "Baldur"
+      ]
+    },
+    {
+      "id": "trivia-35",
+      "category": "Muzika i film",
+      "prompt": "Ko je pevao u grupi Queen?",
+      "correct": "Fredi Merkjuri",
+      "wrong": [
+        "Mik Džeger",
+        "Elton Džon",
+        "Dejvid Bouvi"
+      ]
+    },
+    {
+      "id": "trivia-36",
+      "category": "Muzika i film",
+      "prompt": "Koji kompozitor je pred kraj života bio gluv?",
+      "correct": "Betoven",
+      "wrong": [
+        "Mocart",
+        "Hajdn",
+        "List"
+      ]
+    },
+    {
+      "id": "trivia-37",
+      "category": "Muzika i film",
+      "prompt": "Koliko žica ima violina?",
+      "correct": "4",
+      "wrong": [
+        "5",
+        "6",
+        "3"
+      ]
+    },
+    {
+      "id": "trivia-38",
+      "category": "Sport",
+      "prompt": "Koja država je osvojila fudbalski Mundijal 2022?",
+      "correct": "Argentina",
+      "wrong": [
+        "Francuska",
+        "Hrvatska",
+        "Brazil"
+      ]
+    },
+    {
+      "id": "trivia-39",
+      "category": "Sport",
+      "prompt": "Koliko prstenova ima olimpijski simbol?",
+      "correct": "5",
+      "wrong": [
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "trivia-40",
+      "category": "Sport",
+      "prompt": "Koliko polja ima šahovska tabla?",
+      "correct": "64",
+      "wrong": [
+        "81",
+        "49",
+        "100"
+      ]
+    },
+    {
+      "id": "trivia-41",
+      "category": "Sport",
+      "prompt": "Na kojoj podlozi se igra Rolan Garos?",
+      "correct": "Šljaka",
+      "wrong": [
+        "Trava",
+        "Beton",
+        "Tepih"
+      ]
+    },
+    {
+      "id": "trivia-42",
+      "category": "Sport",
+      "prompt": "Koliko igrača jednog tima je na terenu u odbojci?",
+      "correct": "6",
+      "wrong": [
+        "5",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "trivia-43",
+      "category": "Sport",
+      "prompt": "Iz koje zemlje potiče džudo?",
+      "correct": "Japan",
+      "wrong": [
+        "Kina",
+        "Koreja",
+        "Tajland"
+      ]
+    },
+    {
+      "id": "trivia-44",
+      "category": "Razno",
+      "prompt": "Koja je valuta Japana?",
+      "correct": "Jen",
+      "wrong": [
+        "Juan",
+        "Von",
+        "Dolar"
+      ]
+    },
+    {
+      "id": "trivia-45",
+      "category": "Razno",
+      "prompt": "Šta meri Rihterova skala?",
+      "correct": "Jačinu zemljotresa",
+      "wrong": [
+        "Brzinu vetra",
+        "Temperaturu",
+        "Pritisak"
+      ]
+    },
+    {
+      "id": "trivia-46",
+      "category": "Razno",
+      "prompt": "Koliko bita ima jedan bajt?",
+      "correct": "8",
+      "wrong": [
+        "4",
+        "16",
+        "10"
+      ]
+    },
+    {
+      "id": "trivia-47",
+      "category": "Razno",
+      "prompt": "Šta znači skraćenica „www“?",
+      "correct": "World Wide Web",
+      "wrong": [
+        "World Web Wide",
+        "Wide World Web",
+        "Web World Wide"
+      ]
+    },
+    {
+      "id": "trivia-48",
+      "category": "Razno",
+      "prompt": "Ko je rođen u Smiljanu 1856?",
+      "correct": "Nikola Tesla",
+      "wrong": [
+        "Mihajlo Pupin",
+        "Milutin Milanković",
+        "Jovan Cvijić"
+      ]
+    },
+    {
+      "id": "trivia-49",
+      "category": "Razno",
+      "prompt": "Koji rimski broj označava 50?",
+      "correct": "L",
+      "wrong": [
+        "C",
+        "D",
+        "X"
+      ]
+    },
+    {
+      "id": "trivia-50",
+      "category": "Razno",
+      "prompt": "Koliko karata ima standardni špil bez džokera?",
+      "correct": "52",
+      "wrong": [
+        "54",
+        "48",
+        "56"
+      ]
+    },
+    {
+      "id": "trivia-51",
+      "category": "Razno",
+      "prompt": "Koliko sekundi ima jedan sat?",
+      "correct": "3600",
+      "wrong": [
+        "6000",
+        "2400",
+        "3200"
+      ]
+    },
+    {
+      "id": "trivia-52",
+      "category": "Geografija",
       "prompt": "U kom gradu se Sava uliva u Dunav?",
       "correct": "Beograd",
       "wrong": [
@@ -15,9 +575,8 @@
       ]
     },
     {
-      "id": "q-geo02",
+      "id": "trivia-53",
       "category": "Geografija",
-      "difficulty": 1,
       "prompt": "Na kojoj reci leži Niš?",
       "correct": "Nišava",
       "wrong": [
@@ -27,69 +586,8 @@
       ]
     },
     {
-      "id": "q-geo03",
+      "id": "trivia-54",
       "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "U koji grad putuješ da obiđeš Šumarice i jezero Bubanj?",
-      "correct": "Kragujevac",
-      "wrong": [
-        "Valjevo",
-        "Sombor",
-        "Zaječar"
-      ]
-    },
-    {
-      "id": "q-geo04",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "Koja planina razdvaja Novi Sad i Rumu?",
-      "correct": "Fruška gora",
-      "wrong": [
-        "Tara",
-        "Rtanj",
-        "Golija"
-      ]
-    },
-    {
-      "id": "q-geo05",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Šta od navedenog pripada Banatu?",
-      "correct": "Vršac",
-      "wrong": [
-        "Senta",
-        "Sremska Mitrovica",
-        "Apatin"
-      ]
-    },
-    {
-      "id": "q-geo06",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Kod kog mesta se spajaju Zapadna i Južna Morava?",
-      "correct": "Stalać",
-      "wrong": [
-        "Požega",
-        "Titel",
-        "Kladovo"
-      ]
-    },
-    {
-      "id": "q-geo07",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "Koje jezero je odmah pored Subotice?",
-      "correct": "Palićko",
-      "wrong": [
-        "Vlasinsko",
-        "Perućačko",
-        "Zavojsko"
-      ]
-    },
-    {
-      "id": "q-geo08",
-      "category": "Geografija",
-      "difficulty": 1,
       "prompt": "Kojom rekom prolazi granica Srbije i Rumunije u Đerdapu?",
       "correct": "Dunav",
       "wrong": [
@@ -99,45 +597,8 @@
       ]
     },
     {
-      "id": "q-geo09",
+      "id": "trivia-55",
       "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Na kojoj planini je vidikovac Banjska stena?",
-      "correct": "Tara",
-      "wrong": [
-        "Avala",
-        "Kosmaj",
-        "Jastrebac"
-      ]
-    },
-    {
-      "id": "q-geo10",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koji od ovih gradova leži na obalama Đetinje?",
-      "correct": "Užice",
-      "wrong": [
-        "Zrenjanin",
-        "Kruševac",
-        "Smederevo"
-      ]
-    },
-    {
-      "id": "q-geo11",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Iz kog jezera ističe reka Crni Drim?",
-      "correct": "Ohridsko",
-      "wrong": [
-        "Skadarsko",
-        "Dojransko",
-        "Prespansko"
-      ]
-    },
-    {
-      "id": "q-geo12",
-      "category": "Geografija",
-      "difficulty": 1,
       "prompt": "Koji grad deli reka Miljacka?",
       "correct": "Sarajevo",
       "wrong": [
@@ -147,129 +608,8 @@
       ]
     },
     {
-      "id": "q-geo13",
+      "id": "trivia-56",
       "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koja reka protiče ispod Starog mosta u Mostaru?",
-      "correct": "Neretva",
-      "wrong": [
-        "Bosna",
-        "Vrbas",
-        "Una"
-      ]
-    },
-    {
-      "id": "q-geo14",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "U koje more se uliva italijanska reka Pad (Po)?",
-      "correct": "Jadransko",
-      "wrong": [
-        "Baltičko",
-        "Crno",
-        "Severno"
-      ]
-    },
-    {
-      "id": "q-geo15",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koju reku pratiš kroz Keln na putu ka Severnom moru?",
-      "correct": "Rajnu",
-      "wrong": [
-        "Senu",
-        "Dnjepar",
-        "Vislu"
-      ]
-    },
-    {
-      "id": "q-geo16",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koje vodopade dele Zambija i Zimbabve?",
-      "correct": "Viktorijine",
-      "wrong": [
-        "Nijagarine",
-        "Iguasu",
-        "Rajnske"
-      ]
-    },
-    {
-      "id": "q-geo17",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "Koje ostrvo se nalazi južno od Indije?",
-      "correct": "Šri Lanka",
-      "wrong": [
-        "Kipar",
-        "Tasmanija",
-        "Sicilija"
-      ]
-    },
-    {
-      "id": "q-geo18",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koja država okružuje Lesoto sa svih strana?",
-      "correct": "Južna Afrika",
-      "wrong": [
-        "Kenija",
-        "Angola",
-        "Tanzanija"
-      ]
-    },
-    {
-      "id": "q-geo19",
-      "category": "Geografija",
-      "difficulty": 3,
-      "prompt": "Koja reka pravi veliku unutrašnju deltu u Bocvani?",
-      "correct": "Okavango",
-      "wrong": [
-        "Zambezi",
-        "Kongo",
-        "Niger"
-      ]
-    },
-    {
-      "id": "q-geo20",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koje more zapljuskuje obale Letonije?",
-      "correct": "Baltičko",
-      "wrong": [
-        "Crno",
-        "Severno",
-        "Jonsko"
-      ]
-    },
-    {
-      "id": "q-geo21",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "U kojoj zemlji se nalazi drevni grad Petra?",
-      "correct": "Jordan",
-      "wrong": [
-        "Japan",
-        "Meksiko",
-        "Grčka"
-      ]
-    },
-    {
-      "id": "q-geo22",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "U kom gradu se nalazi muzej Prado?",
-      "correct": "Madrid",
-      "wrong": [
-        "Lisabon",
-        "Barselona",
-        "Sevilja"
-      ]
-    },
-    {
-      "id": "q-geo23",
-      "category": "Geografija",
-      "difficulty": 1,
       "prompt": "U kojoj državi se nalazi istorijski grad Kjoto?",
       "correct": "Japan",
       "wrong": [
@@ -279,21 +619,8 @@
       ]
     },
     {
-      "id": "q-geo24",
+      "id": "trivia-57",
       "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koju državu preseca kanal koji povezuje dva okeana?",
-      "correct": "Panamu",
-      "wrong": [
-        "Kubu",
-        "Jamajku",
-        "Haiti"
-      ]
-    },
-    {
-      "id": "q-geo25",
-      "category": "Geografija",
-      "difficulty": 1,
       "prompt": "Koja pustinja pokriva veliki deo severne Afrike?",
       "correct": "Sahara",
       "wrong": [
@@ -303,165 +630,8 @@
       ]
     },
     {
-      "id": "q-geo26",
+      "id": "trivia-58",
       "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "U kojoj državi se nalazi vulkan Popokatepetl?",
-      "correct": "Meksiko",
-      "wrong": [
-        "Filipini",
-        "Italija",
-        "Indonezija"
-      ]
-    },
-    {
-      "id": "q-geo27",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "Na kom kontinentu je pustinja Atakama?",
-      "correct": "Južna Amerika",
-      "wrong": [
-        "Azija",
-        "Afrika",
-        "Australija"
-      ]
-    },
-    {
-      "id": "q-geo28",
-      "category": "Geografija",
-      "difficulty": 3,
-      "prompt": "Koje ostrvo pripada i Bruneju i Maleziji i Indoneziji?",
-      "correct": "Borneo",
-      "wrong": [
-        "Sumatra",
-        "Java",
-        "Bali"
-      ]
-    },
-    {
-      "id": "q-geo29",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koji od ovih gradova je najbliži Rtu dobre nade?",
-      "correct": "Kejptaun",
-      "wrong": [
-        "Durban",
-        "Pretorija",
-        "Johanezburg"
-      ]
-    },
-    {
-      "id": "q-geo30",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koja dva mora povezuje Bosfor?",
-      "correct": "Crno i Mramorno",
-      "wrong": [
-        "Crveno i Arabijsko",
-        "Jonsko i Jadransko",
-        "Baltičko i Severno"
-      ]
-    },
-    {
-      "id": "q-geo31",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "Na obali kog okeana je Lima, glavni grad Perua?",
-      "correct": "Tihog",
-      "wrong": [
-        "Atlantskog",
-        "Indijskog",
-        "Severnog ledenog"
-      ]
-    },
-    {
-      "id": "q-geo32",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "U kojoj evropskoj prestonici je četvrt Alfama?",
-      "correct": "Lisabon",
-      "wrong": [
-        "Rim",
-        "Atina",
-        "Beč"
-      ]
-    },
-    {
-      "id": "q-geo33",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koja država ima prestonicu po imenu Ulan Bator?",
-      "correct": "Mongolija",
-      "wrong": [
-        "Nepal",
-        "Butan",
-        "Kazahstan"
-      ]
-    },
-    {
-      "id": "q-geo34",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Kroz koju zemlju teče reka Soča pre ulaska u Italiju?",
-      "correct": "Sloveniju",
-      "wrong": [
-        "Hrvatsku",
-        "Austriju",
-        "Švajcarsku"
-      ]
-    },
-    {
-      "id": "q-geo35",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Ako si u Talinu, u kojoj si baltičkoj državi?",
-      "correct": "Estonija",
-      "wrong": [
-        "Letonija",
-        "Litvanija",
-        "Danska"
-      ]
-    },
-    {
-      "id": "q-geo36",
-      "category": "Geografija",
-      "difficulty": 1,
-      "prompt": "Koji planinski venac odvaja Španiju od Francuske?",
-      "correct": "Pirineji",
-      "wrong": [
-        "Karpati",
-        "Apenini",
-        "Dinaridi"
-      ]
-    },
-    {
-      "id": "q-geo37",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Na granici koje dve zemlje se nalazi jezero Titikaka?",
-      "correct": "Peru i Bolivija",
-      "wrong": [
-        "Peru i Ekvador",
-        "Čile i Argentina",
-        "Brazil i Paragvaj"
-      ]
-    },
-    {
-      "id": "q-geo38",
-      "category": "Geografija",
-      "difficulty": 2,
-      "prompt": "Koji američki grad se nalazi na ušću Hadsona?",
-      "correct": "Njujork",
-      "wrong": [
-        "Los Anđeles",
-        "Boston",
-        "Čikago"
-      ]
-    },
-    {
-      "id": "q-geo39",
-      "category": "Geografija",
-      "difficulty": 1,
       "prompt": "Kako se zove zamišljena linija na 0° geografske širine?",
       "correct": "Ekvator",
       "wrong": [
@@ -471,21 +641,8 @@
       ]
     },
     {
-      "id": "q-geo40",
-      "category": "Geografija",
-      "difficulty": 3,
-      "prompt": "Šta spajaju izohipse na geografskoj karti?",
-      "correct": "Tačke iste visine",
-      "wrong": [
-        "Tačke iste toplote",
-        "Tačke istog pritiska",
-        "Tačke iste starosti"
-      ]
-    },
-    {
-      "id": "q-ist01",
+      "id": "trivia-59",
       "category": "Istorija",
-      "difficulty": 1,
       "prompt": "Koju dinastiju je osnovao veliki župan Stefan Nemanja?",
       "correct": "Nemanjiće",
       "wrong": [
@@ -495,117 +652,8 @@
       ]
     },
     {
-      "id": "q-ist02",
+      "id": "trivia-60",
       "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "U kom gradu je Stefan Dušan krunisan za cara 1346?",
-      "correct": "Skoplje",
-      "wrong": [
-        "Prizren",
-        "Kruševac",
-        "Smederevo"
-      ]
-    },
-    {
-      "id": "q-ist03",
-      "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Koji grad je knez Lazar izabrao za svoju prestonicu?",
-      "correct": "Kruševac",
-      "wrong": [
-        "Niš",
-        "Subotica",
-        "Sombor"
-      ]
-    },
-    {
-      "id": "q-ist04",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Ko je podigao Smederevsku tvrđavu u 15. veku?",
-      "correct": "Đurađ Branković",
-      "wrong": [
-        "Stefan Prvovenčani",
-        "Knez Mihailo",
-        "Despot Stefan"
-      ]
-    },
-    {
-      "id": "q-ist05",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Kako se zvao prvi ustav Kneževine Srbije iz 1835. godine?",
-      "correct": "Sretenjski",
-      "wrong": [
-        "Namesnički",
-        "Vidovdanski",
-        "Oktroisani"
-      ]
-    },
-    {
-      "id": "q-ist06",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koji grad je 1841. postao prestonica Kneževine Srbije?",
-      "correct": "Beograd",
-      "wrong": [
-        "Loznica",
-        "Užice",
-        "Jagodina"
-      ]
-    },
-    {
-      "id": "q-ist07",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "U kom gradu je osnovana Matica srpska?",
-      "correct": "Pešta",
-      "wrong": [
-        "Novi Sad",
-        "Temišvar",
-        "Beograd"
-      ]
-    },
-    {
-      "id": "q-ist08",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koja dva grada je povezala prva pruga u Kraljevini Srbiji?",
-      "correct": "Beograd i Niš",
-      "wrong": [
-        "Niš i Leskovac",
-        "Šabac i Valjevo",
-        "Kraljevo i Čačak"
-      ]
-    },
-    {
-      "id": "q-ist09",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Čija je zadužbina manastir Manasija?",
-      "correct": "Stefana Lazarevića",
-      "wrong": [
-        "Miloša Obrenovića",
-        "Petra I",
-        "Kralja Uroša I"
-      ]
-    },
-    {
-      "id": "q-ist10",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koji kongres je 1878. priznao nezavisnost Srbije?",
-      "correct": "Berlinski",
-      "wrong": [
-        "Bečki",
-        "Pariski",
-        "Ljubljanski"
-      ]
-    },
-    {
-      "id": "q-ist11",
-      "category": "Istorija",
-      "difficulty": 1,
       "prompt": "Kako se zovu znaci slikovnog pisma na staroegipatskim hramovima?",
       "correct": "Hijeroglifi",
       "wrong": [
@@ -615,33 +663,8 @@
       ]
     },
     {
-      "id": "q-ist12",
+      "id": "trivia-61",
       "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koji narod je osnovao Kartaginu?",
-      "correct": "Feničani",
-      "wrong": [
-        "Vikinzi",
-        "Kelti",
-        "Inke"
-      ]
-    },
-    {
-      "id": "q-ist13",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koja se antička oblast prostirala između Tigra i Eufrata?",
-      "correct": "Mesopotamija",
-      "wrong": [
-        "Galija",
-        "Trakija",
-        "Numidija"
-      ]
-    },
-    {
-      "id": "q-ist14",
-      "category": "Istorija",
-      "difficulty": 1,
       "prompt": "Koji grad je prema legendi osnovao Romul?",
       "correct": "Rim",
       "wrong": [
@@ -651,21 +674,8 @@
       ]
     },
     {
-      "id": "q-ist15",
+      "id": "trivia-62",
       "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koji rimski car je rođen u antičkom Naisu?",
-      "correct": "Konstantin Veliki",
-      "wrong": [
-        "Avgust",
-        "Neron",
-        "Hadrijan"
-      ]
-    },
-    {
-      "id": "q-ist16",
-      "category": "Istorija",
-      "difficulty": 2,
       "prompt": "Kako se danas zove grad nekada poznat kao Konstantinopolj?",
       "correct": "Istanbul",
       "wrong": [
@@ -675,57 +685,8 @@
       ]
     },
     {
-      "id": "q-ist17",
+      "id": "trivia-63",
       "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Kojim su pismom Sumeri pisali na glinenim pločicama?",
-      "correct": "Klinastim",
-      "wrong": [
-        "Runama",
-        "Latinicom",
-        "Ćirilicom"
-      ]
-    },
-    {
-      "id": "q-ist18",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koji vulkan je 79. godine zatrpao Pompeju?",
-      "correct": "Vezuv",
-      "wrong": [
-        "Etna",
-        "Stromboli",
-        "Hekla"
-      ]
-    },
-    {
-      "id": "q-ist19",
-      "category": "Istorija",
-      "difficulty": 3,
-      "prompt": "Ko je pomogao da se dešifruju hijeroglifi sa kamena iz Rozete?",
-      "correct": "Žan-Fransoa Šampolion",
-      "wrong": [
-        "Luj Paster",
-        "Blez Paskal",
-        "Rene Dekart"
-      ]
-    },
-    {
-      "id": "q-ist20",
-      "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Koji grad je bio središte Mletačke republike?",
-      "correct": "Venecija",
-      "wrong": [
-        "Firenca",
-        "Đenova",
-        "Milano"
-      ]
-    },
-    {
-      "id": "q-ist21",
-      "category": "Istorija",
-      "difficulty": 1,
       "prompt": "Koje doba evropske istorije dolazi između starog i novog veka?",
       "correct": "Srednji vek",
       "wrong": [
@@ -735,117 +696,8 @@
       ]
     },
     {
-      "id": "q-ist22",
+      "id": "trivia-64",
       "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Kako se zvao srednjovekovni savez trgovačkih gradova severa Evrope?",
-      "correct": "Hanza",
-      "wrong": [
-        "Liga naroda",
-        "Antanta",
-        "Komonvelt"
-      ]
-    },
-    {
-      "id": "q-ist23",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koji engleski kralj je 1215. prihvatio Veliku povelju sloboda?",
-      "correct": "Jovan bez Zemlje",
-      "wrong": [
-        "Henri VIII",
-        "Vilijam I",
-        "Ričard III"
-      ]
-    },
-    {
-      "id": "q-ist24",
-      "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Šta je u srednjem veku bio esnaf?",
-      "correct": "Udruženje zanatlija",
-      "wrong": [
-        "Vrsta novca",
-        "Dvorska titula",
-        "Merna jedinica"
-      ]
-    },
-    {
-      "id": "q-ist25",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Ko je morskim putem oko Afrike stigao do Indije 1498?",
-      "correct": "Vasko da Gama",
-      "wrong": [
-        "Marko Polo",
-        "Džejms Kuk",
-        "Amerigo Vespuči"
-      ]
-    },
-    {
-      "id": "q-ist26",
-      "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Kako se zvala mreža trgovačkih puteva od Kine do Mediterana?",
-      "correct": "Put svile",
-      "wrong": [
-        "Jantarni put",
-        "Put soli",
-        "Kraljevski put"
-      ]
-    },
-    {
-      "id": "q-ist27",
-      "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Koja vladarka je dala ime viktorijanskom dobu?",
-      "correct": "Kraljica Viktorija",
-      "wrong": [
-        "Marija Terezija",
-        "Elizabeta I",
-        "Katarina Velika"
-      ]
-    },
-    {
-      "id": "q-ist28",
-      "category": "Istorija",
-      "difficulty": 3,
-      "prompt": "Ko je dovršio prvo putovanje oko sveta posle Magelanove smrti?",
-      "correct": "Huan S. Elkano",
-      "wrong": [
-        "Kristifor Kolumbo",
-        "Abel Tasman",
-        "Frensis Drejk"
-      ]
-    },
-    {
-      "id": "q-ist29",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Čiji je raskošni dvor bio Versaj u vreme Luja XIV?",
-      "correct": "Francuskog kralja",
-      "wrong": [
-        "Ruskog cara",
-        "Španskog kralja",
-        "Osmanskog sultana"
-      ]
-    },
-    {
-      "id": "q-ist30",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koje godine je održana prva svetska izložba u Londonu?",
-      "correct": "1851.",
-      "wrong": [
-        "1751.",
-        "1901.",
-        "1951."
-      ]
-    },
-    {
-      "id": "q-ist31",
-      "category": "Istorija",
-      "difficulty": 1,
       "prompt": "Koje prevozno sredstvo su 1903. proslavila braća Rajt?",
       "correct": "Avion",
       "wrong": [
@@ -855,33 +707,8 @@
       ]
     },
     {
-      "id": "q-ist32",
+      "id": "trivia-65",
       "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Kako se zvao prvi veštački satelit Zemlje?",
-      "correct": "Sputnjik 1",
-      "wrong": [
-        "Vostok 1",
-        "Apolo 8",
-        "Vojadžer 2"
-      ]
-    },
-    {
-      "id": "q-ist33",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koja žena je prva letela u svemir?",
-      "correct": "Valentina Tereškova",
-      "wrong": [
-        "Sali Rajd",
-        "Mej Džemison",
-        "Svetlana Savicka"
-      ]
-    },
-    {
-      "id": "q-ist34",
-      "category": "Istorija",
-      "difficulty": 1,
       "prompt": "U kom gradu je 1989. pao zid koji je delio grad na dva dela?",
       "correct": "Berlinu",
       "wrong": [
@@ -891,45 +718,8 @@
       ]
     },
     {
-      "id": "q-ist35",
+      "id": "trivia-66",
       "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Ko je prvi stigao do Južnog pola sa svojom ekipom 1911?",
-      "correct": "Rual Amundsen",
-      "wrong": [
-        "Robert Skot",
-        "Marko Polo",
-        "Vasko da Gama"
-      ]
-    },
-    {
-      "id": "q-ist36",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Gde je 1945. potpisana Povelja Ujedinjenih nacija?",
-      "correct": "San Francisko",
-      "wrong": [
-        "Ženeva",
-        "Njujork",
-        "Pariz"
-      ]
-    },
-    {
-      "id": "q-ist37",
-      "category": "Istorija",
-      "difficulty": 1,
-      "prompt": "Koje godine su se pojavile prve novčanice i kovanice evra?",
-      "correct": "2002.",
-      "wrong": [
-        "1990.",
-        "1999.",
-        "2012."
-      ]
-    },
-    {
-      "id": "q-ist38",
-      "category": "Istorija",
-      "difficulty": 1,
       "prompt": "Koju je revoluciju obeležila široka primena parne mašine?",
       "correct": "Industrijsku",
       "wrong": [
@@ -939,9 +729,8 @@
       ]
     },
     {
-      "id": "q-ist39",
+      "id": "trivia-67",
       "category": "Istorija",
-      "difficulty": 2,
       "prompt": "Po kome je nazvana nagrada za mir koja se dodeljuje u Oslu?",
       "correct": "Alfredu Nobelu",
       "wrong": [
@@ -951,21 +740,8 @@
       ]
     },
     {
-      "id": "q-ist40",
-      "category": "Istorija",
-      "difficulty": 2,
-      "prompt": "Koja žena je prva dobila Nobelovu nagradu, 1903. godine?",
-      "correct": "Marija Kiri",
-      "wrong": [
-        "Ada Lavlejs",
-        "Rozalind Frenklin",
-        "Lize Majtner"
-      ]
-    },
-    {
-      "id": "q-nau01",
+      "id": "trivia-68",
       "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Koji deo biljke uglavnom upija vodu iz zemlje?",
       "correct": "Koren",
       "wrong": [
@@ -975,9 +751,8 @@
       ]
     },
     {
-      "id": "q-nau02",
+      "id": "trivia-69",
       "category": "Nauka i priroda",
-      "difficulty": 2,
       "prompt": "Kako se zove zeleni pigment u listovima biljaka?",
       "correct": "Hlorofil",
       "wrong": [
@@ -987,21 +762,8 @@
       ]
     },
     {
-      "id": "q-nau03",
+      "id": "trivia-70",
       "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Od koje životinje dobijamo kašmir?",
-      "correct": "Koze",
-      "wrong": [
-        "Lame",
-        "Kunića",
-        "Konja"
-      ]
-    },
-    {
-      "id": "q-nau04",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Koja životinja koristi eholokaciju dok leti noću?",
       "correct": "Slepi miš",
       "wrong": [
@@ -1011,21 +773,8 @@
       ]
     },
     {
-      "id": "q-nau05",
+      "id": "trivia-71",
       "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koja od ovih životinja ima tri srca?",
-      "correct": "Hobotnica",
-      "wrong": [
-        "Delfin",
-        "Morski konjić",
-        "Kornjača"
-      ]
-    },
-    {
-      "id": "q-nau06",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Koja životinja prolazi kroz stadijum punoglavca?",
       "correct": "Žaba",
       "wrong": [
@@ -1035,9 +784,8 @@
       ]
     },
     {
-      "id": "q-nau07",
+      "id": "trivia-72",
       "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Koja od ovih životinja je torbar?",
       "correct": "Koala",
       "wrong": [
@@ -1047,33 +795,8 @@
       ]
     },
     {
-      "id": "q-nau08",
+      "id": "trivia-73",
       "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koja ptica može da leti unazad duže od nekoliko trenutaka?",
-      "correct": "Kolibri",
-      "wrong": [
-        "Orao",
-        "Roda",
-        "Galeb"
-      ]
-    },
-    {
-      "id": "q-nau09",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Kako se zove nauka koja proučava ptice?",
-      "correct": "Ornitologija",
-      "wrong": [
-        "Entomologija",
-        "Botanika",
-        "Geologija"
-      ]
-    },
-    {
-      "id": "q-nau10",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Šta štiti mozak u ljudskom telu od udaraca spolja?",
       "correct": "Lobanja",
       "wrong": [
@@ -1083,33 +806,8 @@
       ]
     },
     {
-      "id": "q-nau11",
+      "id": "trivia-74",
       "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Kako se zove najmanja kost u ljudskom telu?",
-      "correct": "Uzengija",
-      "wrong": [
-        "Čekić",
-        "Nakovanj",
-        "Čašica"
-      ]
-    },
-    {
-      "id": "q-nau12",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Koji mišić razdvaja grudnu i trbušnu duplju?",
-      "correct": "Dijafragma",
-      "wrong": [
-        "Biceps",
-        "Triceps",
-        "List"
-      ]
-    },
-    {
-      "id": "q-nau13",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
       "prompt": "Koje čulo je, uz ravnotežu, povezano s unutrašnjim uhom?",
       "correct": "Sluh",
       "wrong": [
@@ -1119,9 +817,8 @@
       ]
     },
     {
-      "id": "q-nau14",
+      "id": "trivia-75",
       "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Šta je gleđ na ljudskom zubu?",
       "correct": "Zaštitni sloj",
       "wrong": [
@@ -1131,9 +828,8 @@
       ]
     },
     {
-      "id": "q-nau15",
+      "id": "trivia-76",
       "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Koja grupa životinja ima šest nogu u odraslom dobu?",
       "correct": "Insekti",
       "wrong": [
@@ -1143,9 +839,8 @@
       ]
     },
     {
-      "id": "q-nau16",
+      "id": "trivia-77",
       "category": "Nauka i priroda",
-      "difficulty": 2,
       "prompt": "Koje drvo ima plod koji se zove žir?",
       "correct": "Hrast",
       "wrong": [
@@ -1155,9 +850,8 @@
       ]
     },
     {
-      "id": "q-nau17",
+      "id": "trivia-78",
       "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "U koju grupu životinja spada kit?",
       "correct": "Sisari",
       "wrong": [
@@ -1167,177 +861,8 @@
       ]
     },
     {
-      "id": "q-nau18",
+      "id": "trivia-79",
       "category": "Nauka i priroda",
-      "difficulty": 3,
-      "prompt": "Koji mineral ima tvrdoću 1 na Mosovoj skali?",
-      "correct": "Talk",
-      "wrong": [
-        "Gips",
-        "Kvarc",
-        "Topaz"
-      ]
-    },
-    {
-      "id": "q-nau19",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Koja pojava nastaje kad se vodena para pretvori u kapi?",
-      "correct": "Kondenzacija",
-      "wrong": [
-        "Isparavanje",
-        "Topljenje",
-        "Sublimacija"
-      ]
-    },
-    {
-      "id": "q-nau20",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koja stena nastaje preobražajem krečnjaka?",
-      "correct": "Mermer",
-      "wrong": [
-        "Granit",
-        "Bazalt",
-        "Peščar"
-      ]
-    },
-    {
-      "id": "q-nau21",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Čime meteorolozi mere vazdušni pritisak?",
-      "correct": "Barometrom",
-      "wrong": [
-        "Ampermetrom",
-        "Termometrom",
-        "Brzinomerom"
-      ]
-    },
-    {
-      "id": "q-nau22",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Šta u fizici merimo teslama?",
-      "correct": "Magnetnu indukciju",
-      "wrong": [
-        "Napon",
-        "Pritisak",
-        "Snagu"
-      ]
-    },
-    {
-      "id": "q-nau23",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koju fizičku veličinu merimo u hercima?",
-      "correct": "Frekvenciju",
-      "wrong": [
-        "Temperaturu",
-        "Masu",
-        "Dužinu"
-      ]
-    },
-    {
-      "id": "q-nau24",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Kako zovemo skretanje svetlosti pri kosom ulasku u vodu?",
-      "correct": "Prelamanje",
-      "wrong": [
-        "Magnetizacija",
-        "Trenje",
-        "Isparavanje"
-      ]
-    },
-    {
-      "id": "q-nau25",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Koja vrsta talasa ne može da se širi kroz vakuum?",
-      "correct": "Zvučni",
-      "wrong": [
-        "Radio-talasi",
-        "Mikrotalasi",
-        "Svetlosni"
-      ]
-    },
-    {
-      "id": "q-nau26",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koja boja vidljive svetlosti ima najdužu talasnu dužinu?",
-      "correct": "Crvena",
-      "wrong": [
-        "Zelena",
-        "Plava",
-        "Ljubičasta"
-      ]
-    },
-    {
-      "id": "q-nau27",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Od čega se uglavnom sastoji grafit u olovci?",
-      "correct": "Ugljenika",
-      "wrong": [
-        "Olova",
-        "Srebra",
-        "Kalaja"
-      ]
-    },
-    {
-      "id": "q-nau28",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koji metal nosi oznaku Sn u periodnom sistemu?",
-      "correct": "Kalaj",
-      "wrong": [
-        "Natrijum",
-        "Silicijum",
-        "Srebro"
-      ]
-    },
-    {
-      "id": "q-nau29",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Šta je osnovna jedinica za jačinu električne struje?",
-      "correct": "Amper",
-      "wrong": [
-        "Volt",
-        "Om",
-        "Vat"
-      ]
-    },
-    {
-      "id": "q-nau30",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koja je jedinica za rad i energiju u SI sistemu?",
-      "correct": "Džul",
-      "wrong": [
-        "Paskal",
-        "Kelvin",
-        "Veber"
-      ]
-    },
-    {
-      "id": "q-nau31",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
-      "prompt": "Koju planetu zovemo Zornjača ili Večernjača?",
-      "correct": "Venera",
-      "wrong": [
-        "Mars",
-        "Saturn",
-        "Neptun"
-      ]
-    },
-    {
-      "id": "q-nau32",
-      "category": "Nauka i priroda",
-      "difficulty": 1,
       "prompt": "Koje nebesko telo zaklanja Sunce pri pomračenju Sunca na Zemlji?",
       "correct": "Mesec",
       "wrong": [
@@ -1347,45 +872,8 @@
       ]
     },
     {
-      "id": "q-nau33",
+      "id": "trivia-80",
       "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Na kojoj planeti je Velika crvena pega?",
-      "correct": "Jupiter",
-      "wrong": [
-        "Saturn",
-        "Mars",
-        "Merkur"
-      ]
-    },
-    {
-      "id": "q-nau34",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Između kojih planeta je glavni pojas asteroida?",
-      "correct": "Marsa i Jupitera",
-      "wrong": [
-        "Venere i Zemlje",
-        "Zemlje i Marsa",
-        "Saturna i Urana"
-      ]
-    },
-    {
-      "id": "q-nau35",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Kojoj planeti pripadaju meseci Fobos i Deimos?",
-      "correct": "Marsu",
-      "wrong": [
-        "Veneri",
-        "Neptunu",
-        "Uranu"
-      ]
-    },
-    {
-      "id": "q-nau36",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
       "prompt": "Kako se zove zvezda koja označava približan smer severa?",
       "correct": "Severnjača",
       "wrong": [
@@ -1395,33 +883,8 @@
       ]
     },
     {
-      "id": "q-nau37",
+      "id": "trivia-81",
       "category": "Nauka i priroda",
-      "difficulty": 3,
-      "prompt": "U kom sazvežđu se nalazi zvezda Rigel?",
-      "correct": "Orion",
-      "wrong": [
-        "Veliki medved",
-        "Kasiopeja",
-        "Labud"
-      ]
-    },
-    {
-      "id": "q-nau38",
-      "category": "Nauka i priroda",
-      "difficulty": 3,
-      "prompt": "Koja planeta ima osu rotacije nagnutu za oko 98 stepeni?",
-      "correct": "Uran",
-      "wrong": [
-        "Zemlja",
-        "Venera",
-        "Neptun"
-      ]
-    },
-    {
-      "id": "q-nau39",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
       "prompt": "Šta meri svetlosna godina?",
       "correct": "Rastojanje",
       "wrong": [
@@ -1431,21 +894,8 @@
       ]
     },
     {
-      "id": "q-nau40",
-      "category": "Nauka i priroda",
-      "difficulty": 2,
-      "prompt": "Koja kometa obiđe Sunce za oko 76 godina?",
-      "correct": "Halejeva",
-      "wrong": [
-        "Enkeova",
-        "Hale-Bopova",
-        "Šumejker-Levi 9"
-      ]
-    },
-    {
-      "id": "q-jez01",
+      "id": "trivia-82",
       "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Kako se zovu reči istog ili vrlo sličnog značenja?",
       "correct": "Sinonimi",
       "wrong": [
@@ -1455,9 +905,8 @@
       ]
     },
     {
-      "id": "q-jez02",
+      "id": "trivia-83",
       "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Koji padež koristimo kada nekog dozivamo?",
       "correct": "Vokativ",
       "wrong": [
@@ -1467,21 +916,8 @@
       ]
     },
     {
-      "id": "q-jez03",
+      "id": "trivia-84",
       "category": "Književnost i jezik",
-      "difficulty": 1,
-      "prompt": "Koji padež u srpskom uvek ide uz predlog?",
-      "correct": "Lokativ",
-      "wrong": [
-        "Nominativ",
-        "Akuzativ",
-        "Instrumental"
-      ]
-    },
-    {
-      "id": "q-jez04",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
       "prompt": "Koja vrsta reči je „brzo“ u rečenici „Voz juri brzo“?",
       "correct": "Prilog",
       "wrong": [
@@ -1491,9 +927,8 @@
       ]
     },
     {
-      "id": "q-jez05",
+      "id": "trivia-85",
       "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Koliko glasova ima reč „ljubav“ u standardnom srpskom?",
       "correct": "5",
       "wrong": [
@@ -1503,9 +938,8 @@
       ]
     },
     {
-      "id": "q-jez06",
+      "id": "trivia-86",
       "category": "Književnost i jezik",
-      "difficulty": 2,
       "prompt": "Šta je „pročitaću“ prema glagolskom vremenu?",
       "correct": "Futur I",
       "wrong": [
@@ -1515,9 +949,8 @@
       ]
     },
     {
-      "id": "q-jez07",
+      "id": "trivia-87",
       "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Koji je pravilan komparativ prideva „dobar“?",
       "correct": "Bolji",
       "wrong": [
@@ -1527,9 +960,8 @@
       ]
     },
     {
-      "id": "q-jez08",
+      "id": "trivia-88",
       "category": "Književnost i jezik",
-      "difficulty": 2,
       "prompt": "Koja od ovih imenica je zbirna?",
       "correct": "Lišće",
       "wrong": [
@@ -1539,9 +971,8 @@
       ]
     },
     {
-      "id": "q-jez09",
+      "id": "trivia-89",
       "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Koja od ovih reči ima slogotvorno R?",
       "correct": "Trg",
       "wrong": [
@@ -1551,45 +982,8 @@
       ]
     },
     {
-      "id": "q-jez10",
+      "id": "trivia-90",
       "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koja glasovna promena povezuje reči „ruka“ i „ruci“?",
-      "correct": "Sibilarizacija",
-      "wrong": [
-        "Palatalizacija",
-        "Jotovanje",
-        "Nepostojano a"
-      ]
-    },
-    {
-      "id": "q-jez11",
-      "category": "Književnost i jezik",
-      "difficulty": 1,
-      "prompt": "Kako zovemo poređenje bez reči „kao“, poput „more svetla“?",
-      "correct": "Metafora",
-      "wrong": [
-        "Onomatopeja",
-        "Inverzija",
-        "Refren"
-      ]
-    },
-    {
-      "id": "q-jez12",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Šta je onomatopeja?",
-      "correct": "Podražavanje zvuka",
-      "wrong": [
-        "Preterivanje",
-        "Suprotstavljanje",
-        "Ublažavanje"
-      ]
-    },
-    {
-      "id": "q-jez13",
-      "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Kako zovemo stihove grupisane u jednu celinu u pesmi?",
       "correct": "Strofa",
       "wrong": [
@@ -1599,21 +993,8 @@
       ]
     },
     {
-      "id": "q-jez14",
+      "id": "trivia-91",
       "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koliko stihova ima klasičan sonet?",
-      "correct": "14",
-      "wrong": [
-        "10",
-        "12",
-        "16"
-      ]
-    },
-    {
-      "id": "q-jez15",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
       "prompt": "Koja stilska figura neživom predmetu daje ljudske osobine?",
       "correct": "Personifikacija",
       "wrong": [
@@ -1623,21 +1004,8 @@
       ]
     },
     {
-      "id": "q-jez16",
+      "id": "trivia-92",
       "category": "Književnost i jezik",
-      "difficulty": 1,
-      "prompt": "Kako se zovu napomene pisca o izvođenju drame na sceni?",
-      "correct": "Didaskalije",
-      "wrong": [
-        "Fusnote",
-        "Monolozi",
-        "Replike"
-      ]
-    },
-    {
-      "id": "q-jez17",
-      "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Kako se zove kratka poučna priča u kojoj često govore životinje?",
       "correct": "Basna",
       "wrong": [
@@ -1647,165 +1015,8 @@
       ]
     },
     {
-      "id": "q-jez18",
+      "id": "trivia-93",
       "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koji jezik pripada romanskoj grupi?",
-      "correct": "Rumunski",
-      "wrong": [
-        "Poljski",
-        "Mađarski",
-        "Finski"
-      ]
-    },
-    {
-      "id": "q-jez19",
-      "category": "Književnost i jezik",
-      "difficulty": 1,
-      "prompt": "Koje pismo je starije od ćirilice i vezuje se za Ćirila i Metodija?",
-      "correct": "Glagoljica",
-      "wrong": [
-        "Brajica",
-        "Morseova azbuka",
-        "Klinasto pismo"
-      ]
-    },
-    {
-      "id": "q-jez20",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Kako zovemo reč koja se isto čita s obe strane, poput „radar“?",
-      "correct": "Palindrom",
-      "wrong": [
-        "Anagram",
-        "Akronim",
-        "Neologizam"
-      ]
-    },
-    {
-      "id": "q-jez21",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koji je od ovih romana napisao Meša Selimović?",
-      "correct": "Tvrđava",
-      "wrong": [
-        "Prokleta avlija",
-        "Seobe",
-        "Bašta, pepeo"
-      ]
-    },
-    {
-      "id": "q-jez22",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koja književnica je napisala zbirku „Tražim pomilovanje“?",
-      "correct": "Desanka Maksimović",
-      "wrong": [
-        "Isidora Sekulić",
-        "Mira Alečković",
-        "Milica Stojadinović"
-      ]
-    },
-    {
-      "id": "q-jez23",
-      "category": "Književnost i jezik",
-      "difficulty": 1,
-      "prompt": "Ko je napisao zbirke „Đulići“ i „Đulići uveoci“?",
-      "correct": "Jovan Jovanović Zmaj",
-      "wrong": [
-        "Laza Kostić",
-        "Branko Radičević",
-        "Đura Jakšić"
-      ]
-    },
-    {
-      "id": "q-jez24",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Ko je autor komedije „Pokondirena tikva“?",
-      "correct": "Jovan Sterija Popović",
-      "wrong": [
-        "Branislav Nušić",
-        "Petar Kočić",
-        "Simo Matavulj"
-      ]
-    },
-    {
-      "id": "q-jez25",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koji roman Bore Stankovića prati sudbinu Sofke?",
-      "correct": "Nečista krv",
-      "wrong": [
-        "Seobe",
-        "Koreni",
-        "Derviš i smrt"
-      ]
-    },
-    {
-      "id": "q-jez26",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "U kom gradu je smeštena radnja romana „Zona Zamfirova“?",
-      "correct": "Nišu",
-      "wrong": [
-        "Vranju",
-        "Beogradu",
-        "Užicu"
-      ]
-    },
-    {
-      "id": "q-jez27",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Ko je napisao roman „Bašta, pepeo“?",
-      "correct": "Danilo Kiš",
-      "wrong": [
-        "Milorad Pavić",
-        "Ivo Andrić",
-        "Miloš Crnjanski"
-      ]
-    },
-    {
-      "id": "q-jez28",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koja reka se nalazi u naslovu romana o višegradskom mostu?",
-      "correct": "Drina",
-      "wrong": [
-        "Morava",
-        "Tisa",
-        "Sava"
-      ]
-    },
-    {
-      "id": "q-jez29",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Ko je autor zbirke pesama „Kora“?",
-      "correct": "Vasko Popa",
-      "wrong": [
-        "Milan Rakić",
-        "Aleksa Šantić",
-        "Jovan Dučić"
-      ]
-    },
-    {
-      "id": "q-jez30",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Šta je Vuk Karadžić objavio 1818. godine?",
-      "correct": "Srpski rječnik",
-      "wrong": [
-        "Gorski vijenac",
-        "Žitije Svetog Save",
-        "Srpske narodne priče"
-      ]
-    },
-    {
-      "id": "q-jez31",
-      "category": "Književnost i jezik",
-      "difficulty": 1,
       "prompt": "Na kom je jeziku Servantes napisao „Don Kihota“?",
       "correct": "Španskom",
       "wrong": [
@@ -1815,21 +1026,8 @@
       ]
     },
     {
-      "id": "q-jez32",
+      "id": "trivia-94",
       "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Ko je napisao „Ponos i predrasude“?",
-      "correct": "Džejn Ostin",
-      "wrong": [
-        "Emili Bronte",
-        "Virdžinija Vulf",
-        "Džordž Eliot"
-      ]
-    },
-    {
-      "id": "q-jez33",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
       "prompt": "Ko je napisao pustolovni roman „Put oko sveta za 80 dana“?",
       "correct": "Žil Vern",
       "wrong": [
@@ -1839,9 +1037,8 @@
       ]
     },
     {
-      "id": "q-jez34",
+      "id": "trivia-95",
       "category": "Književnost i jezik",
-      "difficulty": 2,
       "prompt": "U kom italijanskom gradu se odvija ljubavna priča Romea i Julije?",
       "correct": "Veroni",
       "wrong": [
@@ -1851,81 +1048,8 @@
       ]
     },
     {
-      "id": "q-jez35",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Ko je autor romana „Slika Dorijana Greja“?",
-      "correct": "Oskar Vajld",
-      "wrong": [
-        "Edgar Alan Po",
-        "Artur Konan Dojl",
-        "Herbert Džordž Vels"
-      ]
-    },
-    {
-      "id": "q-jez36",
-      "category": "Književnost i jezik",
-      "difficulty": 3,
-      "prompt": "Koji ruski književnik je napisao dramu „Višnjik“?",
-      "correct": "Anton Čehov",
-      "wrong": [
-        "Fjodor Dostojevski",
-        "Aleksandar Puškin",
-        "Lav Tolstoj"
-      ]
-    },
-    {
-      "id": "q-jez37",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "U kojoj zemlji je rođen Hans Kristijan Andersen?",
-      "correct": "Danskoj",
-      "wrong": [
-        "Švedskoj",
-        "Nemačkoj",
-        "Norveškoj"
-      ]
-    },
-    {
-      "id": "q-jez38",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Koji ep opisuje Odisejev povratak na Itaku?",
-      "correct": "Odiseja",
-      "wrong": [
-        "Ilijada",
-        "Eneida",
-        "Ep o Gilgamešu"
-      ]
-    },
-    {
-      "id": "q-jez39",
-      "category": "Književnost i jezik",
-      "difficulty": 3,
-      "prompt": "Kako se zove prvi deo Danteove „Božanstvene komedije“?",
-      "correct": "Pakao",
-      "wrong": [
-        "Čistilište",
-        "Raj",
-        "Limbo"
-      ]
-    },
-    {
-      "id": "q-jez40",
-      "category": "Književnost i jezik",
-      "difficulty": 2,
-      "prompt": "Ko je napisao roman „Proces“?",
-      "correct": "Franc Kafka",
-      "wrong": [
-        "Herman Hese",
-        "Tomas Man",
-        "Stefan Cvajg"
-      ]
-    },
-    {
-      "id": "q-ume01",
+      "id": "trivia-96",
       "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "Kako zovemo sliku na kojoj umetnik prikazuje samog sebe?",
       "correct": "Autoportret",
       "wrong": [
@@ -1935,9 +1059,8 @@
       ]
     },
     {
-      "id": "q-ume02",
+      "id": "trivia-97",
       "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "Koja tehnika koristi komadiće stakla ili kamena za stvaranje slike?",
       "correct": "Mozaik",
       "wrong": [
@@ -1947,33 +1070,8 @@
       ]
     },
     {
-      "id": "q-ume03",
+      "id": "trivia-98",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Kako se zove slikanje na svežem vlažnom malteru?",
-      "correct": "Fresko-slikarstvo",
-      "wrong": [
-        "Kolaž",
-        "Litografija",
-        "Graviranje"
-      ]
-    },
-    {
-      "id": "q-ume04",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
-      "prompt": "Šta je triptih?",
-      "correct": "Delo iz tri dela",
-      "wrong": [
-        "Slika na svili",
-        "Crtež bez boje",
-        "Okrugla skulptura"
-      ]
-    },
-    {
-      "id": "q-ume05",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "Koju boju dobijaš mešanjem žute i crvene tempere?",
       "correct": "Narandžastu",
       "wrong": [
@@ -1983,21 +1081,8 @@
       ]
     },
     {
-      "id": "q-ume06",
+      "id": "trivia-99",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koje se umetničko delo pravi tehnikom duboke štampe?",
-      "correct": "Bakrorez",
-      "wrong": [
-        "Vitraž",
-        "Goblen",
-        "Freska"
-      ]
-    },
-    {
-      "id": "q-ume07",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "Kako zovemo sliku napravljenu od obojenog stakla na prozoru?",
       "correct": "Vitraž",
       "wrong": [
@@ -2007,9 +1092,8 @@
       ]
     },
     {
-      "id": "q-ume08",
+      "id": "trivia-100",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
       "prompt": "Koji materijal je ključan za izradu keramike na grnčarskom točku?",
       "correct": "Glina",
       "wrong": [
@@ -2019,153 +1103,8 @@
       ]
     },
     {
-      "id": "q-ume09",
+      "id": "trivia-101",
       "category": "Umetnost i mitologija",
-      "difficulty": 1,
-      "prompt": "Kako se zove alat na koji slikar oslanja platno dok radi?",
-      "correct": "Štafelaj",
-      "wrong": [
-        "Paleta",
-        "Gleterica",
-        "Ram za vez"
-      ]
-    },
-    {
-      "id": "q-ume10",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Šta umetniku omogućava da na ravnoj slici prikaže dubinu?",
-      "correct": "Perspektiva",
-      "wrong": [
-        "Kaligrafija",
-        "Simetrija boja",
-        "Potpis"
-      ]
-    },
-    {
-      "id": "q-ume11",
-      "category": "Umetnost i mitologija",
-      "difficulty": 3,
-      "prompt": "Koja slikarska tehnika gradi sliku sitnim tačkama čiste boje?",
-      "correct": "Poentilizam",
-      "wrong": [
-        "Kubizam",
-        "Suprematizam",
-        "Nadrealizam"
-      ]
-    },
-    {
-      "id": "q-ume12",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koji slikar je poznat po nizu slika lokvanja iz Živernija?",
-      "correct": "Klod Mone",
-      "wrong": [
-        "Eduar Mane",
-        "Pol Sezan",
-        "Ogist Renoar"
-      ]
-    },
-    {
-      "id": "q-ume13",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Čija je slika „Rođenje Venere“ u galeriji Ufici?",
-      "correct": "Sandra Botičelija",
-      "wrong": [
-        "Ticijanova",
-        "Rafaelova",
-        "Karavađova"
-      ]
-    },
-    {
-      "id": "q-ume14",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Ko je autor skulpture „Mislilac“?",
-      "correct": "Ogist Roden",
-      "wrong": [
-        "Donatelo",
-        "Bernini",
-        "Henri Mur"
-      ]
-    },
-    {
-      "id": "q-ume15",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "U kom gradu je galerija Ufici?",
-      "correct": "Firenci",
-      "wrong": [
-        "Veneciji",
-        "Torinu",
-        "Milanu"
-      ]
-    },
-    {
-      "id": "q-ume16",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
-      "prompt": "U kom muzeju u Parizu je izložena Miloska Venera?",
-      "correct": "Luvr",
-      "wrong": [
-        "Orse",
-        "Prado",
-        "Ermitaž"
-      ]
-    },
-    {
-      "id": "q-ume17",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Ko je 1919. naslikao „Kosovku devojku“?",
-      "correct": "Uroš Predić",
-      "wrong": [
-        "Paja Jovanović",
-        "Sava Šumanović",
-        "Đura Jakšić"
-      ]
-    },
-    {
-      "id": "q-ume18",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Čiji je poznati spomenik „Pobednik“ na Beogradskoj tvrđavi?",
-      "correct": "Ivana Meštrovića",
-      "wrong": [
-        "Tome Rosandića",
-        "Petra Lubarde",
-        "Save Šumanovića"
-      ]
-    },
-    {
-      "id": "q-ume19",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koja srpska slikarka je rođena u Čačku 1873. godine?",
-      "correct": "Nadežda Petrović",
-      "wrong": [
-        "Katarina Ivanović",
-        "Ljubica Cuca Sokić",
-        "Beta Vukanović"
-      ]
-    },
-    {
-      "id": "q-ume20",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koji grad u Sremu ima galeriju posvećenu Savi Šumanoviću?",
-      "correct": "Šid",
-      "wrong": [
-        "Inđija",
-        "Ruma",
-        "Irig"
-      ]
-    },
-    {
-      "id": "q-ume21",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "Gde se nalazi čuveni Krivi toranj?",
       "correct": "U Pizi",
       "wrong": [
@@ -2175,21 +1114,8 @@
       ]
     },
     {
-      "id": "q-ume22",
+      "id": "trivia-102",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "U kom gradu se nalazi Atomijum, simbol svetske izložbe iz 1958?",
-      "correct": "Briselu",
-      "wrong": [
-        "Parizu",
-        "Londonu",
-        "Amsterdamu"
-      ]
-    },
-    {
-      "id": "q-ume23",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "U kojoj zemlji se nalazi Tadž Mahal?",
       "correct": "Indija",
       "wrong": [
@@ -2199,69 +1125,8 @@
       ]
     },
     {
-      "id": "q-ume24",
+      "id": "trivia-103",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koji stil odlikuju prelomljeni lukovi i visoki vitraži katedrala?",
-      "correct": "Gotika",
-      "wrong": [
-        "Romanika",
-        "Klasicizam",
-        "Bauhaus"
-      ]
-    },
-    {
-      "id": "q-ume25",
-      "category": "Umetnost i mitologija",
-      "difficulty": 3,
-      "prompt": "Kako se zove grčki stub čiji kapitel ima spiralne ukrase, volute?",
-      "correct": "Jonski",
-      "wrong": [
-        "Dorski",
-        "Toskanski",
-        "Egipatski"
-      ]
-    },
-    {
-      "id": "q-ume26",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koja građevina se nalazi na atinskom Akropolju?",
-      "correct": "Partenon",
-      "wrong": [
-        "Koloseum",
-        "Panteon u Rimu",
-        "Aja Sofija"
-      ]
-    },
-    {
-      "id": "q-ume27",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koji se grčki bog povezuje s vinom i pozorištem?",
-      "correct": "Dionis",
-      "wrong": [
-        "Apolon",
-        "Hermes",
-        "Hefest"
-      ]
-    },
-    {
-      "id": "q-ume28",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
-      "prompt": "Koja grčka boginja se povezuje s mudrošću i sovom?",
-      "correct": "Atina",
-      "wrong": [
-        "Artemida",
-        "Afrodita",
-        "Demetra"
-      ]
-    },
-    {
-      "id": "q-ume29",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
       "prompt": "Kako se zove mitski krilati konj iz grčkih priča?",
       "correct": "Pegaz",
       "wrong": [
@@ -2271,57 +1136,8 @@
       ]
     },
     {
-      "id": "q-ume30",
+      "id": "trivia-104",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Ko je u grčkom mitu pomogao Tezeju dajući mu klupko konca?",
-      "correct": "Arijadna",
-      "wrong": [
-        "Helena",
-        "Penelopa",
-        "Kalipsa"
-      ]
-    },
-    {
-      "id": "q-ume31",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
-      "prompt": "Koji lik iz mita je leteo preblizu Suncu?",
-      "correct": "Ikar",
-      "wrong": [
-        "Dedal",
-        "Atlas",
-        "Orfej"
-      ]
-    },
-    {
-      "id": "q-ume32",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Ko je u grčkim mitovima držao nebeski svod na ramenima?",
-      "correct": "Atlas",
-      "wrong": [
-        "Ahil",
-        "Persej",
-        "Jason"
-      ]
-    },
-    {
-      "id": "q-ume33",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Kako se zove grčka muza istorije?",
-      "correct": "Klio",
-      "wrong": [
-        "Talija",
-        "Erato",
-        "Uranija"
-      ]
-    },
-    {
-      "id": "q-ume34",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
       "prompt": "U šta se prema mitu pretvaralo sve što dotakne kralj Mida?",
       "correct": "U zlato",
       "wrong": [
@@ -2331,45 +1147,8 @@
       ]
     },
     {
-      "id": "q-ume35",
+      "id": "trivia-105",
       "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Koji rimski bog se prikazuje sa dva lica?",
-      "correct": "Janus",
-      "wrong": [
-        "Vulkan",
-        "Merkur",
-        "Neptun"
-      ]
-    },
-    {
-      "id": "q-ume36",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Ko je u rimskoj mitologiji boginja ljubavi?",
-      "correct": "Venera",
-      "wrong": [
-        "Minerva",
-        "Dijana",
-        "Junona"
-      ]
-    },
-    {
-      "id": "q-ume37",
-      "category": "Umetnost i mitologija",
-      "difficulty": 1,
-      "prompt": "Sa kojom mitologijom povezujemo svet bogova Asgard?",
-      "correct": "Nordijskom",
-      "wrong": [
-        "Egipatskom",
-        "Grčkom",
-        "Rimskom"
-      ]
-    },
-    {
-      "id": "q-ume38",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
       "prompt": "Koja ptica se, prema legendi, ponovo rađa iz pepela?",
       "correct": "Feniks",
       "wrong": [
@@ -2379,33 +1158,8 @@
       ]
     },
     {
-      "id": "q-ume39",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Kako se zove egipatski bog Sunca sa glavom sokola i sunčevim diskom?",
-      "correct": "Ra",
-      "wrong": [
-        "Anubis",
-        "Oziris",
-        "Tot"
-      ]
-    },
-    {
-      "id": "q-ume40",
-      "category": "Umetnost i mitologija",
-      "difficulty": 2,
-      "prompt": "Ko je prema mitu odgonetnuo zagonetku tebanske Sfinge?",
-      "correct": "Edip",
-      "wrong": [
-        "Paris",
-        "Odisej",
-        "Hektor"
-      ]
-    },
-    {
-      "id": "q-muz01",
+      "id": "trivia-106",
       "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Kako se zove štap s napetim strunama kojim se svira violina?",
       "correct": "Gudalo",
       "wrong": [
@@ -2415,9 +1169,8 @@
       ]
     },
     {
-      "id": "q-muz02",
+      "id": "trivia-107",
       "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Koji instrument ima meh i dirke ili dugmad?",
       "correct": "Harmonika",
       "wrong": [
@@ -2427,45 +1180,8 @@
       ]
     },
     {
-      "id": "q-muz03",
+      "id": "trivia-108",
       "category": "Muzika i film",
-      "difficulty": 1,
-      "prompt": "Koji je najveći instrument u standardnom gudačkom kvartetu?",
-      "correct": "Violončelo",
-      "wrong": [
-        "Viola",
-        "Violina",
-        "Kontrabas"
-      ]
-    },
-    {
-      "id": "q-muz04",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Šta udara u žicu klavira kad pritisnemo dirku?",
-      "correct": "Čekić",
-      "wrong": [
-        "Trzalica",
-        "Gudalo",
-        "Pedala"
-      ]
-    },
-    {
-      "id": "q-muz05",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koji duvački instrument ima dvostruki jezičak?",
-      "correct": "Oboa",
-      "wrong": [
-        "Flauta",
-        "Truba",
-        "Klarinet"
-      ]
-    },
-    {
-      "id": "q-muz06",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Koji od ovih instrumenata pripada udaraljkama?",
       "correct": "Ksilofon",
       "wrong": [
@@ -2475,33 +1191,8 @@
       ]
     },
     {
-      "id": "q-muz07",
+      "id": "trivia-109",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Kako muzičar naziva postepeno pojačavanje zvuka?",
-      "correct": "Krešendo",
-      "wrong": [
-        "Pauza",
-        "Diminuendo",
-        "Ritardando"
-      ]
-    },
-    {
-      "id": "q-muz08",
-      "category": "Muzika i film",
-      "difficulty": 1,
-      "prompt": "Čime se pri vežbanju muzike ravnomerno odbrojava tempo?",
-      "correct": "Metronomom",
-      "wrong": [
-        "Mikrofonom",
-        "Gramofonom",
-        "Zvučnikom"
-      ]
-    },
-    {
-      "id": "q-muz09",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Kako zovemo grupu od pet muzičara koji nastupaju zajedno?",
       "correct": "Kvintet",
       "wrong": [
@@ -2511,9 +1202,8 @@
       ]
     },
     {
-      "id": "q-muz10",
+      "id": "trivia-110",
       "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Kako se zove pevanje bez instrumentalne pratnje?",
       "correct": "A kapela",
       "wrong": [
@@ -2523,45 +1213,8 @@
       ]
     },
     {
-      "id": "q-muz11",
+      "id": "trivia-111",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koji je najviši od četiri osnovna horska glasa?",
-      "correct": "Sopran",
-      "wrong": [
-        "Alt",
-        "Tenor",
-        "Bas"
-      ]
-    },
-    {
-      "id": "q-muz12",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koliko polustepena ima oktava u ravnomerno temperovanom sistemu?",
-      "correct": "12",
-      "wrong": [
-        "6",
-        "8",
-        "10"
-      ]
-    },
-    {
-      "id": "q-muz13",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Šta u notama označava italijanska reč „piano“?",
-      "correct": "Tiho",
-      "wrong": [
-        "Brzo",
-        "Glasno",
-        "Sve sporije"
-      ]
-    },
-    {
-      "id": "q-muz14",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Koja se nota u solmizaciji nalazi između re i fa?",
       "correct": "Mi",
       "wrong": [
@@ -2571,81 +1224,8 @@
       ]
     },
     {
-      "id": "q-muz15",
+      "id": "trivia-112",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Kako se zove uvodni orkestarski deo opere?",
-      "correct": "Uvertira",
-      "wrong": [
-        "Arija",
-        "Libreto",
-        "Bis"
-      ]
-    },
-    {
-      "id": "q-muz16",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Čija je opera „Čarobna frula“?",
-      "correct": "Mocartova",
-      "wrong": [
-        "Verdijeva",
-        "Vagnerova",
-        "Pučinijeva"
-      ]
-    },
-    {
-      "id": "q-muz17",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Ko je komponovao klavirski ciklus „Slike sa izložbe“?",
-      "correct": "Modest Musorgski",
-      "wrong": [
-        "Frederik Šopen",
-        "Johan Brams",
-        "Klod Debisi"
-      ]
-    },
-    {
-      "id": "q-muz18",
-      "category": "Muzika i film",
-      "difficulty": 1,
-      "prompt": "Koji kompozitor je napisao balet „Labudovo jezero“?",
-      "correct": "Petar Čajkovski",
-      "wrong": [
-        "Ludvig van Betoven",
-        "Johan Sebastijan Bah",
-        "Franc Šubert"
-      ]
-    },
-    {
-      "id": "q-muz19",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koje godišnje doba otvara Vivaldijeva „Četiri godišnja doba“?",
-      "correct": "Proleće",
-      "wrong": [
-        "Leto",
-        "Jesen",
-        "Zima"
-      ]
-    },
-    {
-      "id": "q-muz20",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Kako se zovu horske kompozicije Stevana Mokranjca u 15 celina?",
-      "correct": "Rukoveti",
-      "wrong": [
-        "Sonate",
-        "Preludijumi",
-        "Etide"
-      ]
-    },
-    {
-      "id": "q-muz21",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Koji ples se tradicionalno igra u taktu tri četvrtine?",
       "correct": "Valcer",
       "wrong": [
@@ -2655,21 +1235,8 @@
       ]
     },
     {
-      "id": "q-muz22",
+      "id": "trivia-113",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Sa kojim karipskim ostrvom se posebno povezuje rege?",
-      "correct": "Jamajka",
-      "wrong": [
-        "Kuba",
-        "Haiti",
-        "Barbados"
-      ]
-    },
-    {
-      "id": "q-muz23",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Po sviranju kog instrumenta je bio čuven Džimi Hendriks?",
       "correct": "Gitare",
       "wrong": [
@@ -2679,33 +1246,8 @@
       ]
     },
     {
-      "id": "q-muz24",
+      "id": "trivia-114",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "U kom američkom gradu se početkom 20. veka razvijao džez?",
-      "correct": "Nju Orleansu",
-      "wrong": [
-        "Sijetlu",
-        "Denveru",
-        "Finiksu"
-      ]
-    },
-    {
-      "id": "q-muz25",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Iz kog grada je potekla grupa „Bijelo dugme“?",
-      "correct": "Sarajeva",
-      "wrong": [
-        "Splita",
-        "Zagreba",
-        "Skoplja"
-      ]
-    },
-    {
-      "id": "q-muz26",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Koji instrument je u središtu sabora u Guči?",
       "correct": "Truba",
       "wrong": [
@@ -2715,21 +1257,8 @@
       ]
     },
     {
-      "id": "q-muz27",
+      "id": "trivia-115",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koje godine je Srbija pobedila na Evroviziji u Helsinkiju?",
-      "correct": "2007.",
-      "wrong": [
-        "2004.",
-        "2010.",
-        "2012."
-      ]
-    },
-    {
-      "id": "q-muz28",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Kako se zove pisani predložak po kojem se snima film?",
       "correct": "Scenario",
       "wrong": [
@@ -2739,9 +1268,8 @@
       ]
     },
     {
-      "id": "q-muz29",
+      "id": "trivia-116",
       "category": "Muzika i film",
-      "difficulty": 2,
       "prompt": "Ko je zadužen za izbor i povezivanje kadrova filma u celinu?",
       "correct": "Montažer",
       "wrong": [
@@ -2751,9 +1279,8 @@
       ]
     },
     {
-      "id": "q-muz30",
+      "id": "trivia-117",
       "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Šta gledaš kada uključiš prevod u dnu ekrana?",
       "correct": "Titlove",
       "wrong": [
@@ -2763,9 +1290,8 @@
       ]
     },
     {
-      "id": "q-muz31",
+      "id": "trivia-118",
       "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Kako se zove film o životu stvarne osobe?",
       "correct": "Biografski film",
       "wrong": [
@@ -2775,9 +1301,8 @@
       ]
     },
     {
-      "id": "q-muz32",
+      "id": "trivia-119",
       "category": "Muzika i film",
-      "difficulty": 2,
       "prompt": "Kako se zove neprekinut snimak između dva reza u filmu?",
       "correct": "Kadar",
       "wrong": [
@@ -2787,33 +1312,8 @@
       ]
     },
     {
-      "id": "q-muz33",
+      "id": "trivia-120",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koja se nagrada dodeljuje za najbolji film u Kanu?",
-      "correct": "Zlatna palma",
-      "wrong": [
-        "Zlatni lav",
-        "Zlatni medved",
-        "Kristalni globus"
-      ]
-    },
-    {
-      "id": "q-muz34",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koji grad je domaćin festivala na kom se dodeljuje Zlatni lav?",
-      "correct": "Venecija",
-      "wrong": [
-        "Berlin",
-        "Prag",
-        "Rim"
-      ]
-    },
-    {
-      "id": "q-muz35",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "U kom gradu se održava filmski festival FEST u Srbiji?",
       "correct": "Beograd",
       "wrong": [
@@ -2823,9 +1323,8 @@
       ]
     },
     {
-      "id": "q-muz36",
+      "id": "trivia-121",
       "category": "Muzika i film",
-      "difficulty": 2,
       "prompt": "Koji je raniji naziv za film bez snimljenog dijaloga?",
       "correct": "Nemi film",
       "wrong": [
@@ -2835,33 +1334,8 @@
       ]
     },
     {
-      "id": "q-muz37",
+      "id": "trivia-122",
       "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koja braća su 1895. organizovala čuvenu projekciju filmova u Parizu?",
-      "correct": "Limijer",
-      "wrong": [
-        "Rajt",
-        "Grim",
-        "Montgolfje"
-      ]
-    },
-    {
-      "id": "q-muz38",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Koji pionir filma je režirao „Put na Mesec“ iz 1902. godine?",
-      "correct": "Žorž Melijes",
-      "wrong": [
-        "Čarli Čaplin",
-        "Baster Kiton",
-        "Žan Renoar"
-      ]
-    },
-    {
-      "id": "q-muz39",
-      "category": "Muzika i film",
-      "difficulty": 1,
       "prompt": "Ko osmišljava odeću glumaca u filmu?",
       "correct": "Kostimograf",
       "wrong": [
@@ -2871,21 +1345,8 @@
       ]
     },
     {
-      "id": "q-muz40",
-      "category": "Muzika i film",
-      "difficulty": 2,
-      "prompt": "Kako zovemo niz crteža koji prikazuje plan kadrova pre snimanja?",
-      "correct": "Storibord",
-      "wrong": [
-        "Odjavna špica",
-        "Filmska kritika",
-        "Sinhronizacija"
-      ]
-    },
-    {
-      "id": "q-spo01",
+      "id": "trivia-123",
       "category": "Sport",
-      "difficulty": 1,
       "prompt": "Koliko poena donosi uspešno slobodno bacanje u košarci?",
       "correct": "1",
       "wrong": [
@@ -2895,21 +1356,8 @@
       ]
     },
     {
-      "id": "q-spo02",
+      "id": "trivia-124",
       "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koliko minuta traje jedna četvrtina košarke po pravilima FIBA?",
-      "correct": "10",
-      "wrong": [
-        "8",
-        "12",
-        "15"
-      ]
-    },
-    {
-      "id": "q-spo03",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "Kako se zove hvatanje lopte posle promašenog šuta u košarci?",
       "correct": "Skok",
       "wrong": [
@@ -2919,21 +1367,8 @@
       ]
     },
     {
-      "id": "q-spo04",
+      "id": "trivia-125",
       "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koliko sekundi traje pun napad u košarci po pravilima FIBA?",
-      "correct": "24",
-      "wrong": [
-        "14",
-        "20",
-        "30"
-      ]
-    },
-    {
-      "id": "q-spo05",
-      "category": "Sport",
-      "difficulty": 2,
       "prompt": "Koji centar iz Sombora je 2023. osvojio NBA titulu sa Denverom?",
       "correct": "Nikola Jokić",
       "wrong": [
@@ -2943,33 +1378,8 @@
       ]
     },
     {
-      "id": "q-spo06",
+      "id": "trivia-126",
       "category": "Sport",
-      "difficulty": 1,
-      "prompt": "Koji klub svoje domaće fudbalske utakmice igra na Enfildu?",
-      "correct": "Liverpul",
-      "wrong": [
-        "Arsenal",
-        "Čelsi",
-        "Everton"
-      ]
-    },
-    {
-      "id": "q-spo07",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Ko je 1930. bio domaćin prvog muškog Mundijala?",
-      "correct": "Urugvaj",
-      "wrong": [
-        "Italija",
-        "Brazil",
-        "Francuska"
-      ]
-    },
-    {
-      "id": "q-spo08",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "Koji grad je domaćin fudbalskog derbija Milana i Intera?",
       "correct": "Milano",
       "wrong": [
@@ -2979,9 +1389,8 @@
       ]
     },
     {
-      "id": "q-spo09",
+      "id": "trivia-127",
       "category": "Sport",
-      "difficulty": 2,
       "prompt": "Koje boje je karton za opomenu u fudbalu?",
       "correct": "Žute",
       "wrong": [
@@ -2991,9 +1400,8 @@
       ]
     },
     {
-      "id": "q-spo10",
+      "id": "trivia-128",
       "category": "Sport",
-      "difficulty": 1,
       "prompt": "Kako se zove kada jedan igrač postigne tri gola na utakmici?",
       "correct": "Het-trik",
       "wrong": [
@@ -3003,9 +1411,8 @@
       ]
     },
     {
-      "id": "q-spo11",
+      "id": "trivia-129",
       "category": "Sport",
-      "difficulty": 1,
       "prompt": "Na koliko dobijenih setova se igra standardni meč dvoranske odbojke?",
       "correct": "Tri",
       "wrong": [
@@ -3015,33 +1422,8 @@
       ]
     },
     {
-      "id": "q-spo12",
+      "id": "trivia-130",
       "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Kako se zove odbojkaš u dresu druge boje zadužen za odbranu?",
-      "correct": "Libero",
-      "wrong": [
-        "Korektor",
-        "Srednji bloker",
-        "Tehničar"
-      ]
-    },
-    {
-      "id": "q-spo13",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "U odbojci je 24:24. Kolika razlika je potrebna za osvajanje seta?",
-      "correct": "Dva poena",
-      "wrong": [
-        "Jedan poen",
-        "Tri poena",
-        "Pet poena"
-      ]
-    },
-    {
-      "id": "q-spo14",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "Koliko igrača čini jednu ekipu u odbojci na pesku na terenu?",
       "correct": "Dva",
       "wrong": [
@@ -3051,9 +1433,8 @@
       ]
     },
     {
-      "id": "q-spo15",
+      "id": "trivia-131",
       "category": "Sport",
-      "difficulty": 1,
       "prompt": "U kom sportu se dosuđuje sedmerac?",
       "correct": "Rukomet",
       "wrong": [
@@ -3063,33 +1444,8 @@
       ]
     },
     {
-      "id": "q-spo16",
+      "id": "trivia-132",
       "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koliko igrača jedne ekipe je u vodi na početku vaterpolo meča?",
-      "correct": "Sedam",
-      "wrong": [
-        "Pet",
-        "Šest",
-        "Osam"
-      ]
-    },
-    {
-      "id": "q-spo17",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "U kom sportu postoji pozicija nazvana „sidraš“?",
-      "correct": "Vaterpolo",
-      "wrong": [
-        "Badminton",
-        "Bejzbol",
-        "Stoni tenis"
-      ]
-    },
-    {
-      "id": "q-spo18",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "Koji teniski grend slem se igra na travi u Londonu?",
       "correct": "Vimbldon",
       "wrong": [
@@ -3099,9 +1455,8 @@
       ]
     },
     {
-      "id": "q-spo19",
+      "id": "trivia-133",
       "category": "Sport",
-      "difficulty": 2,
       "prompt": "Kako se zove ispravan teniski servis koji protivnik ne dodirne?",
       "correct": "As",
       "wrong": [
@@ -3111,9 +1466,8 @@
       ]
     },
     {
-      "id": "q-spo20",
+      "id": "trivia-134",
       "category": "Sport",
-      "difficulty": 2,
       "prompt": "Koliko igrača je na terenu u teniskom dublu, ukupno?",
       "correct": "Četiri",
       "wrong": [
@@ -3123,45 +1477,8 @@
       ]
     },
     {
-      "id": "q-spo21",
+      "id": "trivia-135",
       "category": "Sport",
-      "difficulty": 1,
-      "prompt": "Koji se grend slem turnir igra u Melburnu?",
-      "correct": "Australijan open",
-      "wrong": [
-        "Vimbldon",
-        "Rolan Garos",
-        "Ju-Es open"
-      ]
-    },
-    {
-      "id": "q-spo22",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Za koju zemlju je Rafael Nadal osvajao Dejvis kup?",
-      "correct": "Španiju",
-      "wrong": [
-        "Portugal",
-        "Argentinu",
-        "Italiju"
-      ]
-    },
-    {
-      "id": "q-spo23",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Do koliko se poena igra set u stonom tenisu ako nema produžetka?",
-      "correct": "11",
-      "wrong": [
-        "15",
-        "21",
-        "25"
-      ]
-    },
-    {
-      "id": "q-spo24",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "U kom sportu se koristi loptica sa perima?",
       "correct": "Badminton",
       "wrong": [
@@ -3171,9 +1488,8 @@
       ]
     },
     {
-      "id": "q-spo25",
+      "id": "trivia-136",
       "category": "Sport",
-      "difficulty": 1,
       "prompt": "Kako se zove predmet koji se predaje u atletskoj štafeti?",
       "correct": "Štafetna palica",
       "wrong": [
@@ -3183,57 +1499,8 @@
       ]
     },
     {
-      "id": "q-spo26",
+      "id": "trivia-137",
       "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koliko metara ima jedan krug prvom stazom na standardnom stadionu?",
-      "correct": "400",
-      "wrong": [
-        "200",
-        "500",
-        "800"
-      ]
-    },
-    {
-      "id": "q-spo27",
-      "category": "Sport",
-      "difficulty": 3,
-      "prompt": "Koja trka je poslednja disciplina olimpijskog desetoboja?",
-      "correct": "1.500 m",
-      "wrong": [
-        "800 m",
-        "400 m",
-        "5.000 m"
-      ]
-    },
-    {
-      "id": "q-spo28",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koja disciplina je prva u olimpijskom triatlonu?",
-      "correct": "Plivanje",
-      "wrong": [
-        "Trčanje",
-        "Vožnja bicikla",
-        "Veslanje"
-      ]
-    },
-    {
-      "id": "q-spo29",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koju atletsku disciplinu je proslavio Dik Fosberi?",
-      "correct": "Skok uvis",
-      "wrong": [
-        "Skok udalj",
-        "Troskok",
-        "Trčanje na 100 m"
-      ]
-    },
-    {
-      "id": "q-spo30",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "Koliko metara je dug olimpijski plivački bazen za letnje Igre?",
       "correct": "50",
       "wrong": [
@@ -3243,81 +1510,8 @@
       ]
     },
     {
-      "id": "q-spo31",
+      "id": "trivia-138",
       "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koja je prva tehnika u pojedinačnom mešovitom plivanju?",
-      "correct": "Delfin",
-      "wrong": [
-        "Leđno",
-        "Prsno",
-        "Slobodno"
-      ]
-    },
-    {
-      "id": "q-spo32",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Kako se zove trka u kojoj biciklisti voze protiv sata?",
-      "correct": "Hronometar",
-      "wrong": [
-        "Kriterijum",
-        "Slalom",
-        "Štafeta"
-      ]
-    },
-    {
-      "id": "q-spo33",
-      "category": "Sport",
-      "difficulty": 1,
-      "prompt": "Koji dres nosi vodeći u ukupnom plasmanu Tur de Fransa?",
-      "correct": "Žuti",
-      "wrong": [
-        "Zeleni",
-        "Beli",
-        "Crveni"
-      ]
-    },
-    {
-      "id": "q-spo34",
-      "category": "Sport",
-      "difficulty": 1,
-      "prompt": "Koji se zimski sport igra kamenovima i četkama na ledu?",
-      "correct": "Karling",
-      "wrong": [
-        "Hokej",
-        "Skeleton",
-        "Slalom"
-      ]
-    },
-    {
-      "id": "q-spo35",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koja disciplina u alpskom skijanju ima najgušće postavljene kapije?",
-      "correct": "Slalom",
-      "wrong": [
-        "Spust",
-        "Superveleslalom",
-        "Veleslalom"
-      ]
-    },
-    {
-      "id": "q-spo36",
-      "category": "Sport",
-      "difficulty": 2,
-      "prompt": "Koja šahovska figura uvek ostaje na poljima iste boje?",
-      "correct": "Lovac",
-      "wrong": [
-        "Skakač",
-        "Top",
-        "Kralj"
-      ]
-    },
-    {
-      "id": "q-spo37",
-      "category": "Sport",
-      "difficulty": 1,
       "prompt": "Kako se zove šahovski potez u kojem se pomeraju kralj i top?",
       "correct": "Rokada",
       "wrong": [
@@ -3327,45 +1521,8 @@
       ]
     },
     {
-      "id": "q-spo38",
-      "category": "Sport",
-      "difficulty": 3,
-      "prompt": "Šta u golfu znači „berdi“?",
-      "correct": "Jedan ispod para",
-      "wrong": [
-        "Jedan iznad para",
-        "Dva ispod para",
-        "Tačno par"
-      ]
-    },
-    {
-      "id": "q-spo39",
-      "category": "Sport",
-      "difficulty": 3,
-      "prompt": "U kojoj zemlji je Šamoni ugostio zimske olimpijce 1924?",
-      "correct": "Francuskoj",
-      "wrong": [
-        "Švajcarskoj",
-        "Italiji",
-        "Austriji"
-      ]
-    },
-    {
-      "id": "q-spo40",
-      "category": "Sport",
-      "difficulty": 1,
-      "prompt": "Koja zemlja je bila domaćin muškog Mundijala 2014. godine?",
-      "correct": "Brazil",
-      "wrong": [
-        "Južna Afrika",
-        "Nemačka",
-        "Katar"
-      ]
-    },
-    {
-      "id": "q-raz01",
+      "id": "trivia-139",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koliko minuta ima sat i po?",
       "correct": "90",
       "wrong": [
@@ -3375,9 +1532,8 @@
       ]
     },
     {
-      "id": "q-raz02",
+      "id": "trivia-140",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koliko strana ima kocka?",
       "correct": "6",
       "wrong": [
@@ -3387,21 +1543,8 @@
       ]
     },
     {
-      "id": "q-raz03",
+      "id": "trivia-141",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koliko dijagonala ima pravilni petougao?",
-      "correct": "5",
-      "wrong": [
-        "3",
-        "7",
-        "10"
-      ]
-    },
-    {
-      "id": "q-raz04",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koji broj predstavlja rimski zapis XL?",
       "correct": "40",
       "wrong": [
@@ -3411,9 +1554,8 @@
       ]
     },
     {
-      "id": "q-raz05",
+      "id": "trivia-142",
       "category": "Razno",
-      "difficulty": 2,
       "prompt": "Za koliko minuta kazaljka za minute pređe pravi ugao?",
       "correct": "15",
       "wrong": [
@@ -3423,9 +1565,8 @@
       ]
     },
     {
-      "id": "q-raz06",
+      "id": "trivia-143",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koliko iznosi osmina od 200?",
       "correct": "25",
       "wrong": [
@@ -3435,9 +1576,8 @@
       ]
     },
     {
-      "id": "q-raz07",
+      "id": "trivia-144",
       "category": "Razno",
-      "difficulty": 2,
       "prompt": "Koliki je zbir unutrašnjih uglova ravnog četvorougla?",
       "correct": "360°",
       "wrong": [
@@ -3447,21 +1587,8 @@
       ]
     },
     {
-      "id": "q-raz08",
+      "id": "trivia-145",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koji od ovih brojeva je prost?",
-      "correct": "29",
-      "wrong": [
-        "21",
-        "27",
-        "33"
-      ]
-    },
-    {
-      "id": "q-raz09",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koliko različitih cifara koristi binarni brojni sistem?",
       "correct": "Dve",
       "wrong": [
@@ -3471,9 +1598,8 @@
       ]
     },
     {
-      "id": "q-raz10",
+      "id": "trivia-146",
       "category": "Razno",
-      "difficulty": 2,
       "prompt": "Ako se cena od 800 dinara smanji za 25%, kolika je nova cena?",
       "correct": "600 dinara",
       "wrong": [
@@ -3483,9 +1609,8 @@
       ]
     },
     {
-      "id": "q-raz11",
+      "id": "trivia-147",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Od čega se tradicionalno pravi humus, namaz sa tahinijem?",
       "correct": "Leblebija",
       "wrong": [
@@ -3495,9 +1620,8 @@
       ]
     },
     {
-      "id": "q-raz12",
+      "id": "trivia-148",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koje voće je osnovni sastojak gvakamolea?",
       "correct": "Avokado",
       "wrong": [
@@ -3507,69 +1631,8 @@
       ]
     },
     {
-      "id": "q-raz13",
+      "id": "trivia-149",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Od kojeg se dela šafrana dobija istoimeni začin?",
-      "correct": "Žigova tučka",
-      "wrong": [
-        "Korena",
-        "Listova",
-        "Semenki"
-      ]
-    },
-    {
-      "id": "q-raz14",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koji orašasti plod se tradicionalno koristi za marcipan?",
-      "correct": "Badem",
-      "wrong": [
-        "Lešnik",
-        "Orah",
-        "Kesten"
-      ]
-    },
-    {
-      "id": "q-raz15",
-      "category": "Razno",
-      "difficulty": 1,
-      "prompt": "Čiji se listovi najčešće koriste za pripremu pesta iz Đenove?",
-      "correct": "Bosiljka",
-      "wrong": [
-        "Nane",
-        "Lovora",
-        "Koprive"
-      ]
-    },
-    {
-      "id": "q-raz16",
-      "category": "Razno",
-      "difficulty": 1,
-      "prompt": "Po kom je voću naročito poznat kraj oko Arilja?",
-      "correct": "Malinama",
-      "wrong": [
-        "Maslinama",
-        "Smokvama",
-        "Mandarinama"
-      ]
-    },
-    {
-      "id": "q-raz17",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koji začin dobijamo od kore drveta?",
-      "correct": "Cimet",
-      "wrong": [
-        "Kim",
-        "Biber",
-        "Karanfilić"
-      ]
-    },
-    {
-      "id": "q-raz18",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koji sastojak je osnova italijanskog rižota?",
       "correct": "Pirinač",
       "wrong": [
@@ -3579,21 +1642,8 @@
       ]
     },
     {
-      "id": "q-raz19",
+      "id": "trivia-150",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koje japansko jelo najčešće sadrži rezance u toploj supi?",
-      "correct": "Ramen",
-      "wrong": [
-        "Suši",
-        "Tempura",
-        "Moči"
-      ]
-    },
-    {
-      "id": "q-raz20",
-      "category": "Razno",
-      "difficulty": 2,
       "prompt": "Koji napitak čini osnovu kapućina pre dodavanja mleka?",
       "correct": "Espreso",
       "wrong": [
@@ -3603,9 +1653,8 @@
       ]
     },
     {
-      "id": "q-raz21",
+      "id": "trivia-151",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koja je zvanična valuta Švajcarske?",
       "correct": "Švajcarski franak",
       "wrong": [
@@ -3615,9 +1664,8 @@
       ]
     },
     {
-      "id": "q-raz22",
+      "id": "trivia-152",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koji znak u adresi e-pošte razdvaja ime od domena?",
       "correct": "Et (@)",
       "wrong": [
@@ -3627,21 +1675,8 @@
       ]
     },
     {
-      "id": "q-raz23",
+      "id": "trivia-153",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Šta predstavlja poslednje slovo u skraćenici USB?",
-      "correct": "Bus",
-      "wrong": [
-        "Byte",
-        "Base",
-        "Bit"
-      ]
-    },
-    {
-      "id": "q-raz24",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Za šta najčešće služi taster Esc u meniju?",
       "correct": "Izlaz ili otkazivanje",
       "wrong": [
@@ -3651,45 +1686,8 @@
       ]
     },
     {
-      "id": "q-raz25",
+      "id": "trivia-154",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koji je format posebno namenjen vektorskim slikama?",
-      "correct": "SVG",
-      "wrong": [
-        "JPEG",
-        "GIF",
-        "PNG"
-      ]
-    },
-    {
-      "id": "q-raz26",
-      "category": "Razno",
-      "difficulty": 1,
-      "prompt": "Šta u digitalnoj fotografiji označava jedan megapiksel?",
-      "correct": "Milion piksela",
-      "wrong": [
-        "Hiljadu piksela",
-        "Sto piksela",
-        "Milijardu piksela"
-      ]
-    },
-    {
-      "id": "q-raz27",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Koja boja u štampi nedostaje nizu cijan, magenta i žuta za CMYK?",
-      "correct": "Crna",
-      "wrong": [
-        "Bela",
-        "Plava",
-        "Siva"
-      ]
-    },
-    {
-      "id": "q-raz28",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Kako zovemo knjigu koja sadrži zbirku geografskih karata?",
       "correct": "Atlas",
       "wrong": [
@@ -3699,33 +1697,8 @@
       ]
     },
     {
-      "id": "q-raz29",
+      "id": "trivia-155",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "U kom smeru se tradicionalno čita tekst na arapskom jeziku?",
-      "correct": "Zdesna nalevo",
-      "wrong": [
-        "Sleva nadesno",
-        "Odozgo nadole",
-        "Odozdo nagore"
-      ]
-    },
-    {
-      "id": "q-raz30",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Kako se zove železnica koja se kreće po jednoj šini?",
-      "correct": "Monorejl",
-      "wrong": [
-        "Tramvaj",
-        "Trolejbus",
-        "Funikular"
-      ]
-    },
-    {
-      "id": "q-raz31",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Kako se zove japanska veština savijanja papira u figure?",
       "correct": "Origami",
       "wrong": [
@@ -3735,57 +1708,8 @@
       ]
     },
     {
-      "id": "q-raz32",
+      "id": "trivia-156",
       "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Kako zovemo japansku veštinu aranžiranja cveća?",
-      "correct": "Ikebana",
-      "wrong": [
-        "Origami",
-        "Kaligrafija",
-        "Karaoke"
-      ]
-    },
-    {
-      "id": "q-raz33",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Šta sakuplja filatelista?",
-      "correct": "Poštanske marke",
-      "wrong": [
-        "Stari novac",
-        "Minerale",
-        "Satove"
-      ]
-    },
-    {
-      "id": "q-raz34",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "Kako se zove proučavanje kovanog novca i medalja?",
-      "correct": "Numizmatika",
-      "wrong": [
-        "Heraldika",
-        "Kartografija",
-        "Genealogija"
-      ]
-    },
-    {
-      "id": "q-raz35",
-      "category": "Razno",
-      "difficulty": 2,
-      "prompt": "U čemu se meri masa dijamanta u zlatarstvu?",
-      "correct": "Karatima",
-      "wrong": [
-        "Litrima",
-        "Čvorovima",
-        "Hektarima"
-      ]
-    },
-    {
-      "id": "q-raz36",
-      "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koliki je zbir tačkica na suprotnim stranama kockice za igru?",
       "correct": "7",
       "wrong": [
@@ -3795,9 +1719,8 @@
       ]
     },
     {
-      "id": "q-raz37",
+      "id": "trivia-157",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Koji simbol je na sredini zastave Kanade?",
       "correct": "List javora",
       "wrong": [
@@ -3807,9 +1730,8 @@
       ]
     },
     {
-      "id": "q-raz38",
+      "id": "trivia-158",
       "category": "Razno",
-      "difficulty": 2,
       "prompt": "Koji od ovih meseci ima tačno 30 dana?",
       "correct": "Novembar",
       "wrong": [
@@ -3819,9 +1741,8 @@
       ]
     },
     {
-      "id": "q-raz39",
+      "id": "trivia-159",
       "category": "Razno",
-      "difficulty": 1,
       "prompt": "Kako se zove strana sveta naspram jugozapada?",
       "correct": "Severoistok",
       "wrong": [
@@ -3831,15 +1752,3754 @@
       ]
     },
     {
-      "id": "q-raz40",
+      "id": "trivia-160",
       "category": "Razno",
-      "difficulty": 2,
       "prompt": "Koliko godina sadrži jedan milenijum?",
       "correct": "1.000",
       "wrong": [
         "100",
         "10.000",
         "500"
+      ]
+    },
+    {
+      "id": "trivia-161",
+      "category": "Svet",
+      "prompt": "Koji je glavni grad Francuske?",
+      "correct": "Pariz",
+      "wrong": [
+        "Lion",
+        "Bordo",
+        "Nica"
+      ]
+    },
+    {
+      "id": "trivia-162",
+      "category": "Svet",
+      "prompt": "U kojoj zemlji se nalazi Koloseum?",
+      "correct": "Italija",
+      "wrong": [
+        "Grčka",
+        "Španija",
+        "Portugal"
+      ]
+    },
+    {
+      "id": "trivia-163",
+      "category": "Svet",
+      "prompt": "Koja država je na karti nalik čizmi?",
+      "correct": "Italija",
+      "wrong": [
+        "Austrija",
+        "Irska",
+        "Danska"
+      ]
+    },
+    {
+      "id": "trivia-164",
+      "category": "Svet",
+      "prompt": "Na kom kontinentu je Kina?",
+      "correct": "Azija",
+      "wrong": [
+        "Afrika",
+        "Evropa",
+        "Južna Amerika"
+      ]
+    },
+    {
+      "id": "trivia-165",
+      "category": "Svet",
+      "prompt": "Koji je glavni grad Srbije?",
+      "correct": "Beograd",
+      "wrong": [
+        "Niš",
+        "Kragujevac",
+        "Novi Sad"
+      ]
+    },
+    {
+      "id": "trivia-166",
+      "category": "Svet",
+      "prompt": "Koji je glavni grad Hrvatske?",
+      "correct": "Zagreb",
+      "wrong": [
+        "Split",
+        "Rijeka",
+        "Pula"
+      ]
+    },
+    {
+      "id": "trivia-167",
+      "category": "Svet",
+      "prompt": "Kako se zove glavni grad Crne Gore?",
+      "correct": "Podgorica",
+      "wrong": [
+        "Budva",
+        "Bar",
+        "Kotor"
+      ]
+    },
+    {
+      "id": "trivia-168",
+      "category": "Svet",
+      "prompt": "U kojoj zemlji je grad Barselona?",
+      "correct": "Španija",
+      "wrong": [
+        "Francuska",
+        "Italija",
+        "Portugal"
+      ]
+    },
+    {
+      "id": "trivia-169",
+      "category": "Svet",
+      "prompt": "Kroz koji grad protiče Sena kod Ajfelove kule?",
+      "correct": "Pariz",
+      "wrong": [
+        "Rim",
+        "Beč",
+        "Prag"
+      ]
+    },
+    {
+      "id": "trivia-170",
+      "category": "Svet",
+      "prompt": "Koji grad je prestonica Grčke?",
+      "correct": "Atina",
+      "wrong": [
+        "Solun",
+        "Patra",
+        "Larisa"
+      ]
+    },
+    {
+      "id": "trivia-171",
+      "category": "Svet",
+      "prompt": "U kojoj zemlji su piramide u Gizi?",
+      "correct": "Egipat",
+      "wrong": [
+        "Maroko",
+        "Indija",
+        "Meksiko"
+      ]
+    },
+    {
+      "id": "trivia-172",
+      "category": "Svet",
+      "prompt": "Koja reka protiče kroz Kairo?",
+      "correct": "Nil",
+      "wrong": [
+        "Amazon",
+        "Dunav",
+        "Volga"
+      ]
+    },
+    {
+      "id": "trivia-173",
+      "category": "Svet",
+      "prompt": "Koja planina je najviša na svetu iznad nivoa mora?",
+      "correct": "Mont Everest",
+      "wrong": [
+        "Mon Blan",
+        "Kilimandžaro",
+        "Olimp"
+      ]
+    },
+    {
+      "id": "trivia-174",
+      "category": "Svet",
+      "prompt": "U kom planinskom vencu je Mont Everest?",
+      "correct": "Himalaji",
+      "wrong": [
+        "Andi",
+        "Alpi",
+        "Karpati"
+      ]
+    },
+    {
+      "id": "trivia-175",
+      "category": "Svet",
+      "prompt": "Na kom kontinentu su Andi?",
+      "correct": "Južna Amerika",
+      "wrong": [
+        "Azija",
+        "Evropa",
+        "Afrika"
+      ]
+    },
+    {
+      "id": "trivia-176",
+      "category": "Svet",
+      "prompt": "Koja reka teče kroz amazonsku prašumu i uliva se u Atlantik?",
+      "correct": "Amazon",
+      "wrong": [
+        "Nil",
+        "Rajna",
+        "Gang"
+      ]
+    },
+    {
+      "id": "trivia-177",
+      "category": "Svet",
+      "prompt": "Koji okean razdvaja Evropu i Severnu Ameriku?",
+      "correct": "Atlantski",
+      "wrong": [
+        "Indijski",
+        "Tihi",
+        "Južni"
+      ]
+    },
+    {
+      "id": "trivia-178",
+      "category": "Svet",
+      "prompt": "U koje more se uliva Dunav?",
+      "correct": "Crno",
+      "wrong": [
+        "Crveno",
+        "Jonsko",
+        "Baltičko"
+      ]
+    },
+    {
+      "id": "trivia-179",
+      "category": "Svet",
+      "prompt": "Na koje more izlazi Crna Gora?",
+      "correct": "Jadransko",
+      "wrong": [
+        "Crno",
+        "Mramorno",
+        "Egejsko"
+      ]
+    },
+    {
+      "id": "trivia-180",
+      "category": "Svet",
+      "prompt": "Koji grad je glavni grad Mađarske?",
+      "correct": "Budimpešta",
+      "wrong": [
+        "Bukurešt",
+        "Beč",
+        "Bratislava"
+      ]
+    },
+    {
+      "id": "trivia-181",
+      "category": "Svet",
+      "prompt": "Koji grad je prestonica Austrije?",
+      "correct": "Beč",
+      "wrong": [
+        "Berlin",
+        "Prag",
+        "Cirih"
+      ]
+    },
+    {
+      "id": "trivia-182",
+      "category": "Svet",
+      "prompt": "U kojoj zemlji je Minhen?",
+      "correct": "Nemačka",
+      "wrong": [
+        "Švajcarska",
+        "Danska",
+        "Belgija"
+      ]
+    },
+    {
+      "id": "trivia-183",
+      "category": "Svet",
+      "prompt": "Koji je glavni grad Ujedinjenog Kraljevstva?",
+      "correct": "London",
+      "wrong": [
+        "Mančester",
+        "Liverpul",
+        "Birmingem"
+      ]
+    },
+    {
+      "id": "trivia-184",
+      "category": "Svet",
+      "prompt": "Koji je glavni grad SAD?",
+      "correct": "Vašington",
+      "wrong": [
+        "Njujork",
+        "Los Anđeles",
+        "Čikago"
+      ]
+    },
+    {
+      "id": "trivia-185",
+      "category": "Svet",
+      "prompt": "U kom gradu je Kip slobode na ostrvu Liberti?",
+      "correct": "Njujork",
+      "wrong": [
+        "Boston",
+        "Majami",
+        "Sijetl"
+      ]
+    },
+    {
+      "id": "trivia-186",
+      "category": "Svet",
+      "prompt": "U kojoj zemlji su kenguri autohtoni?",
+      "correct": "Australija",
+      "wrong": [
+        "Kanada",
+        "Rusija",
+        "Finska"
+      ]
+    },
+    {
+      "id": "trivia-187",
+      "category": "Svet",
+      "prompt": "Koji kontinent okružuje Južni pol?",
+      "correct": "Antarktik",
+      "wrong": [
+        "Australija",
+        "Afrika",
+        "Azija"
+      ]
+    },
+    {
+      "id": "trivia-188",
+      "category": "Svet",
+      "prompt": "Koja je najveća država Južne Amerike po površini?",
+      "correct": "Brazil",
+      "wrong": [
+        "Čile",
+        "Argentina",
+        "Peru"
+      ]
+    },
+    {
+      "id": "trivia-189",
+      "category": "Svet",
+      "prompt": "U kojoj zemlji se nalazi Rio de Žaneiro?",
+      "correct": "Brazil",
+      "wrong": [
+        "Urugvaj",
+        "Meksiko",
+        "Argentina"
+      ]
+    },
+    {
+      "id": "trivia-190",
+      "category": "Svet",
+      "prompt": "Koji grad je prestonica Japana?",
+      "correct": "Tokio",
+      "wrong": [
+        "Osaka",
+        "Kjoto",
+        "Hirošima"
+      ]
+    },
+    {
+      "id": "trivia-191",
+      "category": "Svet",
+      "prompt": "Gde se nalazi Veliki kineski zid?",
+      "correct": "U Kini",
+      "wrong": [
+        "U Japanu",
+        "U Indiji",
+        "U Mongoliji"
+      ]
+    },
+    {
+      "id": "trivia-192",
+      "category": "Svet",
+      "prompt": "Koji grad je glavni grad Rusije?",
+      "correct": "Moskva",
+      "wrong": [
+        "Kijev",
+        "Minsk",
+        "Sankt Peterburg"
+      ]
+    },
+    {
+      "id": "trivia-193",
+      "category": "Svet",
+      "prompt": "Koji je glavni grad Slovenije?",
+      "correct": "Ljubljana",
+      "wrong": [
+        "Maribor",
+        "Celje",
+        "Koper"
+      ]
+    },
+    {
+      "id": "trivia-194",
+      "category": "Svet",
+      "prompt": "Koja država se graniči sa Srbijom na severu?",
+      "correct": "Mađarska",
+      "wrong": [
+        "Grčka",
+        "Poljska",
+        "Italija"
+      ]
+    },
+    {
+      "id": "trivia-195",
+      "category": "Svet",
+      "prompt": "Koja reka protiče kroz Novi Sad?",
+      "correct": "Dunav",
+      "wrong": [
+        "Drina",
+        "Sava",
+        "Nišava"
+      ]
+    },
+    {
+      "id": "trivia-196",
+      "category": "Svet",
+      "prompt": "Na kojoj reci je poznati most u Višegradu?",
+      "correct": "Drina",
+      "wrong": [
+        "Sava",
+        "Ibar",
+        "Tisa"
+      ]
+    },
+    {
+      "id": "trivia-197",
+      "category": "Svet",
+      "prompt": "Koji je najveći grad Vojvodine po broju stanovnika?",
+      "correct": "Novi Sad",
+      "wrong": [
+        "Subotica",
+        "Zrenjanin",
+        "Sombor"
+      ]
+    },
+    {
+      "id": "trivia-198",
+      "category": "Svet",
+      "prompt": "Koja planina je poznata po skijalištu kod Pančićevog vrha?",
+      "correct": "Kopaonik",
+      "wrong": [
+        "Avala",
+        "Tara",
+        "Kosmaj"
+      ]
+    },
+    {
+      "id": "trivia-199",
+      "category": "Svet",
+      "prompt": "Na kojoj planini kod Beograda se nalazi poznati TV toranj?",
+      "correct": "Avala",
+      "wrong": [
+        "Zlatibor",
+        "Rtanj",
+        "Stara planina"
+      ]
+    },
+    {
+      "id": "trivia-200",
+      "category": "Svet",
+      "prompt": "Kako zovemo kopno okruženo vodom sa svih strana?",
+      "correct": "Ostrvo",
+      "wrong": [
+        "Poluostrvo",
+        "Zaliv",
+        "Rt"
+      ]
+    },
+    {
+      "id": "trivia-201",
+      "category": "Svet",
+      "prompt": "Kako se zove mesto gde reka počinje da teče?",
+      "correct": "Izvor",
+      "wrong": [
+        "Ušće",
+        "Delta",
+        "Obala"
+      ]
+    },
+    {
+      "id": "trivia-202",
+      "category": "Svet",
+      "prompt": "Šta na karti obično označava plava boja?",
+      "correct": "Vodu",
+      "wrong": [
+        "Šumu",
+        "Pustinju",
+        "Vrhunac planine"
+      ]
+    },
+    {
+      "id": "trivia-203",
+      "category": "Svet",
+      "prompt": "Koja strana sveta je nasuprot severu?",
+      "correct": "Jug",
+      "wrong": [
+        "Zapad",
+        "Istok",
+        "Severoistok"
+      ]
+    },
+    {
+      "id": "trivia-204",
+      "category": "Svet",
+      "prompt": "Na kojoj strani sveta izlazi Sunce kod nas?",
+      "correct": "Na istoku",
+      "wrong": [
+        "Na zapadu",
+        "Na severu",
+        "Na jugu"
+      ]
+    },
+    {
+      "id": "trivia-205",
+      "category": "Svet",
+      "prompt": "Kako zovemo knjigu sa uputstvima za turistički obilazak?",
+      "correct": "Vodič",
+      "wrong": [
+        "Rečnik",
+        "Dnevnik",
+        "Imenik"
+      ]
+    },
+    {
+      "id": "trivia-206",
+      "category": "Priroda",
+      "prompt": "Koja je najviša kopnena životinja?",
+      "correct": "Žirafa",
+      "wrong": [
+        "Slon",
+        "Noj",
+        "Zebra"
+      ]
+    },
+    {
+      "id": "trivia-207",
+      "category": "Priroda",
+      "prompt": "Koja životinja ima surlu i velike uši?",
+      "correct": "Slon",
+      "wrong": [
+        "Nosorog",
+        "Žirafa",
+        "Konj"
+      ]
+    },
+    {
+      "id": "trivia-208",
+      "category": "Priroda",
+      "prompt": "Koja od ovih životinja ima crne i bele pruge?",
+      "correct": "Zebra",
+      "wrong": [
+        "Lav",
+        "Puma",
+        "Kamila"
+      ]
+    },
+    {
+      "id": "trivia-209",
+      "category": "Priroda",
+      "prompt": "Koja životinja je poznata po crno-beloj dlaci i ishrani bambusom?",
+      "correct": "Velika panda",
+      "wrong": [
+        "Mrki medved",
+        "Lisica",
+        "Vuk"
+      ]
+    },
+    {
+      "id": "trivia-210",
+      "category": "Priroda",
+      "prompt": "Koja životinja se brani bodljama na leđima?",
+      "correct": "Jež",
+      "wrong": [
+        "Zec",
+        "Krtica",
+        "Veverica"
+      ]
+    },
+    {
+      "id": "trivia-211",
+      "category": "Priroda",
+      "prompt": "Koja od ovih ptica ne može da leti?",
+      "correct": "Pingvin",
+      "wrong": [
+        "Golub",
+        "Vrabac",
+        "Orao"
+      ]
+    },
+    {
+      "id": "trivia-212",
+      "category": "Priroda",
+      "prompt": "Koja je najveća danas živa ptica?",
+      "correct": "Noj",
+      "wrong": [
+        "Gavran",
+        "Sova",
+        "Pelikan"
+      ]
+    },
+    {
+      "id": "trivia-213",
+      "category": "Priroda",
+      "prompt": "Koja ptica često stoji na jednoj nozi i ima ružičasto perje?",
+      "correct": "Flamingo",
+      "wrong": [
+        "Labud",
+        "Patka",
+        "Guska"
+      ]
+    },
+    {
+      "id": "trivia-214",
+      "category": "Priroda",
+      "prompt": "Koja ptica je poznata po širenju raskošnog repa?",
+      "correct": "Paun",
+      "wrong": [
+        "Vrabac",
+        "Golub",
+        "Roda"
+      ]
+    },
+    {
+      "id": "trivia-215",
+      "category": "Priroda",
+      "prompt": "Koja ptica kuca kljunom po stablu tražeći insekte?",
+      "correct": "Detlić",
+      "wrong": [
+        "Sova",
+        "Čaplja",
+        "Galeb"
+      ]
+    },
+    {
+      "id": "trivia-216",
+      "category": "Priroda",
+      "prompt": "Koja životinja najčešće pravi brane od granja?",
+      "correct": "Dabar",
+      "wrong": [
+        "Vidra",
+        "Veverica",
+        "Medved"
+      ]
+    },
+    {
+      "id": "trivia-217",
+      "category": "Priroda",
+      "prompt": "Kako se zove mladunče ovce?",
+      "correct": "Jagnje",
+      "wrong": [
+        "Tele",
+        "Ždrebe",
+        "Jare"
+      ]
+    },
+    {
+      "id": "trivia-218",
+      "category": "Priroda",
+      "prompt": "Kako se zove mladunče krave?",
+      "correct": "Tele",
+      "wrong": [
+        "Prase",
+        "Lane",
+        "Pile"
+      ]
+    },
+    {
+      "id": "trivia-219",
+      "category": "Priroda",
+      "prompt": "Čije mladunče je ždrebe?",
+      "correct": "Konja",
+      "wrong": [
+        "Koze",
+        "Svinje",
+        "Jelena"
+      ]
+    },
+    {
+      "id": "trivia-220",
+      "category": "Priroda",
+      "prompt": "Koji insekt u košnici pravi med?",
+      "correct": "Pčela",
+      "wrong": [
+        "Komarac",
+        "Leptir",
+        "Bubamara"
+      ]
+    },
+    {
+      "id": "trivia-221",
+      "category": "Priroda",
+      "prompt": "Koliko nogu ima pauk?",
+      "correct": "8",
+      "wrong": [
+        "4",
+        "6",
+        "10"
+      ]
+    },
+    {
+      "id": "trivia-222",
+      "category": "Priroda",
+      "prompt": "Koja životinja nosi oklop i na kopnu i u vodi ima svoje vrste?",
+      "correct": "Kornjača",
+      "wrong": [
+        "Zmija",
+        "Žaba",
+        "Delfin"
+      ]
+    },
+    {
+      "id": "trivia-223",
+      "category": "Priroda",
+      "prompt": "Koja životinja ima grbe u kojima skladišti mast?",
+      "correct": "Kamila",
+      "wrong": [
+        "Slon",
+        "Magarac",
+        "Nosorog"
+      ]
+    },
+    {
+      "id": "trivia-224",
+      "category": "Priroda",
+      "prompt": "Kako većina riba diše pod vodom?",
+      "correct": "Škrgama",
+      "wrong": [
+        "Krilima",
+        "Perajima",
+        "Kljunom"
+      ]
+    },
+    {
+      "id": "trivia-225",
+      "category": "Priroda",
+      "prompt": "Koja od ovih životinja je sisar?",
+      "correct": "Delfin",
+      "wrong": [
+        "Ajkula",
+        "Tuna",
+        "Šaran"
+      ]
+    },
+    {
+      "id": "trivia-226",
+      "category": "Priroda",
+      "prompt": "Kako se zove grupa vukova?",
+      "correct": "Čopor",
+      "wrong": [
+        "Jato",
+        "Krdo",
+        "Roj"
+      ]
+    },
+    {
+      "id": "trivia-227",
+      "category": "Priroda",
+      "prompt": "Koja od ovih životinja je gmizavac?",
+      "correct": "Krokodil",
+      "wrong": [
+        "Žaba",
+        "Kit",
+        "Pingvin"
+      ]
+    },
+    {
+      "id": "trivia-228",
+      "category": "Priroda",
+      "prompt": "Šta nastaje od gusenice posle stadijuma lutke kod leptira?",
+      "correct": "Leptir",
+      "wrong": [
+        "Pauk",
+        "Puž",
+        "Žaba"
+      ]
+    },
+    {
+      "id": "trivia-229",
+      "category": "Priroda",
+      "prompt": "Čime se hrani džinovski mravojed?",
+      "correct": "Mravima i termitima",
+      "wrong": [
+        "Travom",
+        "Ribom",
+        "Voćem"
+      ]
+    },
+    {
+      "id": "trivia-230",
+      "category": "Priroda",
+      "prompt": "Koja je najbrža kopnena životinja na kratkim stazama?",
+      "correct": "Gepard",
+      "wrong": [
+        "Lav",
+        "Konj",
+        "Vuk"
+      ]
+    },
+    {
+      "id": "trivia-231",
+      "category": "Priroda",
+      "prompt": "Koja od ovih biljaka ima iglice i šišarke?",
+      "correct": "Bor",
+      "wrong": [
+        "Lipa",
+        "Breza",
+        "Jabuka"
+      ]
+    },
+    {
+      "id": "trivia-232",
+      "category": "Priroda",
+      "prompt": "Koji deo drveta spaja koren sa krošnjom?",
+      "correct": "Stablo",
+      "wrong": [
+        "List",
+        "Cvet",
+        "Plod"
+      ]
+    },
+    {
+      "id": "trivia-233",
+      "category": "Priroda",
+      "prompt": "Koji deo cveta privlači insekte svojim bojama?",
+      "correct": "Latice",
+      "wrong": [
+        "Koren",
+        "Kora",
+        "Stablo"
+      ]
+    },
+    {
+      "id": "trivia-234",
+      "category": "Priroda",
+      "prompt": "Koji cvet ima velike žute latice i daje semenke za ulje?",
+      "correct": "Suncokret",
+      "wrong": [
+        "Ruža",
+        "Lala",
+        "Ljubičica"
+      ]
+    },
+    {
+      "id": "trivia-235",
+      "category": "Priroda",
+      "prompt": "Koja biljka je poznata po bodljama i čuvanju vode u stablu?",
+      "correct": "Kaktus",
+      "wrong": [
+        "Pšenica",
+        "Lavanda",
+        "Detelina"
+      ]
+    },
+    {
+      "id": "trivia-236",
+      "category": "Priroda",
+      "prompt": "Koja od ovih biljaka je žitarica?",
+      "correct": "Pšenica",
+      "wrong": [
+        "Šljiva",
+        "Paprika",
+        "Pasulj"
+      ]
+    },
+    {
+      "id": "trivia-237",
+      "category": "Priroda",
+      "prompt": "Koji plod raste na vinovoj lozi?",
+      "correct": "Grožđe",
+      "wrong": [
+        "Višnja",
+        "Kupina",
+        "Smokva"
+      ]
+    },
+    {
+      "id": "trivia-238",
+      "category": "Priroda",
+      "prompt": "Šta od navedenog spada u gljive?",
+      "correct": "Šampinjon",
+      "wrong": [
+        "Spanać",
+        "Kupus",
+        "Luk"
+      ]
+    },
+    {
+      "id": "trivia-239",
+      "category": "Priroda",
+      "prompt": "Koji gas biljke oslobađaju tokom fotosinteze?",
+      "correct": "Kiseonik",
+      "wrong": [
+        "Helijum",
+        "Azot",
+        "Metan"
+      ]
+    },
+    {
+      "id": "trivia-240",
+      "category": "Priroda",
+      "prompt": "Koji raznobojni luk nastaje kad Sunčeva svetlost prolazi kroz kapi kiše?",
+      "correct": "Duga",
+      "wrong": [
+        "Magla",
+        "Grad",
+        "Sneg"
+      ]
+    },
+    {
+      "id": "trivia-241",
+      "category": "Priroda",
+      "prompt": "Koji oblik padavina čine kuglice leda?",
+      "correct": "Grad",
+      "wrong": [
+        "Rosa",
+        "Kiša",
+        "Magla"
+      ]
+    },
+    {
+      "id": "trivia-242",
+      "category": "Priroda",
+      "prompt": "Kako se zove kretanje vazduha u atmosferi koje osećamo napolju?",
+      "correct": "Vetar",
+      "wrong": [
+        "Plima",
+        "Oseka",
+        "Rosa"
+      ]
+    },
+    {
+      "id": "trivia-243",
+      "category": "Priroda",
+      "prompt": "Kako zovemo sneg koji se velikom brzinom obrušava niz planinu?",
+      "correct": "Lavina",
+      "wrong": [
+        "Oluja",
+        "Poplava",
+        "Magla"
+      ]
+    },
+    {
+      "id": "trivia-244",
+      "category": "Priroda",
+      "prompt": "Šta iz vulkana ističe na površinu Zemlje?",
+      "correct": "Lava",
+      "wrong": [
+        "Led",
+        "Pesak",
+        "Ugalj"
+      ]
+    },
+    {
+      "id": "trivia-245",
+      "category": "Priroda",
+      "prompt": "Kako se zove periodično podizanje nivoa mora?",
+      "correct": "Plima",
+      "wrong": [
+        "Oseka",
+        "Bura",
+        "Magla"
+      ]
+    },
+    {
+      "id": "trivia-246",
+      "category": "Priroda",
+      "prompt": "Kako se zove zaleđena voda koja pluta morem u velikom komadu?",
+      "correct": "Ledeni breg",
+      "wrong": [
+        "Atol",
+        "Koralni greben",
+        "Poluostrvo"
+      ]
+    },
+    {
+      "id": "trivia-247",
+      "category": "Telo i nauka",
+      "prompt": "Koji organ pumpa krv kroz telo?",
+      "correct": "Srce",
+      "wrong": [
+        "Želudac",
+        "Bubreg",
+        "Jetra"
+      ]
+    },
+    {
+      "id": "trivia-248",
+      "category": "Telo i nauka",
+      "prompt": "Kojim organima udišemo vazduh i razmenjujemo gasove?",
+      "correct": "Plućima",
+      "wrong": [
+        "Bubrezima",
+        "Crevima",
+        "Kostima"
+      ]
+    },
+    {
+      "id": "trivia-249",
+      "category": "Telo i nauka",
+      "prompt": "Koji organ se nalazi u lobanji i upravlja mislima?",
+      "correct": "Mozak",
+      "wrong": [
+        "Srce",
+        "Jetra",
+        "Želudac"
+      ]
+    },
+    {
+      "id": "trivia-250",
+      "category": "Telo i nauka",
+      "prompt": "Koje čulo koristimo dok mirišemo cveće?",
+      "correct": "Njuh",
+      "wrong": [
+        "Sluh",
+        "Vid",
+        "Dodir"
+      ]
+    },
+    {
+      "id": "trivia-251",
+      "category": "Telo i nauka",
+      "prompt": "Koji deo oka određuje njegovu boju?",
+      "correct": "Dužica",
+      "wrong": [
+        "Zenica",
+        "Rožnjača",
+        "Sočivo"
+      ]
+    },
+    {
+      "id": "trivia-252",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove crni otvor u sredini oka?",
+      "correct": "Zenica",
+      "wrong": [
+        "Obrva",
+        "Trepavica",
+        "Kapak"
+      ]
+    },
+    {
+      "id": "trivia-253",
+      "category": "Telo i nauka",
+      "prompt": "Koji organ u ustima pomaže da osetimo ukus hrane?",
+      "correct": "Jezik",
+      "wrong": [
+        "Zub",
+        "Usna",
+        "Vilica"
+      ]
+    },
+    {
+      "id": "trivia-254",
+      "category": "Telo i nauka",
+      "prompt": "Koji zubi služe za odsecanje zalogaja?",
+      "correct": "Sekutići",
+      "wrong": [
+        "Kutnjaci",
+        "Umnjaci",
+        "Pretkutnjaci"
+      ]
+    },
+    {
+      "id": "trivia-255",
+      "category": "Telo i nauka",
+      "prompt": "Koliko mlečnih zuba dete obično ima kad svi izrastu?",
+      "correct": "20",
+      "wrong": [
+        "12",
+        "24",
+        "32"
+      ]
+    },
+    {
+      "id": "trivia-256",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove skup svih kostiju u telu?",
+      "correct": "Skelet",
+      "wrong": [
+        "Krvotok",
+        "Mišić",
+        "Disajni sistem"
+      ]
+    },
+    {
+      "id": "trivia-257",
+      "category": "Telo i nauka",
+      "prompt": "Koji zglob spaja butinu i potkolenicu?",
+      "correct": "Koleno",
+      "wrong": [
+        "Lakat",
+        "Rame",
+        "Ručni zglob"
+      ]
+    },
+    {
+      "id": "trivia-258",
+      "category": "Telo i nauka",
+      "prompt": "Kako zovemo kičmene kosti poređane jednu iznad druge?",
+      "correct": "Pršljenovi",
+      "wrong": [
+        "Rebra",
+        "Lopatice",
+        "Članci prstiju"
+      ]
+    },
+    {
+      "id": "trivia-259",
+      "category": "Telo i nauka",
+      "prompt": "Koji krvni sudovi odvode krv iz srca?",
+      "correct": "Arterije",
+      "wrong": [
+        "Vene",
+        "Nervi",
+        "Tetive"
+      ]
+    },
+    {
+      "id": "trivia-260",
+      "category": "Telo i nauka",
+      "prompt": "Koja krvna zrnca prenose kiseonik?",
+      "correct": "Crvena",
+      "wrong": [
+        "Bela",
+        "Obe vrste podjednako",
+        "Nijedna"
+      ]
+    },
+    {
+      "id": "trivia-261",
+      "category": "Telo i nauka",
+      "prompt": "Koji organ privremeno čuva hranu i meša je sa kiselinom?",
+      "correct": "Želudac",
+      "wrong": [
+        "Srce",
+        "Bubreg",
+        "Mozak"
+      ]
+    },
+    {
+      "id": "trivia-262",
+      "category": "Telo i nauka",
+      "prompt": "Koji par organa filtrira krv i stvara mokraću?",
+      "correct": "Bubrezi",
+      "wrong": [
+        "Pluća",
+        "Oči",
+        "Uši"
+      ]
+    },
+    {
+      "id": "trivia-263",
+      "category": "Telo i nauka",
+      "prompt": "Koji mineral je važan za čvrstinu kostiju i zuba?",
+      "correct": "Kalcijum",
+      "wrong": [
+        "Helijum",
+        "Neon",
+        "Živa"
+      ]
+    },
+    {
+      "id": "trivia-264",
+      "category": "Telo i nauka",
+      "prompt": "Čime merimo telesnu temperaturu?",
+      "correct": "Toplomerom",
+      "wrong": [
+        "Vagom",
+        "Kompasom",
+        "Lenjirom"
+      ]
+    },
+    {
+      "id": "trivia-265",
+      "category": "Telo i nauka",
+      "prompt": "Ko pregleda i leči zube?",
+      "correct": "Stomatolog",
+      "wrong": [
+        "Kardiolog",
+        "Dermatolog",
+        "Pedijatar"
+      ]
+    },
+    {
+      "id": "trivia-266",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove lekar za životinje?",
+      "correct": "Veterinar",
+      "wrong": [
+        "Apotekar",
+        "Biolog",
+        "Hirurg za ljude"
+      ]
+    },
+    {
+      "id": "trivia-267",
+      "category": "Telo i nauka",
+      "prompt": "Šta je hemijska formula vode?",
+      "correct": "H₂O",
+      "wrong": [
+        "CO₂",
+        "O₂",
+        "NaCl"
+      ]
+    },
+    {
+      "id": "trivia-268",
+      "category": "Telo i nauka",
+      "prompt": "Koji je hemijski simbol za kiseonik?",
+      "correct": "O",
+      "wrong": [
+        "K",
+        "S",
+        "H"
+      ]
+    },
+    {
+      "id": "trivia-269",
+      "category": "Telo i nauka",
+      "prompt": "Koji metal ima oznaku Fe?",
+      "correct": "Gvožđe",
+      "wrong": [
+        "Zlato",
+        "Srebro",
+        "Bakar"
+      ]
+    },
+    {
+      "id": "trivia-270",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove čvrsto stanje vode?",
+      "correct": "Led",
+      "wrong": [
+        "Para",
+        "Magla",
+        "Rosa"
+      ]
+    },
+    {
+      "id": "trivia-271",
+      "category": "Telo i nauka",
+      "prompt": "Na koliko stepeni Celzijusa se čista voda ledi pri normalnom pritisku?",
+      "correct": "0",
+      "wrong": [
+        "10",
+        "32",
+        "100"
+      ]
+    },
+    {
+      "id": "trivia-272",
+      "category": "Telo i nauka",
+      "prompt": "Na koliko stepeni Celzijusa voda ključa na nivou mora?",
+      "correct": "100",
+      "wrong": [
+        "50",
+        "80",
+        "120"
+      ]
+    },
+    {
+      "id": "trivia-273",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove prelazak tečnosti u gas na njenoj površini?",
+      "correct": "Isparavanje",
+      "wrong": [
+        "Topljenje",
+        "Zamrzavanje",
+        "Kondenzacija"
+      ]
+    },
+    {
+      "id": "trivia-274",
+      "category": "Telo i nauka",
+      "prompt": "Šta od navedenog privlači običan magnet?",
+      "correct": "Gvozdeni ekser",
+      "wrong": [
+        "Drvenu kocku",
+        "Plastičnu čašu",
+        "Papirnu maramicu"
+      ]
+    },
+    {
+      "id": "trivia-275",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove sila kojom Zemlja privlači predmete?",
+      "correct": "Gravitacija",
+      "wrong": [
+        "Trenje",
+        "Potisak",
+        "Elastična sila"
+      ]
+    },
+    {
+      "id": "trivia-276",
+      "category": "Telo i nauka",
+      "prompt": "Zašto vidimo munju pre nego što čujemo grmljavinu?",
+      "correct": "Svetlost je brža",
+      "wrong": [
+        "Zvuk je brži",
+        "Munja je hladna",
+        "Zbog rotacije Zemlje"
+      ]
+    },
+    {
+      "id": "trivia-277",
+      "category": "Telo i nauka",
+      "prompt": "Čime se posmatraju veoma sitni predmeti u laboratoriji?",
+      "correct": "Mikroskopom",
+      "wrong": [
+        "Teleskopom",
+        "Periskopom",
+        "Kompasom"
+      ]
+    },
+    {
+      "id": "trivia-278",
+      "category": "Telo i nauka",
+      "prompt": "Koji uređaj astronomi koriste za posmatranje udaljenih zvezda?",
+      "correct": "Teleskop",
+      "wrong": [
+        "Mikrofon",
+        "Mikroskop",
+        "Termometar"
+      ]
+    },
+    {
+      "id": "trivia-279",
+      "category": "Telo i nauka",
+      "prompt": "Koja zvezda je najbliža Zemlji?",
+      "correct": "Sunce",
+      "wrong": [
+        "Severnjača",
+        "Sirijus",
+        "Vega"
+      ]
+    },
+    {
+      "id": "trivia-280",
+      "category": "Telo i nauka",
+      "prompt": "Koliko planeta ima Sunčev sistem?",
+      "correct": "8",
+      "wrong": [
+        "7",
+        "9",
+        "12"
+      ]
+    },
+    {
+      "id": "trivia-281",
+      "category": "Telo i nauka",
+      "prompt": "Koju planetu zovemo Crvena planeta?",
+      "correct": "Mars",
+      "wrong": [
+        "Venera",
+        "Saturn",
+        "Merkur"
+      ]
+    },
+    {
+      "id": "trivia-282",
+      "category": "Telo i nauka",
+      "prompt": "Koja planeta ima najupadljivije prstenove?",
+      "correct": "Saturn",
+      "wrong": [
+        "Zemlja",
+        "Venera",
+        "Mars"
+      ]
+    },
+    {
+      "id": "trivia-283",
+      "category": "Telo i nauka",
+      "prompt": "Koja je Zemlja planeta po udaljenosti od Sunca?",
+      "correct": "Treća",
+      "wrong": [
+        "Prva",
+        "Druga",
+        "Peta"
+      ]
+    },
+    {
+      "id": "trivia-284",
+      "category": "Telo i nauka",
+      "prompt": "Šta se smenjuje zbog okretanja Zemlje oko svoje ose?",
+      "correct": "Dan i noć",
+      "wrong": [
+        "Godišnja doba",
+        "Meseci u godini",
+        "Mesečeve mene"
+      ]
+    },
+    {
+      "id": "trivia-285",
+      "category": "Telo i nauka",
+      "prompt": "Koliko Zemlji približno treba za jedan krug oko Sunca?",
+      "correct": "Godinu dana",
+      "wrong": [
+        "Jedan dan",
+        "Mesec dana",
+        "Deset godina"
+      ]
+    },
+    {
+      "id": "trivia-286",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove pojava kad je ceo osvetljeni disk Meseca vidljiv sa Zemlje?",
+      "correct": "Pun mesec",
+      "wrong": [
+        "Mlad mesec",
+        "Prva četvrt",
+        "Poslednja četvrt"
+      ]
+    },
+    {
+      "id": "trivia-287",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove putanja planete oko Sunca?",
+      "correct": "Orbita",
+      "wrong": [
+        "Horizont",
+        "Meridijan",
+        "Ekvator"
+      ]
+    },
+    {
+      "id": "trivia-288",
+      "category": "Telo i nauka",
+      "prompt": "Kako se zove čovek koji putuje u svemir?",
+      "correct": "Astronaut",
+      "wrong": [
+        "Astronom",
+        "Astrolog",
+        "Geolog"
+      ]
+    },
+    {
+      "id": "trivia-289",
+      "category": "Telo i nauka",
+      "prompt": "Koja sprava pokazuje strane sveta pomoću magnetne igle?",
+      "correct": "Kompas",
+      "wrong": [
+        "Štoperica",
+        "Sat",
+        "Vaga"
+      ]
+    },
+    {
+      "id": "trivia-290",
+      "category": "Telo i nauka",
+      "prompt": "Koja nauka proučava živa bića?",
+      "correct": "Biologija",
+      "wrong": [
+        "Geologija",
+        "Astronomija",
+        "Geometrija"
+      ]
+    },
+    {
+      "id": "trivia-291",
+      "category": "Svakodnevica",
+      "prompt": "Koji putni dokument koristiš kad lična karta nije dovoljna?",
+      "correct": "Pasoš",
+      "wrong": [
+        "Đačka knjižica",
+        "Račun",
+        "Diploma"
+      ]
+    },
+    {
+      "id": "trivia-292",
+      "category": "Svakodnevica",
+      "prompt": "Koji znak na semaforu nalaže zaustavljanje?",
+      "correct": "Crveno svetlo",
+      "wrong": [
+        "Zeleno svetlo",
+        "Plavo svetlo",
+        "Belo svetlo"
+      ]
+    },
+    {
+      "id": "trivia-293",
+      "category": "Svakodnevica",
+      "prompt": "Kako se zove obeleženi pešački prelaz sa belim prugama?",
+      "correct": "Zebra",
+      "wrong": [
+        "Tigar",
+        "Panda",
+        "Žirafa"
+      ]
+    },
+    {
+      "id": "trivia-294",
+      "category": "Svakodnevica",
+      "prompt": "Čemu služi retrovizor u automobilu?",
+      "correct": "Za pogled unazad",
+      "wrong": [
+        "Za promenu brzine",
+        "Za kočenje",
+        "Za grejanje"
+      ]
+    },
+    {
+      "id": "trivia-295",
+      "category": "Svakodnevica",
+      "prompt": "Ko upravlja putničkim avionom?",
+      "correct": "Pilot",
+      "wrong": [
+        "Mašinovođa",
+        "Kapetan broda",
+        "Kondukter"
+      ]
+    },
+    {
+      "id": "trivia-296",
+      "category": "Svakodnevica",
+      "prompt": "Ko upravlja lokomotivom?",
+      "correct": "Mašinovođa",
+      "wrong": [
+        "Pilot",
+        "Dispečer",
+        "Kontrolor leta"
+      ]
+    },
+    {
+      "id": "trivia-297",
+      "category": "Svakodnevica",
+      "prompt": "Šta meri brzinomer u automobilu?",
+      "correct": "Trenutnu brzinu",
+      "wrong": [
+        "Temperaturu ulja",
+        "Broj putnika",
+        "Količinu goriva"
+      ]
+    },
+    {
+      "id": "trivia-298",
+      "category": "Svakodnevica",
+      "prompt": "Koje prevozno sredstvo se kreće gradskim šinama po ulici?",
+      "correct": "Tramvaj",
+      "wrong": [
+        "Trolejbus",
+        "Autobus",
+        "Taksi"
+      ]
+    },
+    {
+      "id": "trivia-299",
+      "category": "Svakodnevica",
+      "prompt": "Kako se zove mesto gde avion poleće i sleće?",
+      "correct": "Pista",
+      "wrong": [
+        "Peron",
+        "Dok",
+        "Pristanište"
+      ]
+    },
+    {
+      "id": "trivia-300",
+      "category": "Svakodnevica",
+      "prompt": "Čemu služi sidro na brodu?",
+      "correct": "Da zadrži brod na mestu",
+      "wrong": [
+        "Za osvetljenje",
+        "Za određivanje dubine",
+        "Za skretanje"
+      ]
+    },
+    {
+      "id": "trivia-301",
+      "category": "Svakodnevica",
+      "prompt": "Ko izrađuje nameštaj od drveta?",
+      "correct": "Stolar",
+      "wrong": [
+        "Zidar",
+        "Električar",
+        "Vodoinstalater"
+      ]
+    },
+    {
+      "id": "trivia-302",
+      "category": "Svakodnevica",
+      "prompt": "Ko projektuje zgrade?",
+      "correct": "Arhitekta",
+      "wrong": [
+        "Farmaceut",
+        "Glumac",
+        "Konobar"
+      ]
+    },
+    {
+      "id": "trivia-303",
+      "category": "Svakodnevica",
+      "prompt": "Koji alat koristimo za zavrtanje šrafa?",
+      "correct": "Odvijač",
+      "wrong": [
+        "Testera",
+        "Turpija",
+        "Čekić"
+      ]
+    },
+    {
+      "id": "trivia-304",
+      "category": "Svakodnevica",
+      "prompt": "Koji uređaj održava hranu hladnom bez zamrzavanja?",
+      "correct": "Frižider",
+      "wrong": [
+        "Rerna",
+        "Toster",
+        "Bojler"
+      ]
+    },
+    {
+      "id": "trivia-305",
+      "category": "Svakodnevica",
+      "prompt": "Koji uređaj koristimo za ravnanje izgužvane odeće?",
+      "correct": "Pegla",
+      "wrong": [
+        "Fen",
+        "Usisivač",
+        "Mikser"
+      ]
+    },
+    {
+      "id": "trivia-306",
+      "category": "Svakodnevica",
+      "prompt": "Koja tkanina potiče od vlakana biljke pamuka?",
+      "correct": "Pamučna",
+      "wrong": [
+        "Vunena",
+        "Svilena",
+        "Kožna"
+      ]
+    },
+    {
+      "id": "trivia-307",
+      "category": "Svakodnevica",
+      "prompt": "Koja životinja nam daje vunu za džempere šišanjem runa?",
+      "correct": "Ovca",
+      "wrong": [
+        "Kokoška",
+        "Riba",
+        "Svinja"
+      ]
+    },
+    {
+      "id": "trivia-308",
+      "category": "Svakodnevica",
+      "prompt": "Koja ustanova pozajmljuje knjige čitaocima?",
+      "correct": "Biblioteka",
+      "wrong": [
+        "Knjižara",
+        "Štamparija",
+        "Pošta"
+      ]
+    },
+    {
+      "id": "trivia-309",
+      "category": "Svakodnevica",
+      "prompt": "Gde se obično kupuju lekovi?",
+      "correct": "U apoteci",
+      "wrong": [
+        "U pekari",
+        "Na kiosku",
+        "U knjižari"
+      ]
+    },
+    {
+      "id": "trivia-310",
+      "category": "Svakodnevica",
+      "prompt": "Kako se zove papir koji dobijamo kao potvrdu kupovine u prodavnici?",
+      "correct": "Račun",
+      "wrong": [
+        "Pasoš",
+        "Diploma",
+        "Ulaznica"
+      ]
+    },
+    {
+      "id": "trivia-311",
+      "category": "Svakodnevica",
+      "prompt": "Koja je zvanična valuta Srbije?",
+      "correct": "Dinar",
+      "wrong": [
+        "Evro",
+        "Marka",
+        "Forinta"
+      ]
+    },
+    {
+      "id": "trivia-312",
+      "category": "Svakodnevica",
+      "prompt": "Koju valutu koristi većina država Evropske unije?",
+      "correct": "Evro",
+      "wrong": [
+        "Dolar",
+        "Funta",
+        "Jen"
+      ]
+    },
+    {
+      "id": "trivia-313",
+      "category": "Svakodnevica",
+      "prompt": "Koja je valuta SAD?",
+      "correct": "Američki dolar",
+      "wrong": [
+        "Evro",
+        "Funta",
+        "Franak"
+      ]
+    },
+    {
+      "id": "trivia-314",
+      "category": "Svakodnevica",
+      "prompt": "Koliko para ima jedan dinar?",
+      "correct": "100",
+      "wrong": [
+        "10",
+        "50",
+        "1000"
+      ]
+    },
+    {
+      "id": "trivia-315",
+      "category": "Svakodnevica",
+      "prompt": "Šta znači skraćenica kg na pakovanju?",
+      "correct": "Kilogram",
+      "wrong": [
+        "Kilometar",
+        "Kilovat",
+        "Kilobajt"
+      ]
+    },
+    {
+      "id": "trivia-316",
+      "category": "Svakodnevica",
+      "prompt": "Čime meriš masu voća na pijaci?",
+      "correct": "Vagom",
+      "wrong": [
+        "Lenjirom",
+        "Satnicom",
+        "Termometrom"
+      ]
+    },
+    {
+      "id": "trivia-317",
+      "category": "Svakodnevica",
+      "prompt": "Koliko mililitara ima jedan litar?",
+      "correct": "1000",
+      "wrong": [
+        "100",
+        "10",
+        "500"
+      ]
+    },
+    {
+      "id": "trivia-318",
+      "category": "Svakodnevica",
+      "prompt": "Koji je tačan odnos metra i centimetra?",
+      "correct": "1 m = 100 cm",
+      "wrong": [
+        "1 m = 10 cm",
+        "1 m = 1000 cm",
+        "1 m = 50 cm"
+      ]
+    },
+    {
+      "id": "trivia-319",
+      "category": "Svakodnevica",
+      "prompt": "Koliko metara ima kilometar?",
+      "correct": "1000",
+      "wrong": [
+        "100",
+        "10",
+        "10000"
+      ]
+    },
+    {
+      "id": "trivia-320",
+      "category": "Svakodnevica",
+      "prompt": "Šta recikliranje omogućava?",
+      "correct": "Ponovnu upotrebu materijala",
+      "wrong": [
+        "Brže kvarenje hrane",
+        "Rast temperature",
+        "Veću buku"
+      ]
+    },
+    {
+      "id": "trivia-321",
+      "category": "Svakodnevica",
+      "prompt": "Koji izvor energije koristi vetrenjača?",
+      "correct": "Vetar",
+      "wrong": [
+        "Ugalj",
+        "Naftu",
+        "Plimu"
+      ]
+    },
+    {
+      "id": "trivia-322",
+      "category": "Svakodnevica",
+      "prompt": "Od čega solarni paneli proizvode električnu energiju?",
+      "correct": "Sunčeve svetlosti",
+      "wrong": [
+        "Zemnog gasa",
+        "Vetra",
+        "Morskih talasa"
+      ]
+    },
+    {
+      "id": "trivia-323",
+      "category": "Svakodnevica",
+      "prompt": "Šta najčešće koristimo da otključamo običan katanac sa ključanicom?",
+      "correct": "Ključ",
+      "wrong": [
+        "Četku",
+        "Kašiku",
+        "Iglicu za šivenje"
+      ]
+    },
+    {
+      "id": "trivia-324",
+      "category": "Svakodnevica",
+      "prompt": "Šta pokazuje kalendar?",
+      "correct": "Datume",
+      "wrong": [
+        "Brzinu",
+        "Temperaturu",
+        "Težinu"
+      ]
+    },
+    {
+      "id": "trivia-325",
+      "category": "Svakodnevica",
+      "prompt": "Kako se zove dan koji dolazi posle petka?",
+      "correct": "Subota",
+      "wrong": [
+        "Sreda",
+        "Nedelja",
+        "Ponedeljak"
+      ]
+    },
+    {
+      "id": "trivia-326",
+      "category": "Svakodnevica",
+      "prompt": "Koji mesec ima najmanje dana?",
+      "correct": "Februar",
+      "wrong": [
+        "April",
+        "Jun",
+        "Septembar"
+      ]
+    },
+    {
+      "id": "trivia-327",
+      "category": "Svakodnevica",
+      "prompt": "Koliko dana ima prestupna godina?",
+      "correct": "366",
+      "wrong": [
+        "365",
+        "364",
+        "360"
+      ]
+    },
+    {
+      "id": "trivia-328",
+      "category": "Svakodnevica",
+      "prompt": "Koji mesec dolazi odmah posle avgusta?",
+      "correct": "Septembar",
+      "wrong": [
+        "Jul",
+        "Oktobar",
+        "Novembar"
+      ]
+    },
+    {
+      "id": "trivia-329",
+      "category": "Svakodnevica",
+      "prompt": "Koji je poslednji mesec u godini?",
+      "correct": "Decembar",
+      "wrong": [
+        "Januar",
+        "Oktobar",
+        "Novembar"
+      ]
+    },
+    {
+      "id": "trivia-330",
+      "category": "Svakodnevica",
+      "prompt": "Koje godišnje doba dolazi posle zime?",
+      "correct": "Proleće",
+      "wrong": [
+        "Jesen",
+        "Leto",
+        "Zima"
+      ]
+    },
+    {
+      "id": "trivia-331",
+      "category": "Svakodnevica",
+      "prompt": "Koliko meseci traje četvrtina godine?",
+      "correct": "3",
+      "wrong": [
+        "2",
+        "4",
+        "6"
+      ]
+    },
+    {
+      "id": "trivia-332",
+      "category": "Svakodnevica",
+      "prompt": "Kako se zove period od deset godina?",
+      "correct": "Decenija",
+      "wrong": [
+        "Vek",
+        "Milenijum",
+        "Polugodište"
+      ]
+    },
+    {
+      "id": "trivia-333",
+      "category": "Svakodnevica",
+      "prompt": "Koliko godina ima jedan vek?",
+      "correct": "100",
+      "wrong": [
+        "10",
+        "1000",
+        "50"
+      ]
+    },
+    {
+      "id": "trivia-334",
+      "category": "Svakodnevica",
+      "prompt": "Koliko sati ima jedan dan?",
+      "correct": "24",
+      "wrong": [
+        "12",
+        "36",
+        "48"
+      ]
+    },
+    {
+      "id": "trivia-335",
+      "category": "Svakodnevica",
+      "prompt": "Koliko sekundi ima jedan minut?",
+      "correct": "60",
+      "wrong": [
+        "100",
+        "30",
+        "90"
+      ]
+    },
+    {
+      "id": "trivia-336",
+      "category": "Hrana",
+      "prompt": "Koje voće je glavni sastojak limunade?",
+      "correct": "Limun",
+      "wrong": [
+        "Jabuka",
+        "Banana",
+        "Mango"
+      ]
+    },
+    {
+      "id": "trivia-337",
+      "category": "Hrana",
+      "prompt": "Od čega se pravi maslinovo ulje?",
+      "correct": "Maslina",
+      "wrong": [
+        "Grožđa",
+        "Pšenice",
+        "Šljive"
+      ]
+    },
+    {
+      "id": "trivia-338",
+      "category": "Hrana",
+      "prompt": "Od koje biljke dobijamo kakao?",
+      "correct": "Kakaovca",
+      "wrong": [
+        "Kafe",
+        "Masline",
+        "Vanile"
+      ]
+    },
+    {
+      "id": "trivia-339",
+      "category": "Hrana",
+      "prompt": "Koji mlečni proizvod se dobija mućenjem pavlake?",
+      "correct": "Maslac",
+      "wrong": [
+        "Jogurt",
+        "Kefir",
+        "Kiselo mleko"
+      ]
+    },
+    {
+      "id": "trivia-340",
+      "category": "Hrana",
+      "prompt": "Šta se dodaje testu za hleb da naraste fermentacijom?",
+      "correct": "Kvasac",
+      "wrong": [
+        "So",
+        "Ulje",
+        "Voda"
+      ]
+    },
+    {
+      "id": "trivia-341",
+      "category": "Hrana",
+      "prompt": "Koja je osnovna namirnica za palentu?",
+      "correct": "Kukuruzni griz",
+      "wrong": [
+        "Pirinač",
+        "Ovas",
+        "Ječam"
+      ]
+    },
+    {
+      "id": "trivia-342",
+      "category": "Hrana",
+      "prompt": "Koji sastojak daje ajvaru karakterističnu crvenu boju?",
+      "correct": "Crvena paprika",
+      "wrong": [
+        "Šargarepa",
+        "Cvekla",
+        "Paradajz"
+      ]
+    },
+    {
+      "id": "trivia-343",
+      "category": "Hrana",
+      "prompt": "Kako se zove tradicionalna pita sa sirom i korama u Srbiji?",
+      "correct": "Gibanica",
+      "wrong": [
+        "Baklava",
+        "Krofna",
+        "Štrudla s makom"
+      ]
+    },
+    {
+      "id": "trivia-344",
+      "category": "Hrana",
+      "prompt": "Čime se najčešće uvija klasična zimska sarma u Srbiji?",
+      "correct": "Listom kiselog kupusa",
+      "wrong": [
+        "Testom za picu",
+        "Listom salate",
+        "Listom nane"
+      ]
+    },
+    {
+      "id": "trivia-345",
+      "category": "Hrana",
+      "prompt": "Koja zemlja je domovina pice iz Napulja?",
+      "correct": "Italija",
+      "wrong": [
+        "Francuska",
+        "Grčka",
+        "Španija"
+      ]
+    },
+    {
+      "id": "trivia-346",
+      "category": "Hrana",
+      "prompt": "Iz koje zemlje potiče suši?",
+      "correct": "Japan",
+      "wrong": [
+        "Indija",
+        "Italija",
+        "Meksiko"
+      ]
+    },
+    {
+      "id": "trivia-347",
+      "category": "Hrana",
+      "prompt": "Kako se zove duga, tanka italijanska testenina?",
+      "correct": "Špagete",
+      "wrong": [
+        "Lazanje",
+        "Pene",
+        "Ravioli"
+      ]
+    },
+    {
+      "id": "trivia-348",
+      "category": "Hrana",
+      "prompt": "Koji sir se tradicionalno stavlja na picu margaritu?",
+      "correct": "Mocarela",
+      "wrong": [
+        "Feta",
+        "Čedar",
+        "Gauda"
+      ]
+    },
+    {
+      "id": "trivia-349",
+      "category": "Hrana",
+      "prompt": "Koji mlečni proizvod sa živim kulturama se često pije uz burek?",
+      "correct": "Jogurt",
+      "wrong": [
+        "Maslac",
+        "Kačkavalj",
+        "Kajmak"
+      ]
+    },
+    {
+      "id": "trivia-350",
+      "category": "Hrana",
+      "prompt": "Od kog povrća se najčešće pravi pomfrit?",
+      "correct": "Krompira",
+      "wrong": [
+        "Cvekle",
+        "Kupusa",
+        "Tikve"
+      ]
+    },
+    {
+      "id": "trivia-351",
+      "category": "Hrana",
+      "prompt": "Koji jestivi deo šargarepe raste u zemlji?",
+      "correct": "Koren",
+      "wrong": [
+        "Plod",
+        "Cvet",
+        "List"
+      ]
+    },
+    {
+      "id": "trivia-352",
+      "category": "Hrana",
+      "prompt": "Koje voće je poznato po žutoj kori i izduženom obliku?",
+      "correct": "Banana",
+      "wrong": [
+        "Višnja",
+        "Jagoda",
+        "Borovnica"
+      ]
+    },
+    {
+      "id": "trivia-353",
+      "category": "Hrana",
+      "prompt": "Koji od ovih plodova je citrus?",
+      "correct": "Mandarina",
+      "wrong": [
+        "Kruška",
+        "Breskva",
+        "Trešnja"
+      ]
+    },
+    {
+      "id": "trivia-354",
+      "category": "Hrana",
+      "prompt": "Koja od ovih namirnica se dobija od soje?",
+      "correct": "Tofu",
+      "wrong": [
+        "Mocarela",
+        "Maslac",
+        "Slanina"
+      ]
+    },
+    {
+      "id": "trivia-355",
+      "category": "Hrana",
+      "prompt": "Koji od ovih začina ima ljut ukus?",
+      "correct": "Čili",
+      "wrong": [
+        "Vanila",
+        "Mirođija",
+        "Nana"
+      ]
+    },
+    {
+      "id": "trivia-356",
+      "category": "Hrana",
+      "prompt": "Šta je glavni sastojak omleta?",
+      "correct": "Jaja",
+      "wrong": [
+        "Pirinač",
+        "Brašno",
+        "Krompir"
+      ]
+    },
+    {
+      "id": "trivia-357",
+      "category": "Hrana",
+      "prompt": "Od koje životinje najčešće potiču jaja u prodavnici?",
+      "correct": "Kokoške",
+      "wrong": [
+        "Patke",
+        "Guske",
+        "Ćurke"
+      ]
+    },
+    {
+      "id": "trivia-358",
+      "category": "Hrana",
+      "prompt": "Koja od namirnica je mahunarka?",
+      "correct": "Grašak",
+      "wrong": [
+        "Krompir",
+        "Pšenica",
+        "Zelena salata"
+      ]
+    },
+    {
+      "id": "trivia-359",
+      "category": "Hrana",
+      "prompt": "Koje od ovih voćki imaju jednu košticu umesto više semenki?",
+      "correct": "Šljive",
+      "wrong": [
+        "Kruške",
+        "Dunje",
+        "Jabuke"
+      ]
+    },
+    {
+      "id": "trivia-360",
+      "category": "Hrana",
+      "prompt": "Od kog zrna se prave kokice?",
+      "correct": "Kukuruza",
+      "wrong": [
+        "Pirinača",
+        "Ovsa",
+        "Raži"
+      ]
+    },
+    {
+      "id": "trivia-361",
+      "category": "Hrana",
+      "prompt": "Koja je glavna tečnost u tradicionalnom kapućinu pored kafe?",
+      "correct": "Mleko",
+      "wrong": [
+        "Sok od jabuke",
+        "Limunada",
+        "Čaj"
+      ]
+    },
+    {
+      "id": "trivia-362",
+      "category": "Hrana",
+      "prompt": "Koji napitak nastaje ceđenjem narandže?",
+      "correct": "Sok",
+      "wrong": [
+        "Kafa",
+        "Mleko",
+        "Jogurt"
+      ]
+    },
+    {
+      "id": "trivia-363",
+      "category": "Hrana",
+      "prompt": "Koji ukus prepoznajemo kada probamo sirće?",
+      "correct": "Kiseo",
+      "wrong": [
+        "Sladak",
+        "Slan",
+        "Umami"
+      ]
+    },
+    {
+      "id": "trivia-364",
+      "category": "Hrana",
+      "prompt": "Kako se zove kuvanje hrane u vreloj vodi?",
+      "correct": "Barenje",
+      "wrong": [
+        "Pečenje",
+        "Prženje",
+        "Dimljenje"
+      ]
+    },
+    {
+      "id": "trivia-365",
+      "category": "Hrana",
+      "prompt": "Koji deo pribora za jelo koristimo za supu?",
+      "correct": "Kašiku",
+      "wrong": [
+        "Nož",
+        "Viljušku",
+        "Hvataljku"
+      ]
+    },
+    {
+      "id": "trivia-366",
+      "category": "Hrana",
+      "prompt": "Koji od ovih plodova ima jednu veliku košticu?",
+      "correct": "Breskva",
+      "wrong": [
+        "Jabuka",
+        "Lubenica",
+        "Jagoda"
+      ]
+    },
+    {
+      "id": "trivia-367",
+      "category": "Hrana",
+      "prompt": "Koja od ovih namirnica raste u grozdovima na palmi?",
+      "correct": "Urme",
+      "wrong": [
+        "Šljive",
+        "Trešnje",
+        "Kruške"
+      ]
+    },
+    {
+      "id": "trivia-368",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko stranica ima šestougao?",
+      "correct": "6",
+      "wrong": [
+        "5",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "trivia-369",
+      "category": "Brojevi i oblici",
+      "prompt": "Kako se zove trougao kome su sve stranice jednake?",
+      "correct": "Jednakostranični",
+      "wrong": [
+        "Pravougli",
+        "Raznostranični",
+        "Tupougli"
+      ]
+    },
+    {
+      "id": "trivia-370",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliki je zbir uglova u trouglu u ravni?",
+      "correct": "180°",
+      "wrong": [
+        "90°",
+        "270°",
+        "360°"
+      ]
+    },
+    {
+      "id": "trivia-371",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko stepeni ima prav ugao?",
+      "correct": "90°",
+      "wrong": [
+        "45°",
+        "180°",
+        "360°"
+      ]
+    },
+    {
+      "id": "trivia-372",
+      "category": "Brojevi i oblici",
+      "prompt": "Kako se zove duž od centra kruga do kružnice?",
+      "correct": "Poluprečnik",
+      "wrong": [
+        "Prečnik",
+        "Tetiva kroz centar",
+        "Obim"
+      ]
+    },
+    {
+      "id": "trivia-373",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je prečnik kruga čiji je poluprečnik 4 cm?",
+      "correct": "8 cm",
+      "wrong": [
+        "2 cm",
+        "4 cm",
+        "16 cm"
+      ]
+    },
+    {
+      "id": "trivia-374",
+      "category": "Brojevi i oblici",
+      "prompt": "Koje telo ima oblik fudbalske lopte?",
+      "correct": "Kugla",
+      "wrong": [
+        "Kupa",
+        "Kocka",
+        "Valjak"
+      ]
+    },
+    {
+      "id": "trivia-375",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko temena ima kocka?",
+      "correct": "8",
+      "wrong": [
+        "6",
+        "12",
+        "4"
+      ]
+    },
+    {
+      "id": "trivia-376",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko ivica ima kocka?",
+      "correct": "12",
+      "wrong": [
+        "6",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "id": "trivia-377",
+      "category": "Brojevi i oblici",
+      "prompt": "Kako se zove četvorougao sa četiri prava ugla i svim jednakim stranicama?",
+      "correct": "Kvadrat",
+      "wrong": [
+        "Trougao",
+        "Petougao",
+        "Krug"
+      ]
+    },
+    {
+      "id": "trivia-378",
+      "category": "Brojevi i oblici",
+      "prompt": "Kolika je površina kvadrata stranice 5 cm?",
+      "correct": "25 cm²",
+      "wrong": [
+        "20 cm²",
+        "10 cm²",
+        "15 cm²"
+      ]
+    },
+    {
+      "id": "trivia-379",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliki je obim pravougaonika stranica 3 cm i 5 cm?",
+      "correct": "16 cm",
+      "wrong": [
+        "15 cm",
+        "8 cm",
+        "24 cm"
+      ]
+    },
+    {
+      "id": "trivia-380",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je 7 puta 8?",
+      "correct": "56",
+      "wrong": [
+        "54",
+        "64",
+        "49"
+      ]
+    },
+    {
+      "id": "trivia-381",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je 144 podeljeno sa 12?",
+      "correct": "12",
+      "wrong": [
+        "14",
+        "10",
+        "16"
+      ]
+    },
+    {
+      "id": "trivia-382",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji je kvadratni koren iz 81?",
+      "correct": "9",
+      "wrong": [
+        "8",
+        "7",
+        "6"
+      ]
+    },
+    {
+      "id": "trivia-383",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je 2 na treći stepen?",
+      "correct": "8",
+      "wrong": [
+        "6",
+        "9",
+        "12"
+      ]
+    },
+    {
+      "id": "trivia-384",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji je najmanji dvocifreni prirodan broj?",
+      "correct": "10",
+      "wrong": [
+        "11",
+        "12",
+        "99"
+      ]
+    },
+    {
+      "id": "trivia-385",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji je najveći trocifreni broj?",
+      "correct": "999",
+      "wrong": [
+        "1000",
+        "900",
+        "990"
+      ]
+    },
+    {
+      "id": "trivia-386",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji od ovih brojeva je paran?",
+      "correct": "42",
+      "wrong": [
+        "35",
+        "57",
+        "69"
+      ]
+    },
+    {
+      "id": "trivia-387",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji od ovih brojeva je deljiv sa 5?",
+      "correct": "75",
+      "wrong": [
+        "72",
+        "78",
+        "71"
+      ]
+    },
+    {
+      "id": "trivia-388",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji od ovih brojeva je prost?",
+      "correct": "7",
+      "wrong": [
+        "9",
+        "15",
+        "21"
+      ]
+    },
+    {
+      "id": "trivia-389",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je 10% od 250?",
+      "correct": "25",
+      "wrong": [
+        "10",
+        "2,5",
+        "50"
+      ]
+    },
+    {
+      "id": "trivia-390",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji procenat predstavlja jedna polovina?",
+      "correct": "50%",
+      "wrong": [
+        "25%",
+        "75%",
+        "10%"
+      ]
+    },
+    {
+      "id": "trivia-391",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je tri četvrtine od 100?",
+      "correct": "75",
+      "wrong": [
+        "25",
+        "30",
+        "70"
+      ]
+    },
+    {
+      "id": "trivia-392",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je 0,5 + 0,25?",
+      "correct": "0,75",
+      "wrong": [
+        "0,30",
+        "0,55",
+        "0,125"
+      ]
+    },
+    {
+      "id": "trivia-393",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko je desetina u jednoj celini?",
+      "correct": "10",
+      "wrong": [
+        "5",
+        "100",
+        "2"
+      ]
+    },
+    {
+      "id": "trivia-394",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji znak u računanju predstavlja sabiranje?",
+      "correct": "Plus",
+      "wrong": [
+        "Minus",
+        "Puta",
+        "Podeljeno"
+      ]
+    },
+    {
+      "id": "trivia-395",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji broj dolazi sledeći u nizu 2, 4, 6, 8…?",
+      "correct": "10",
+      "wrong": [
+        "9",
+        "12",
+        "16"
+      ]
+    },
+    {
+      "id": "trivia-396",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko jaja ima u tucetu?",
+      "correct": "12",
+      "wrong": [
+        "10",
+        "6",
+        "20"
+      ]
+    },
+    {
+      "id": "trivia-397",
+      "category": "Brojevi i oblici",
+      "prompt": "Ako kupiš tri sveske po 100 dinara, koliko plaćaš?",
+      "correct": "300 dinara",
+      "wrong": [
+        "100 dinara",
+        "200 dinara",
+        "400 dinara"
+      ]
+    },
+    {
+      "id": "trivia-398",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko minuta traje utakmica od dva poluvremena po 30 minuta, bez pauze?",
+      "correct": "60",
+      "wrong": [
+        "45",
+        "90",
+        "75"
+      ]
+    },
+    {
+      "id": "trivia-399",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko sati prođe od 9 ujutru do 3 popodne istog dana?",
+      "correct": "6",
+      "wrong": [
+        "5",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "trivia-400",
+      "category": "Brojevi i oblici",
+      "prompt": "Koliko točkova ukupno imaju tri obična bicikla?",
+      "correct": "6",
+      "wrong": [
+        "3",
+        "9",
+        "12"
+      ]
+    },
+    {
+      "id": "trivia-401",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji rimski broj označava deset?",
+      "correct": "X",
+      "wrong": [
+        "V",
+        "I",
+        "L"
+      ]
+    },
+    {
+      "id": "trivia-402",
+      "category": "Brojevi i oblici",
+      "prompt": "Koji znak stavljamo između dve jednake vrednosti?",
+      "correct": "=",
+      "wrong": [
+        "<",
+        ">",
+        "+"
+      ]
+    },
+    {
+      "id": "trivia-403",
+      "category": "Jezik i kultura",
+      "prompt": "Koje je prvo slovo srpske azbuke?",
+      "correct": "A",
+      "wrong": [
+        "B",
+        "V",
+        "G"
+      ]
+    },
+    {
+      "id": "trivia-404",
+      "category": "Jezik i kultura",
+      "prompt": "Koje je poslednje slovo srpske ćirilice?",
+      "correct": "Š",
+      "wrong": [
+        "Ž",
+        "Dž",
+        "Č"
+      ]
+    },
+    {
+      "id": "trivia-405",
+      "category": "Jezik i kultura",
+      "prompt": "Koliko padeža ima srpski jezik?",
+      "correct": "7",
+      "wrong": [
+        "5",
+        "6",
+        "8"
+      ]
+    },
+    {
+      "id": "trivia-406",
+      "category": "Jezik i kultura",
+      "prompt": "Koliko samoglasnika ima srpski jezik?",
+      "correct": "5",
+      "wrong": [
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "trivia-407",
+      "category": "Jezik i kultura",
+      "prompt": "Koja reč označava radnju?",
+      "correct": "Trčati",
+      "wrong": [
+        "Trkač",
+        "Brz",
+        "Staza"
+      ]
+    },
+    {
+      "id": "trivia-408",
+      "category": "Jezik i kultura",
+      "prompt": "Koja od ovih reči je pridev?",
+      "correct": "Plav",
+      "wrong": [
+        "More",
+        "Plivati",
+        "Talas"
+      ]
+    },
+    {
+      "id": "trivia-409",
+      "category": "Jezik i kultura",
+      "prompt": "Šta je množina imenice „dete“ u uobičajenom govoru?",
+      "correct": "Deca",
+      "wrong": [
+        "Deti",
+        "Detevi",
+        "Detovi"
+      ]
+    },
+    {
+      "id": "trivia-410",
+      "category": "Jezik i kultura",
+      "prompt": "Koji je znak na kraju upitne rečenice?",
+      "correct": "Upitnik",
+      "wrong": [
+        "Tačka",
+        "Zapeta",
+        "Dvotačka"
+      ]
+    },
+    {
+      "id": "trivia-411",
+      "category": "Jezik i kultura",
+      "prompt": "Kako zovemo reči suprotnog značenja?",
+      "correct": "Antonimi",
+      "wrong": [
+        "Sinonimi",
+        "Homonimi",
+        "Akronimi"
+      ]
+    },
+    {
+      "id": "trivia-412",
+      "category": "Jezik i kultura",
+      "prompt": "Koja je reč suprotna pridevu „visok“?",
+      "correct": "Nizak",
+      "wrong": [
+        "Širok",
+        "Dubok",
+        "Tanak"
+      ]
+    },
+    {
+      "id": "trivia-413",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se pravilno piše odrični oblik glagola „znam“?",
+      "correct": "Ne znam",
+      "wrong": [
+        "Neznam",
+        "Ne-znam",
+        "Ne z nam"
+      ]
+    },
+    {
+      "id": "trivia-414",
+      "category": "Jezik i kultura",
+      "prompt": "Kojim slovom počinje vlastito ime?",
+      "correct": "Velikim",
+      "wrong": [
+        "Malim",
+        "Uvek slovom A",
+        "Uvek slovom I"
+      ]
+    },
+    {
+      "id": "trivia-415",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove glavni lik priče?",
+      "correct": "Protagonista",
+      "wrong": [
+        "Prevodilac",
+        "Čitalac",
+        "Izdavač"
+      ]
+    },
+    {
+      "id": "trivia-416",
+      "category": "Jezik i kultura",
+      "prompt": "Ko je reformisao srpsku ćirilicu u 19. veku?",
+      "correct": "Vuk Karadžić",
+      "wrong": [
+        "Ivo Andrić",
+        "Branko Ćopić",
+        "Jovan Dučić"
+      ]
+    },
+    {
+      "id": "trivia-417",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove knjiga koja objašnjava značenje reči?",
+      "correct": "Rečnik",
+      "wrong": [
+        "Atlas",
+        "Roman",
+        "Strip"
+      ]
+    },
+    {
+      "id": "trivia-418",
+      "category": "Jezik i kultura",
+      "prompt": "Koja bajka govori o devojci koja izgubi staklenu cipelicu?",
+      "correct": "Pepeljuga",
+      "wrong": [
+        "Snežana",
+        "Crvenkapa",
+        "Trnova Ružica"
+      ]
+    },
+    {
+      "id": "trivia-419",
+      "category": "Jezik i kultura",
+      "prompt": "Kome Crvenkapa nosi korpu?",
+      "correct": "Baki",
+      "wrong": [
+        "Bratu",
+        "Učiteljici",
+        "Kraljici"
+      ]
+    },
+    {
+      "id": "trivia-420",
+      "category": "Jezik i kultura",
+      "prompt": "Ko u bajci pokušava da oduva kućice tri praseta?",
+      "correct": "Vuk",
+      "wrong": [
+        "Lisica",
+        "Medved",
+        "Pas"
+      ]
+    },
+    {
+      "id": "trivia-421",
+      "category": "Jezik i kultura",
+      "prompt": "Ko je u priči ostavljao mrvice hleba sa sestrom Maricom?",
+      "correct": "Ivica",
+      "wrong": [
+        "Petar",
+        "Marko",
+        "Jovan"
+      ]
+    },
+    {
+      "id": "trivia-422",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove dečak od drveta kome raste nos kada laže?",
+      "correct": "Pinokio",
+      "wrong": [
+        "Petar Pan",
+        "Aladin",
+        "Robinson Kruso"
+      ]
+    },
+    {
+      "id": "trivia-423",
+      "category": "Jezik i kultura",
+      "prompt": "Koji jezik se pretežno govori u Argentini?",
+      "correct": "Španski",
+      "wrong": [
+        "Italijanski",
+        "Francuski",
+        "Nemački"
+      ]
+    },
+    {
+      "id": "trivia-424",
+      "category": "Jezik i kultura",
+      "prompt": "Na kom jeziku „thank you“ znači „hvala“?",
+      "correct": "Engleskom",
+      "wrong": [
+        "Španskom",
+        "Francuskom",
+        "Ruskom"
+      ]
+    },
+    {
+      "id": "trivia-425",
+      "category": "Jezik i kultura",
+      "prompt": "Šta na engleskom znači „red“ kada je reč o boji?",
+      "correct": "Crvena",
+      "wrong": [
+        "Zelena",
+        "Plava",
+        "Bela"
+      ]
+    },
+    {
+      "id": "trivia-426",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se na engleskom kaže „mačka“?",
+      "correct": "Cat",
+      "wrong": [
+        "Dog",
+        "Bird",
+        "Fish"
+      ]
+    },
+    {
+      "id": "trivia-427",
+      "category": "Jezik i kultura",
+      "prompt": "Koji instrument ima crne i bele dirke i pedale?",
+      "correct": "Klavir",
+      "wrong": [
+        "Violina",
+        "Flauta",
+        "Bubanj"
+      ]
+    },
+    {
+      "id": "trivia-428",
+      "category": "Jezik i kultura",
+      "prompt": "Koliko žica ima standardna gitara?",
+      "correct": "6",
+      "wrong": [
+        "4",
+        "5",
+        "8"
+      ]
+    },
+    {
+      "id": "trivia-429",
+      "category": "Jezik i kultura",
+      "prompt": "Ko vodi orkestar tokom izvođenja?",
+      "correct": "Dirigent",
+      "wrong": [
+        "Kostimograf",
+        "Reditelj",
+        "Pesnik"
+      ]
+    },
+    {
+      "id": "trivia-430",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove grupa pevača koja peva zajedno u više glasova?",
+      "correct": "Hor",
+      "wrong": [
+        "Balet",
+        "Žiri",
+        "Publika"
+      ]
+    },
+    {
+      "id": "trivia-431",
+      "category": "Jezik i kultura",
+      "prompt": "Koji uređaj pojačalu prenosi glas pevača na koncertu?",
+      "correct": "Mikrofon",
+      "wrong": [
+        "Projektor",
+        "Štampač",
+        "Monitor"
+      ]
+    },
+    {
+      "id": "trivia-432",
+      "category": "Jezik i kultura",
+      "prompt": "Koja nagrada se dodeljuje za film u obliku zlatne statuete u Holivudu?",
+      "correct": "Oskar",
+      "wrong": [
+        "Gremi",
+        "Nobelova nagrada",
+        "Pulicerova nagrada"
+      ]
+    },
+    {
+      "id": "trivia-433",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove glumac koji izvodi opasne scene umesto drugog glumca?",
+      "correct": "Kaskader",
+      "wrong": [
+        "Šminker",
+        "Statista",
+        "Scenarista"
+      ]
+    },
+    {
+      "id": "trivia-434",
+      "category": "Jezik i kultura",
+      "prompt": "Koja boja nastaje mešanjem plave i žute tempere?",
+      "correct": "Zelena",
+      "wrong": [
+        "Crvena",
+        "Narandžasta",
+        "Ljubičasta"
+      ]
+    },
+    {
+      "id": "trivia-435",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove slika na kojoj je prikazano lice neke osobe?",
+      "correct": "Portret",
+      "wrong": [
+        "Pejzaž",
+        "Mrtva priroda",
+        "Panorama grada"
+      ]
+    },
+    {
+      "id": "trivia-436",
+      "category": "Jezik i kultura",
+      "prompt": "Kako se zove umetnost oblikovanja skulptura?",
+      "correct": "Vajarstvo",
+      "wrong": [
+        "Slikarstvo",
+        "Poezija",
+        "Gluma"
+      ]
+    },
+    {
+      "id": "trivia-437",
+      "category": "Jezik i kultura",
+      "prompt": "U kojoj zemlji je nastao ples flamenko?",
+      "correct": "Španija",
+      "wrong": [
+        "Italija",
+        "Grčka",
+        "Poljska"
+      ]
+    },
+    {
+      "id": "trivia-438",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko igrača jednog fudbalskog tima obično počinje utakmicu na terenu?",
+      "correct": "11",
+      "wrong": [
+        "9",
+        "10",
+        "12"
+      ]
+    },
+    {
+      "id": "trivia-439",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko traje regularni deo seniorske fudbalske utakmice bez nadoknade?",
+      "correct": "90 minuta",
+      "wrong": [
+        "60 minuta",
+        "80 minuta",
+        "120 minuta"
+      ]
+    },
+    {
+      "id": "trivia-440",
+      "category": "Sport i razonoda",
+      "prompt": "Šta znači crveni karton u fudbalu?",
+      "correct": "Isključenje",
+      "wrong": [
+        "Upozorenje",
+        "Kraj poluvremena",
+        "Izmena igrača"
+      ]
+    },
+    {
+      "id": "trivia-441",
+      "category": "Sport i razonoda",
+      "prompt": "Ko sme rukama da odbrani šut u svom kaznenom prostoru u fudbalu?",
+      "correct": "Golman",
+      "wrong": [
+        "Kapiten",
+        "Napadač",
+        "Levi bek"
+      ]
+    },
+    {
+      "id": "trivia-442",
+      "category": "Sport i razonoda",
+      "prompt": "Kako se u fudbalu zove udarac iz ugla?",
+      "correct": "Korner",
+      "wrong": [
+        "Penal",
+        "Aut",
+        "Ofsajd"
+      ]
+    },
+    {
+      "id": "trivia-443",
+      "category": "Sport i razonoda",
+      "prompt": "Za koju reprezentaciju je Lionel Mesi nastupao kao kapiten?",
+      "correct": "Argentinu",
+      "wrong": [
+        "Brazil",
+        "Španiju",
+        "Portugal"
+      ]
+    },
+    {
+      "id": "trivia-444",
+      "category": "Sport i razonoda",
+      "prompt": "Koji sport je proslavio Novaka Đokovića?",
+      "correct": "Tenis",
+      "wrong": [
+        "Košarka",
+        "Fudbal",
+        "Vaterpolo"
+      ]
+    },
+    {
+      "id": "trivia-445",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko poena u tenisu označava prvi osvojeni poen u običnom gemu?",
+      "correct": "15",
+      "wrong": [
+        "10",
+        "20",
+        "30"
+      ]
+    },
+    {
+      "id": "trivia-446",
+      "category": "Sport i razonoda",
+      "prompt": "Koji sport se igra na ledu palicama i pakom?",
+      "correct": "Hokej",
+      "wrong": [
+        "Polo",
+        "Golf",
+        "Ragbi"
+      ]
+    },
+    {
+      "id": "trivia-447",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko igrača jednog tima je na terenu u standardnoj košarci?",
+      "correct": "5",
+      "wrong": [
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "trivia-448",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko poena u košarci vredi pogodak iz igre iza linije za tri poena?",
+      "correct": "3",
+      "wrong": [
+        "1",
+        "2",
+        "4"
+      ]
+    },
+    {
+      "id": "trivia-449",
+      "category": "Sport i razonoda",
+      "prompt": "Kako se zove vođenje lopte odbijanjem od podloge u košarci?",
+      "correct": "Dribling",
+      "wrong": [
+        "Blokada",
+        "Zakucavanje",
+        "Skok"
+      ]
+    },
+    {
+      "id": "trivia-450",
+      "category": "Sport i razonoda",
+      "prompt": "Koji sport se igra u bazenu sa dva gola?",
+      "correct": "Vaterpolo",
+      "wrong": [
+        "Odbojka",
+        "Rukomet",
+        "Hokej"
+      ]
+    },
+    {
+      "id": "trivia-451",
+      "category": "Sport i razonoda",
+      "prompt": "Koji sport se vozi na dva točka sa pedalama?",
+      "correct": "Biciklizam",
+      "wrong": [
+        "Veslanje",
+        "Karling",
+        "Bob"
+      ]
+    },
+    {
+      "id": "trivia-452",
+      "category": "Sport i razonoda",
+      "prompt": "U kom sportu se koriste velike meke rukavice i ring?",
+      "correct": "Boks",
+      "wrong": [
+        "Tenis",
+        "Plivanje",
+        "Šah"
+      ]
+    },
+    {
+      "id": "trivia-453",
+      "category": "Sport i razonoda",
+      "prompt": "Koji se sport igra na terenu sa rupama u koje se ubacuje mala loptica?",
+      "correct": "Golf",
+      "wrong": [
+        "Polo",
+        "Skvoš",
+        "Kriket"
+      ]
+    },
+    {
+      "id": "trivia-454",
+      "category": "Sport i razonoda",
+      "prompt": "U kom sportu takmičar preskače letvicu uz pomoć savitljive motke?",
+      "correct": "Skok s motkom",
+      "wrong": [
+        "Skok udalj",
+        "Troskok",
+        "Skok u vodu"
+      ]
+    },
+    {
+      "id": "trivia-455",
+      "category": "Sport i razonoda",
+      "prompt": "Kako se zove trčanje na kratkim stazama punom brzinom?",
+      "correct": "Sprint",
+      "wrong": [
+        "Maraton",
+        "Hodanje",
+        "Štafetna predaja"
+      ]
+    },
+    {
+      "id": "trivia-456",
+      "category": "Sport i razonoda",
+      "prompt": "Kojim prevoznim sredstvima se takmiče vozači Formule 1?",
+      "correct": "Bolidima",
+      "wrong": [
+        "Motociklima",
+        "Kamionima",
+        "Biciklima"
+      ]
+    },
+    {
+      "id": "trivia-457",
+      "category": "Sport i razonoda",
+      "prompt": "Šta označava crno-bela karirana zastava u trci Formule 1?",
+      "correct": "Kraj trke",
+      "wrong": [
+        "Početak kvalifikacija",
+        "Obavezno stajanje",
+        "Kišu"
+      ]
+    },
+    {
+      "id": "trivia-458",
+      "category": "Sport i razonoda",
+      "prompt": "Koja medalja se obično dodeljuje za drugo mesto?",
+      "correct": "Srebrna",
+      "wrong": [
+        "Zlatna",
+        "Bronzana",
+        "Bakarna"
+      ]
+    },
+    {
+      "id": "trivia-459",
+      "category": "Sport i razonoda",
+      "prompt": "Na koliko godina se uobičajeno održavaju Letnje olimpijske igre?",
+      "correct": "4",
+      "wrong": [
+        "2",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "id": "trivia-460",
+      "category": "Sport i razonoda",
+      "prompt": "U kojoj zemlji su nastale antičke Olimpijske igre?",
+      "correct": "Grčka",
+      "wrong": [
+        "Italija",
+        "Egipat",
+        "Turska"
+      ]
+    },
+    {
+      "id": "trivia-461",
+      "category": "Sport i razonoda",
+      "prompt": "Koja šahovska figura se kreće u obliku slova L?",
+      "correct": "Skakač",
+      "wrong": [
+        "Top",
+        "Lovac",
+        "Kralj"
+      ]
+    },
+    {
+      "id": "trivia-462",
+      "category": "Sport i razonoda",
+      "prompt": "Koja je najmoćnija šahovska figura po mogućnostima kretanja?",
+      "correct": "Dama",
+      "wrong": [
+        "Kralj",
+        "Top",
+        "Pešak"
+      ]
+    },
+    {
+      "id": "trivia-463",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko figura ima jedan igrač na početku šahovske partije, sa pešacima?",
+      "correct": "16",
+      "wrong": [
+        "8",
+        "12",
+        "32"
+      ]
+    },
+    {
+      "id": "trivia-464",
+      "category": "Sport i razonoda",
+      "prompt": "Koji igrač povlači prvi potez u šahu?",
+      "correct": "Beli",
+      "wrong": [
+        "Crni",
+        "Stariji",
+        "Mlađi"
+      ]
+    },
+    {
+      "id": "trivia-465",
+      "category": "Sport i razonoda",
+      "prompt": "Kako zovemo napad na kralja iz kog nema izlaza?",
+      "correct": "Šah-mat",
+      "wrong": [
+        "Pat",
+        "Rokada",
+        "Remi"
+      ]
+    },
+    {
+      "id": "trivia-466",
+      "category": "Sport i razonoda",
+      "prompt": "Koji znak na kartama liči na srce?",
+      "correct": "Herc",
+      "wrong": [
+        "Pik",
+        "Tref",
+        "Karo"
+      ]
+    },
+    {
+      "id": "trivia-467",
+      "category": "Sport i razonoda",
+      "prompt": "Čime se gađa kružna tabla u pikadu?",
+      "correct": "Strelicama",
+      "wrong": [
+        "Lopticama",
+        "Diskovima",
+        "Kuglama"
+      ]
+    },
+    {
+      "id": "trivia-468",
+      "category": "Sport i razonoda",
+      "prompt": "Kako se zove igra slaganja delova slike?",
+      "correct": "Slagalica",
+      "wrong": [
+        "Šah",
+        "Domine",
+        "Pikado"
+      ]
+    },
+    {
+      "id": "trivia-469",
+      "category": "Sport i razonoda",
+      "prompt": "U kojoj igri se spajaju pločice sa istim brojem tačaka?",
+      "correct": "Domine",
+      "wrong": [
+        "Šah",
+        "Poker",
+        "Dame"
+      ]
+    },
+    {
+      "id": "trivia-470",
+      "category": "Sport i razonoda",
+      "prompt": "Koliko čunjeva ima na početku bacanja u standardnom američkom kuglanju?",
+      "correct": "10",
+      "wrong": [
+        "6",
+        "8",
+        "12"
+      ]
+    },
+    {
+      "id": "trivia-471",
+      "category": "Tehnologija",
+      "prompt": "Koji deo računara služi za kucanje teksta?",
+      "correct": "Tastatura",
+      "wrong": [
+        "Monitor",
+        "Zvučnik",
+        "Štampač"
+      ]
+    },
+    {
+      "id": "trivia-472",
+      "category": "Tehnologija",
+      "prompt": "Čime se najčešće pomera pokazivač na stonom računaru?",
+      "correct": "Mišem",
+      "wrong": [
+        "Štampačem",
+        "Mikrofonom",
+        "Zvučnikom"
+      ]
+    },
+    {
+      "id": "trivia-473",
+      "category": "Tehnologija",
+      "prompt": "Koji uređaj prenosi dokument sa papira u računar kao sliku?",
+      "correct": "Skener",
+      "wrong": [
+        "Projektor",
+        "Zvučnik",
+        "Ruter"
+      ]
+    },
+    {
+      "id": "trivia-474",
+      "category": "Tehnologija",
+      "prompt": "Šta radi štampač?",
+      "correct": "Prenosi dokument na papir",
+      "wrong": [
+        "Hladi računar",
+        "Puni bateriju",
+        "Snima zvuk"
+      ]
+    },
+    {
+      "id": "trivia-475",
+      "category": "Tehnologija",
+      "prompt": "Koja kombinacija tastera u Windowsu kopira označeni tekst?",
+      "correct": "Ctrl+C",
+      "wrong": [
+        "Ctrl+V",
+        "Ctrl+Z",
+        "Ctrl+P"
+      ]
+    },
+    {
+      "id": "trivia-476",
+      "category": "Tehnologija",
+      "prompt": "Koji taster ubacuje razmak između reči?",
+      "correct": "Razmaknica",
+      "wrong": [
+        "Enter",
+        "Esc",
+        "Shift"
+      ]
+    },
+    {
+      "id": "trivia-477",
+      "category": "Tehnologija",
+      "prompt": "Koji taster obično briše znak levo od kursora?",
+      "correct": "Backspace",
+      "wrong": [
+        "Shift",
+        "Tab",
+        "Enter"
+      ]
+    },
+    {
+      "id": "trivia-478",
+      "category": "Tehnologija",
+      "prompt": "Šta označava simbol lupe u većini aplikacija?",
+      "correct": "Pretragu",
+      "wrong": [
+        "Brisanje",
+        "Slanje",
+        "Štampu"
+      ]
+    },
+    {
+      "id": "trivia-479",
+      "category": "Tehnologija",
+      "prompt": "Koja od ovih ekstenzija obično označava fotografiju?",
+      "correct": "JPG",
+      "wrong": [
+        "MP3",
+        "TXT",
+        "EXE"
+      ]
+    },
+    {
+      "id": "trivia-480",
+      "category": "Tehnologija",
+      "prompt": "Koji format se najčešće koristi za muziku među ponuđenima?",
+      "correct": "MP3",
+      "wrong": [
+        "JPG",
+        "PNG",
+        "PDF"
+      ]
+    },
+    {
+      "id": "trivia-481",
+      "category": "Tehnologija",
+      "prompt": "Šta služi za prikaz slike sa računara na velikom platnu?",
+      "correct": "Projektor",
+      "wrong": [
+        "Skener",
+        "Tastatura",
+        "Miš"
+      ]
+    },
+    {
+      "id": "trivia-482",
+      "category": "Tehnologija",
+      "prompt": "Koji uređaj obično deli internet preko kućne Wi-Fi mreže?",
+      "correct": "Ruter",
+      "wrong": [
+        "Štampač",
+        "Kamera",
+        "Miš"
+      ]
+    },
+    {
+      "id": "trivia-483",
+      "category": "Tehnologija",
+      "prompt": "Kako se obično povezuju bežične slušalice sa telefonom?",
+      "correct": "Bluetooth",
+      "wrong": [
+        "GPS",
+        "HDMI",
+        "FM radio"
+      ]
+    },
+    {
+      "id": "trivia-484",
+      "category": "Tehnologija",
+      "prompt": "Čemu prvenstveno služi GPS u telefonu?",
+      "correct": "Određivanju položaja",
+      "wrong": [
+        "Snimanju glasa",
+        "Punjenju baterije",
+        "Pojačavanju zvuka"
+      ]
+    },
+    {
+      "id": "trivia-485",
+      "category": "Tehnologija",
+      "prompt": "Šta pokazuje oznaka baterije sa 100% na telefonu?",
+      "correct": "Punu bateriju",
+      "wrong": [
+        "Praznu bateriju",
+        "Isključen zvuk",
+        "Pun prostor za slike"
+      ]
+    },
+    {
+      "id": "trivia-486",
+      "category": "Tehnologija",
+      "prompt": "Koji simbol obično označava prilog u poruci elektronske pošte?",
+      "correct": "Spajalica",
+      "wrong": [
+        "Zvono",
+        "Oblak",
+        "Kanta"
+      ]
+    },
+    {
+      "id": "trivia-487",
+      "category": "Tehnologija",
+      "prompt": "Kako se naziva neželjena masovna elektronska pošta?",
+      "correct": "Spam",
+      "wrong": [
+        "Nacrt",
+        "Prilog",
+        "Kontakt"
+      ]
+    },
+    {
+      "id": "trivia-488",
+      "category": "Tehnologija",
+      "prompt": "Koja aplikacija služi za otvaranje veb-stranica?",
+      "correct": "Pregledač",
+      "wrong": [
+        "Kalkulator",
+        "Diktafon",
+        "Kalendar"
+      ]
+    },
+    {
+      "id": "trivia-489",
+      "category": "Tehnologija",
+      "prompt": "Šta obično radi ikonica kante za otpatke?",
+      "correct": "Briše stavku",
+      "wrong": [
+        "Kopira tekst",
+        "Otvara meni",
+        "Menja jezik"
+      ]
+    },
+    {
+      "id": "trivia-490",
+      "category": "Tehnologija",
+      "prompt": "Kako se zove mala slika koja predstavlja aplikaciju?",
+      "correct": "Ikonica",
+      "wrong": [
+        "Lozinka",
+        "Fascikla",
+        "Poruka"
+      ]
+    },
+    {
+      "id": "trivia-491",
+      "category": "Tehnologija",
+      "prompt": "Koji deo telefona služi za fotografisanje?",
+      "correct": "Kamera",
+      "wrong": [
+        "Mikrofon",
+        "Zvučnik",
+        "Baterija"
+      ]
+    },
+    {
+      "id": "trivia-492",
+      "category": "Tehnologija",
+      "prompt": "Šta je snimak ekrana?",
+      "correct": "Slika prikaza na ekranu",
+      "wrong": [
+        "Snimak razgovora",
+        "Vrsta punjača",
+        "Lozinka"
+      ]
+    },
+    {
+      "id": "trivia-493",
+      "category": "Tehnologija",
+      "prompt": "Koji priključak prenosi sliku i zvuk sa računara na TV jednim kablom?",
+      "correct": "HDMI",
+      "wrong": [
+        "VGA",
+        "Priključak za slušalice",
+        "PS/2"
+      ]
+    },
+    {
+      "id": "trivia-494",
+      "category": "Tehnologija",
+      "prompt": "Koja vrsta uređaja je laptop?",
+      "correct": "Prenosivi računar",
+      "wrong": [
+        "Fotoaparat",
+        "Štampač",
+        "Zvučnik"
+      ]
+    },
+    {
+      "id": "trivia-495",
+      "category": "Tehnologija",
+      "prompt": "Šta označava dugme sa dve uspravne crte u video-plejeru?",
+      "correct": "Pauzu",
+      "wrong": [
+        "Pojačavanje",
+        "Sledeći snimak",
+        "Snimanje"
+      ]
+    },
+    {
+      "id": "trivia-496",
+      "category": "Tehnologija",
+      "prompt": "Koja od ovih usluga služi za gledanje video-snimaka?",
+      "correct": "YouTube",
+      "wrong": [
+        "Kalkulator",
+        "Beležnica",
+        "Kompas"
+      ]
+    },
+    {
+      "id": "trivia-497",
+      "category": "Tehnologija",
+      "prompt": "Šta uglavnom znači precrtani zvučnik na telefonu?",
+      "correct": "Zvuk je isključen",
+      "wrong": [
+        "Baterija je prazna",
+        "Kamera radi",
+        "Poziv je u toku"
+      ]
+    },
+    {
+      "id": "trivia-498",
+      "category": "Tehnologija",
+      "prompt": "Šta koristimo za dopunjavanje baterije mobilnog telefona?",
+      "correct": "Punjač",
+      "wrong": [
+        "Štampač",
+        "Ruter",
+        "Projektor"
+      ]
+    },
+    {
+      "id": "trivia-499",
+      "category": "Tehnologija",
+      "prompt": "Kako se zove računarska kopija podataka za slučaj gubitka originala?",
+      "correct": "Rezervna kopija",
+      "wrong": [
+        "Prečica",
+        "Ikonica",
+        "Pozadina"
+      ]
+    },
+    {
+      "id": "trivia-500",
+      "category": "Tehnologija",
+      "prompt": "Čemu služi taster Enter prilikom pisanja običnog teksta?",
+      "correct": "Prelasku u novi red",
+      "wrong": [
+        "Brisanju dokumenta",
+        "Podešavanju osvetljenja",
+        "Promeni boje"
       ]
     }
   ],

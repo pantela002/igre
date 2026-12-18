@@ -6,7 +6,7 @@ Probaj.cmd ili Pokreni.cmd. Za izvorni kod prati uputstvo na kraju.
 PROBA NA JEDNOM RAČUNARU
 
 Otvori Probaj.cmd ili http://127.0.0.1:3212/test ako je proba već pokrenuta.
-Izaberi broj igrača (ti i botovi), pa jednu od 27 igara. Sa desne strane je
+Izaberi broj igrača (ti i botovi), pa jednu od 30 igara. Sa desne strane je
 kontroler. Pritisni SPREMAN/NA! i prati sliku na glavnom ekranu. Ponovi
 vraća istu igru na početak, a Izbor igara vraća katalog.
 
@@ -26,7 +26,7 @@ IGRA SA TELEFONIMA
    Adresa 127.0.0.1 važi samo na računaru, ne i na telefonima.
 3. Izaberi ime i izgled, zatim PRIDRUŽI SE! Telefon će zatražiti ceo ekran
    ako pregledač to omogućava. U Kontrole možeš podesiti veličine, stranu
-   džojstika, fiksni centar, vibraciju i način aktivacije u lavirintu.
+   džojstika, fiksni centar i vibraciju.
 4. Prvi telefon nosi krunu. TV i kapiten mogu menjati broj igara (1, 3, 5 ili
    7), izbor igara i zvuk. Uključivanje svih igara ne menja trajanje partije.
    Dugme Samo na telefonu bira jednu konkretnu igru. Nema ponavljanja unutar
@@ -56,14 +56,17 @@ CILJ I KOMANDE
  2. Brzi prst — u osam zadataka sačekaj traženi znak, boju, račun ili reč.
     Gleda se brzina; pogrešan ili prerani pritisak oduzima dva poena.
  3. Tenkovi u lavirintu — preživi tri runde. Meci se odbijaju, zato pazi
-    i na svoj hitac. U kontrolama možeš isključiti pucanje pri puštanju.
+    i na svoj hitac. Levo vozi, desno okreći kupolu, a za jedan hitac
+    dodirni PUCAJ. Puštanje džojstika ne puca. Tastatura: WASD za vožnju,
+    strelice za nišan i razmak za hitac.
  4. Sumo na ledu — pusti da se smer okrene, pa drži da izguraš druge sa sante.
  5. Vruća bomba — dotakni rivala da predaš bombu. Štedi sprint za kraj.
  6. Pod koji nestaje — izbegni pad i ostani poslednji. Ne stoj dugo na istoj
     pločici; treće oštećenje je ruši. Preskoči praznine.
  7. Nađi sebe — prepoznaj svog lika kretanjem. Obiđi pet statua i pogodi
     stvarne igrače, ne prolaznike. Tri promašaja te izbacuju.
- 8. Kviz — na osam pitanja biraj tačan odgovor. Brži pogoci vrede više.
+ 8. Trivia — osam nasumičnih lakih pitanja na srpskom. Brži pogoci vrede
+    više. Pitanja se ne ponavljaju do kraja ciklusa od 500 pitanja.
  9. Crtaj i pogađaj — biraj reč, crtaj, a ostali kucaju. I crtač dobija
     poene za pogotke. Kvačice nisu obavezne.
 10. Ko laže? — pogledaj svoj telefon u tajnosti. Redom naglas dajte po
@@ -107,6 +110,19 @@ CILJ I KOMANDE
     polja. Dodiruj ili prevlači vodoravno i uspravno. Ne prelazi crvene
     zidove i ne koristi polje dvaput. Dodir ranijeg polja skraćuje put.
     Najbrže rešenje pobeđuje. Ako niko ne završi, broje se pređeni koraci.
+28. Vrtlog sečiva — oko diska je po jedno mesto za svakog igrača. Svako
+    ima osam pokušaja. Dodirni BACI kad je put slobodan. Ako pogodiš već
+    zabodeni nož, gubiš taj pokušaj. Najviše pogodaka za 30 sekundi pobeđuje.
+29. Tajmer 2 — obe ekipe dobijaju isti cilj od 3 do 15 sekundi. Članovi
+    unutar ekipe mere redom po jednak deo. Za 9 s i troje igrača svako
+    meri 3 s: dodirne START, broji u sebi i dodirne STOP. Vreme čekanja
+    između igrača se ne računa. Prvi igrač se smenjuje. Manje propuštenih
+    poteza ima prednost, zatim zbir bliži cilju. Nerešeno ne donosi poen.
+    Na 2:2 igra se najkraći cilj deljiv veličinom oba tima. Prvi do 3 pobeđuje.
+30. Streličari — levim džojstikom se kreći i skoči nagore. Desnim nanišani,
+    drži za veću snagu pa pusti strelu. Pogodak oduzima jedno od tri srca
+    i odguruje te. Izbegavaj žute ivice. Poslednji u areni pobeđuje,
+    a nakon 90 sekundi odlučuju preostala srca.
 
 Poeni iz rundi određuju plasman u mini-igri. Za ukupnu tabelu važi isto
 bodovanje po mestu kao u drugim solo igrama, uključujući duplo finale.
@@ -117,7 +133,7 @@ U slučaju prekida veze otvori isti tab. Kratko osvežavanje telefona
 crtača vraća crtež. Osvežavanje TV-a prekida trenutnu rundu.
 
 U glavnom pregledaču čuva se istorija odigranih pitanja i reči. Zbirka ima
-445 pitanja i 500 pojmova, plus 20 skica za botove. Proba ima zasebnu
+500 pitanja i 500 pojmova, plus 20 skica za botove. Proba ima zasebnu
 istoriju. Lokalno izdanje koristi priloženi TV kod, grafiku i stilove.
 Kontroler i lokalni server napravljeni su zasebno.
 

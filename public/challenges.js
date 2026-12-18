@@ -4,12 +4,14 @@ const integer = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 const ink = '#241a45', gold = '#ffdb4d', mint = '#63ffcf';
 const percentage = value => `${(value / 10).toLocaleString('sr-Latn')}%`;
 
-export function newGames(Base, { text, box, circle, avatar, shuffle, clamp }) {
+export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tiles }) {
   function grid(ctx, lit, puzzle, path) {
     const center = i => [800 + (i % 5 - 2) * 108, 436 + (Math.floor(i / 5) - 2) * 108];
     for (const cell of cells) {
       const [x, y] = center(cell);
-      box(ctx, x - 50, y - 50, 100, 100, 17, lit?.includes(cell) ? gold : '#534788', 4, ink);
+      box(ctx, x - 50, y - 45, 100, 100, 17, ink);
+      box(ctx, x - 50, y - 50, 100, 100, 17, lit?.includes(cell) ? gold : '#6655b0', 4, ink);
+      box(ctx, x - 38, y - 41, 76, 7, 4, '#ffffff35');
     }
     if (!puzzle) return;
     if (path) {
@@ -179,12 +181,16 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp }) {
     draw(ctx) {
       const show = this.phase === 'show', watch = this.phase === 'watch';
       const { id, name } = this.game;
-      ctx.fillStyle = '#211946';
-      ctx.fillRect(0, 0, 1600, 900);
+      const [light, dark] = {
+        dots: ['#249cb0', '#2091a5'], pixels: ['#995be1', '#9052d7'],
+        split: ['#447ddb', '#3872ce'], network: ['#2eada0', '#22a093']
+      }[id];
+      tiles(ctx, light, dark, 88);
       if (!this.round) return;
       const seconds = (watch ? 2 : show ? 4 : this.duration) - this.frame / 60;
-      text(ctx, `${name}  ·  ${this.round}/${this.rounds}`, 800, 48, 40, gold);
-      box(ctx, 70, 92, 1460, 650, 36, '#332865', 6, '#7665bd');
+      text(ctx, `${name}  ·  ${this.round}/${this.rounds}`, 800, 48, 47, gold);
+      box(ctx, 53, 99, 1494, 632, 36, '#241a4570');
+      box(ctx, 53, 89, 1494, 632, 36, id === 'dots' && watch ? '#30255b' : '#fff8e5', 8, ink);
       if (id === 'dots') {
         if (watch) {
           for (const dot of this.dots) {
@@ -192,21 +198,21 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp }) {
             circle(ctx, dot.x + 16 * Math.sin(a), dot.y + 12 * Math.cos(a), 10, mint);
           }
         } else {
-          text(ctx, show ? `Tačno: ${this.target}` : 'Koliko je bilo tačkica?', 800, 355, 91, '#fff');
-          text(ctx, show ? 'Najmanja greška osvaja rundu' : 'Upiši broj na telefonu', 800, 480, 45, mint);
+          text(ctx, show ? `Tačno: ${this.target}` : 'Koliko je bilo tačkica?', 800, 355, 91, ink, { w: 0 });
+          text(ctx, show ? 'Najmanja greška osvaja rundu' : 'Upiši broj na telefonu', 800, 480, 45, dark, { w: 0 });
         }
       } else if (id === 'split') {
         text(ctx, this.prompt, 800, 230, 80, gold);
-        box(ctx, 220, 397, 1160, 14, 7, '#fff');
-        for (const x of [220, 1380]) circle(ctx, x, 404, 23, (x === 1380) === this.right ? gold : '#fff');
+        box(ctx, 220, 397, 1160, 14, 7, ink);
+        for (const x of [220, 1380]) circle(ctx, x, 404, 23, (x === 1380) === this.right ? gold : '#fff', 5);
         if (show) {
           const x = 220 + this.target * 1.16;
-          box(ctx, x - 5, 336, 10, 136, 4, mint);
+          box(ctx, x - 6, 336, 12, 136, 4, '#147657');
           for (const [p, answer] of this.answers) {
             circle(ctx, 220 + answer.value * 1.16, 352 + this.ps.indexOf(p) * 15, 12, p.col, 3, ink);
           }
         }
-        text(ctx, show ? `Cilj: ${percentage(this.right ? 1000 - this.target : this.target)}` : 'Označi mesto na telefonu', 800, 573, 46, mint);
+        text(ctx, show ? `Cilj: ${percentage(this.right ? 1000 - this.target : this.target)}` : 'Označi mesto na telefonu', 800, 573, 46, ink, { w: 0 });
       } else if (this.puzzle) {
         text(ctx, show ? 'Jedno od rešenja' : 'Spoji 1 → 6 kroz svih 25 polja', 800, 134, 36, '#fff');
         grid(ctx, null, this.puzzle, show ? this.solution : null);
@@ -214,16 +220,18 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp }) {
         text(ctx, watch ? 'Zapamti žuta polja!' : show ? 'Rešenje' : `Označi ${this.pattern.length} polja na telefonu`, 800, 134, 36, '#fff');
         grid(ctx, watch || show ? this.pattern : []);
       }
-      text(ctx, `${Math.ceil(seconds)} s`, 1440, 48, 35, mint);
+      box(ctx, 1360, 18, 160, 58, 28, ink);
+      text(ctx, `${Math.ceil(seconds)} s`, 1440, 48, 35, seconds < 4 ? gold : '#fff');
       const width = 1500 / this.ps.length;
       this.ps.forEach((p, i) => {
         const x = 50 + width * (i + .5);
         const answer = this.answers.get(p);
         const status = show ? `${answer?.label ?? '—'} · ${this.sc.get(p)} p` :
           answer ? '✔' : this.puzzle ? `${this.paths.get(p).length}/25` : `${this.sc.get(p)} p`;
-        circle(ctx, x, 751, 10, p.col, 2, '#fff');
-        text(ctx, p.name, x, 790, 30, '#fff', { max: width - 16 });
-        text(ctx, status, x, 842, 35, mint, { max: width - 12 });
+        box(ctx, x - 86, 755, 172, 134, 24, '#241a45af', 4, ink);
+        avatar(ctx, x, 767, 26, p.col, p.avatar, { mood: answer ? 'happy' : 'ok', noShadow: true });
+        text(ctx, p.name, x, 817, 26, '#fff', { max: 152 });
+        text(ctx, status, x, 860, 30, gold, { max: 152 });
       });
     }
   }
@@ -284,12 +292,13 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp }) {
       }
     }
     draw(ctx) {
-      ctx.fillStyle = '#172354';
-      ctx.fillRect(0, 0, 1600, 900);
-      for (let i = 0; i < 112; i++) circle(ctx, 85 + i % 14 * 110, 125 + Math.floor(i / 14) * 100, 3, '#505c96');
+      tiles(ctx, '#39ab82', '#32a079', 100);
+      box(ctx, 10, 75, 1580, 815, 30, null, 7, ink);
       for (const r of this.rings) {
-        circle(ctx, r.x, r.y, 24 + 2 * Math.sin(this.t * 5 + r.index), '#ffbe3828', 3, '#ffe48755');
-        circle(ctx, r.x, r.y, 16, ink, 8, gold);
+        circle(ctx, r.x, r.y + 5, 23, ink);
+        circle(ctx, r.x, r.y, 22 + 1.5 * Math.sin(this.t * 5 + r.index), gold, 4, ink);
+        circle(ctx, r.x, r.y, 10, '#269673', 3, ink);
+        circle(ctx, r.x - 10, r.y - 12, 3, '#fff');
       }
       for (const a of this.actors) {
         const { p, x, y } = a;

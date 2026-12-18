@@ -10,7 +10,7 @@ const panel = document.getElementById('panel');
 const net = document.getElementById('netbar');
 const params = new URLSearchParams(location.search);
 const testing = params.has('test') && window.parent !== window;
-const prefs = { fixed: true, swap: false, release: true, vibrate: true, stick: 1, buttons: 1,
+const prefs = { fixed: true, swap: false, vibrate: true, stick: 1, buttons: 1,
   ...storage.get('local', 'vi_controls') };
 const profile = testing ? { name: 'Ti', color: 1, avatar: 0 } :
   storage.get('local', 'vi_profile') ?? { name: '', color: 0, avatar: 0 };
@@ -121,7 +121,7 @@ function controls() {
   showPanel('controls', 'Kontrole', `<div class="cprev"><div class="cz"><i></i></div><div class="cb"><b></b><b></b></div></div>
     ${size('stick', 'Džojstik')}${size('buttons', 'Dugmad')}
     ${check('fixed', 'Fiksni centar džojstika')}${check('swap', 'Zameni levu i desnu stranu')}
-    ${check('release', 'Akcija pri puštanju džojstika u lavirintu')}${check('vibrate', 'Vibracija')}`);
+    ${check('vibrate', 'Vibracija')}`);
 }
 function games() {
   const { games, settings } = view;
@@ -166,6 +166,10 @@ function pageContent() {
   const title = `${view.emoji ? `<div class="emo">${esc(view.emoji)}</div>` : ''}
     <h1>${esc(view.title || '')}</h1>${view.sub ? `<p>${esc(view.sub)}</p>` : ''}`;
   switch (view.v) {
+    case 'clock':
+      return `<div class="team">${esc(view.team)}</div><h2>Tvoj deo: ${view.goal} s</h2>
+        <p>${view.running ? 'Broj u sebi, pa zaustavi.' : 'Pokreni kad budeš spreman.'}</p>
+        <button class="btn big ${view.running ? 'red' : ''}" data-do="clock">${view.running ? 'STOP' : 'START'}</button>`;
     case 'lobby': return lobby();
     case 'wait': return title;
     case 'ready':
@@ -330,6 +334,10 @@ document.addEventListener('click', event => {
     controls();
   }
   switch (data.do) {
+    case 'clock':
+      button.disabled = true;
+      act('clock', { running: view.running });
+      break;
     case 'controls': controls(); break;
     case 'full': full(true); break;
     case 'looks': looks(); break;
@@ -390,6 +398,10 @@ window.addEventListener('keydown', event => {
   if (panel.open || event.repeat || event.target.matches('input,button')) return;
   if (view?.v === 'choice' && /^[1-7]$/.test(event.key)) app.querySelector(`[data-choice="${Number(event.key) - 1}"]`)?.click();
   if (event.key === 'Enter' && view?.v === 'ready') act('ready');
+  if (event.code === 'Space' && view?.v === 'clock') {
+    event.preventDefault();
+    app.querySelector('[data-do="clock"]').click();
+  }
 });
 applyPrefs();
 if (testing || seat?.code === code) connect();

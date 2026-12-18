@@ -26,11 +26,12 @@ function track(element, start, move, end, signal) {
 function stick(element, fixed, change, release, signal) {
   const base = element.querySelector('.base');
   const knob = base.querySelector('.knob');
-  let x, y, radius, moved;
+  let x, y, radius;
   const aim = element.classList.contains('aim');
   function resize() {
     const max = aim ? 108 : Number(getComputedStyle(element).getPropertyValue('--diameter')) || 232;
-    const diameter = Math.max(1, Math.min(max, element.clientWidth - 14, element.clientHeight - (aim ? 30 : 14)));
+    const inset = element.classList.contains('sight') ? 48 : aim ? 30 : 14;
+    const diameter = Math.max(1, Math.min(max, element.clientWidth - 14, element.clientHeight - inset));
     base.style.width = base.style.height = `${diameter}px`;
   }
   resize();
@@ -43,7 +44,6 @@ function stick(element, fixed, change, release, signal) {
     const length = Math.hypot(dx, dy);
     const scale = length <= .08 ? 0 : (Math.min(length, 1) - .08) / (.92 * length);
     knob.style.transform = `translate(${dx * scale * radius}px,${dy * scale * radius}px)`;
-    moved ||= scale > 0;
     change(dx * scale, dy * scale, event.type === 'pointerdown');
   }
   return track(element, event => {
@@ -53,7 +53,6 @@ function stick(element, fixed, change, release, signal) {
     const left = rect.left + element.clientLeft;
     const top = rect.top + element.clientTop;
     radius = Math.max(1, half * .56);
-    moved = false;
     const cx = ring.left + half, cy = ring.top + ring.height / 2;
     // Touching a direction on the visible ring must never recenter it under the finger.
     const anchored = fixed || Math.hypot(event.clientX - cx, event.clientY - cy) <= half;
@@ -66,7 +65,7 @@ function stick(element, fixed, change, release, signal) {
   }, move, completed => {
     base.classList.remove('down');
     base.style.left = base.style.top = knob.style.transform = '';
-    release(completed, moved);
+    release(completed);
   }, signal);
 }
 
@@ -84,6 +83,7 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
   root.classList.toggle('with-stick', view.stick);
   root.classList.toggle('with-actions', !!view.btns.length);
   root.classList.toggle('racing', !!race);
+  root.classList.toggle('turret', !!view.turret);
   const split = !view.stick && view.btns[0].l.includes('LEVO');
   const raceButton = i => `<svg viewBox="0 0 24 24" aria-hidden="true">${raceIcons[i]}</svg>
     <strong>${i ? 'DRIFT' : 'TURBO'}</strong><small>${i ? 'Drži u krivini' : 'Dodirni'}</small>`;
@@ -99,7 +99,8 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
       <div class="zone" aria-label="${race ? 'Smer i gas' : 'Džojstik'}">${base}</div>
       <div class="stick-label">${race ? 'SMER I GAS' : 'KRETANJE'}<span class="direction">Povuci palcem</span></div>
     </div>` : ''}
-    ${buttons ? `<div class="bs${!view.stick && view.btns.length === 1 ? ' solo' : ''}${split ? ' lr' : ''}">${buttons}</div>` : ''}`;
+    ${buttons ? `<div class="bs${!view.stick && view.btns.length === 1 ? ' solo' : ''}${split ? ' lr' : ''}">
+      ${view.turret ? `<div class="sight" aria-label="Nišan"><b>NIŠAN</b>${base}</div>` : ''}${buttons}</div>` : ''}`;
   const session = crypto.getRandomValues(new Uint32Array(1))[0];
   const presses = [0, 0], aim = [0, 0, 0, 0], keys = new Set();
   const cancel = [];
@@ -134,10 +135,16 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
     transmit();
   }
   if (view.stick) {
-    cancel.push(stick(root.querySelector('.zone'), prefs.fixed, steer, (completed, moved) => {
-      if (completed && moved && view.fire && prefs.release) presses[0]++;
-      steer(0, 0, true);
-    }, signal));
+    cancel.push(stick(root.querySelector('.zone'), prefs.fixed, steer, () => steer(0, 0, true), signal));
+  }
+  if (view.turret) {
+    cancel.push(stick(root.querySelector('.sight'), true, (dx, dy, immediate) => {
+      if (Math.hypot(dx, dy) <= .1) return;
+      aim[0] = dx;
+      aim[1] = dy;
+      if (immediate) transmit();
+      else schedule();
+    }, transmit, signal));
   }
   controls.forEach((element, i) => {
     if (view.btns[i].aim) {
@@ -154,6 +161,19 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
   function keyboard(e, down) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const code = e.code;
+    if (view.turret && code.startsWith('Arrow')) {
+      e.preventDefault();
+      if (down) keys.add(code);
+      else keys.delete(code);
+      const dx = Number(keys.has('ArrowRight')) - Number(keys.has('ArrowLeft'));
+      const dy = Number(keys.has('ArrowDown')) - Number(keys.has('ArrowUp'));
+      if (dx || dy) {
+        aim[0] = dx;
+        aim[1] = dy;
+        transmit();
+      }
+      return;
+    }
     const index = split && code === 'ArrowLeft' || code === 'Space' ? 0 :
       split && code === 'ArrowRight' || code === 'KeyX' ? 1 : -1;
     if (index !== -1) {
@@ -164,7 +184,7 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
       e.preventDefault();
       if (down) keys.add(code);
       else keys.delete(code);
-      const key = (a, b) => Number(keys.has(a) || keys.has(b));
+      const key = (a, b) => Number((!view.turret && keys.has(a)) || keys.has(b));
       x = key('ArrowRight', 'KeyD') - key('ArrowLeft', 'KeyA');
       y = key('ArrowDown', 'KeyS') - key('ArrowUp', 'KeyW');
       const distance = 55 / Math.max(1, Math.hypot(x, y));
