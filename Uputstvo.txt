@@ -1,4 +1,4 @@
-VISOKE IGRE · lokalno izdanje
+STUDENJAK 1G IGRE · Igre za društvo
 
 Na računaru sa prenosivim Node.js i instaliranim zavisnostima otvori
 Probaj.cmd ili Pokreni.cmd. Za izvorni kod prati uputstvo na kraju.

@@ -45,7 +45,7 @@ export function createGameServer() {
     res.setHeader('Content-Security-Policy', `default-src 'self'; connect-src 'self' ws://${host} wss://${host}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'`);
     if (path === '/health') {
       res.setHeader('Content-Type', 'application/json');
-      return res.end('{"status":"ok","game":"visoke-igre"}');
+      return res.end('{"status":"ok","game":"studenjak-1g-igre"}');
     }
     if (!file) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -179,7 +179,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       if (error.code === 'EADDRINUSE' && process.argv.includes('--open')) {
         try {
           const result = await fetch(new URL('/health', url), { redirect: 'error', signal: AbortSignal.timeout(2000) });
-          if (result.ok && (await result.json()).game === 'visoke-igre') return openGame(url);
+          if (result.ok && (await result.json()).game === 'studenjak-1g-igre') return openGame(url);
         } catch (checkError) {
           console.warn('Ne mogu da proverim prethodno pokrenutu igru:', checkError.message);
         }
@@ -188,7 +188,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       process.exitCode = 1;
     });
     server.listen(port, host, () => {
-      console.log(`VISOKE IGRE  |  ${url}`);
+      console.log(`STUDENJAK 1G IGRE  |  ${url}`);
       console.log(lan ? 'Telefoni i računar moraju biti na istoj lokalnoj mreži.' : 'Samo za ovaj računar. Za telefone koristi Pokreni.cmd.');
       console.log('Ostavi prozor otvoren. Za kraj pritisni Ctrl+C.');
       openGame(url);

@@ -73,7 +73,7 @@ function join(error = '') {
   document.documentElement.style.setProperty('--tint', '#5b43b8');
   app.className = 'join';
   app.innerHTML = `<form id="join">
-    <h1 class="logo">VISOKE IGRE</h1>
+    <h1 class="logo">STUDENJAK 1G IGRE</h1>
     <input class="codein" id="code" aria-label="Kod sobe" value="${code}" maxlength="4" pattern="[A-Za-z]{4}" required autocapitalize="characters" autocomplete="off" placeholder="KOD SOBE">
     <input id="name" aria-label="Ime" value="${esc(profile.name)}" required maxlength="12" autocomplete="off" placeholder="Tvoje ime">
     <button type="button" class="buddy" data-do="looks"><span class="prev">${avatar(profile, 95)}</span>Promeni izgled</button>

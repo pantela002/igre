@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title Visoke igre - Lokalna mreza
+title Studenjak 1G igre - Lokalna mreza
 set "ARGS=--lan"
 if /i "%~1"=="--test" set "ARGS=--test"
 if not exist node_modules\ws\package.json (

@@ -7688,7 +7688,7 @@ function gi() {
         return;
     }
     if (L === `home`)
-        Qn.innerHTML = `<div class="home"><h1 class="logo">VISOKE<br>IGRE</h1><p>Glavni ekran na TV-u ili laptopu, a telefoni su kontroleri!</p><button id="mk" class="btn big">NAPRAVI SOBU</button><a class="btn alt" href="/play.html">PRIDRUŽI SE TELEFONOM</a><button id="gsel" class="btn alt">🎲 IZBOR IGARA (${wr().length}/${F.length})</button><a href="/test" class="btn blue lab-link">🎮 TEST IGARA</a></div>`,
+        Qn.innerHTML = `<div class="home"><h1 class="logo">STUDENJAK<br>1G IGRE</h1><p>Okupi ekipu pred ekranom. Svaki telefon je džojstik!</p><button id="mk" class="btn big">NAPRAVI SOBU</button><a class="btn alt" href="/play.html">PRIDRUŽI SE TELEFONOM</a><button id="gsel" class="btn alt">🎲 IZBOR IGARA (${wr().length}/${F.length})</button><a href="/test" class="btn blue lab-link">🎮 TEST IGARA</a></div>`,
         document.getElementById(`gsel`).onclick = () => {
             Ti(),
             _i = !0,
@@ -7709,7 +7709,7 @@ function gi() {
         const local = ['localhost', '127.0.0.1'].includes(location.hostname);
         const count = Math.min(H.len, allowedGames().length);
         Qn.innerHTML = `<div class="lobby"><div class="left card"><a href="${mi()}" target="_blank" rel="noopener" title="Otvori kontroler na računaru"><img id="qr" src="${pi}" width="400" height="400" alt="QR kod sobe"></a><div class="codel">KOD SOBE</div><div class="code">${ar}</div><div class="url">${local ? 'Klikni QR za probu na računaru.<br>Za telefone pokreni Pokreni.cmd.' : be(e)}</div></div>
-    <div class="right"><h1 class="logo sm">VISOKE IGRE</h1><div class="slots">${Array.from({
+    <div class="right"><h1 class="logo sm">STUDENJAK 1G IGRE</h1><div class="slots">${Array.from({
             length: capacity
         }, (e, t) => {
             let n = B[t];
