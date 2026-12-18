@@ -2095,6 +2095,12 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             w: 14,
             h: 720
         });
+        // Cache the walls near each maze cell, including contacts across cell boundaries.
+        this.localWalls = Array.from({length: 72}, (_, index) => {
+            const left = Et + (index % 12) * A, top = Dt + Math.floor(index / 12) * A;
+            return this.walls.filter(wall => wall.x <= left + A + 25 && wall.x + wall.w >= left - 25
+                && wall.y <= top + A + 25 && wall.y + wall.h >= top - 25);
+        });
         let a = l([[0, 0], [11, 5], [11, 0], [0, 5], [5, 0], [6, 5], [3, 3], [8, 2]].slice(0, Math.max(6, this.bs.length)));
         this.bs.forEach( (e, t) => {
             let[n,r] = a[t];
@@ -2118,6 +2124,11 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
         }
         )
     }
+    wallsAt(x, y) {
+        const col = u(Math.floor((x - Et) / A), 0, 11);
+        const row = u(Math.floor((y - Dt) / A), 0, 5);
+        return this.localWalls[row * 12 + col];
+    }
     update(e) {
         let n = this.between(e);
         for (let r of this.alive) {
@@ -2134,14 +2145,14 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             r.vy = Math.sin(r.face) * 190 * a,
             r.x += r.vx * e,
             r.y += r.vy * e,
-            r.solid(this.walls),
+            r.solid(this.wallsAt(r.x, r.y)),
             r.p.pressed(0) && r.cd <= 0 && !n && this.sh.filter(e => e.o === r && e.k !== `p`).length < 4) {
                 r.cd = .28;
                 let e = r.x + Math.cos(r.face) * 34
                   , n = r.y + Math.sin(r.face) * 34
                   , i = Math.cos(r.face)
                   , a = Math.sin(r.face);
-                this.walls.some(r => t(e, n, r, 7)) && (e = r.x,
+                this.wallsAt(e, n).some(r => t(e, n, r, 7)) && (e = r.x,
                 n = r.y);
                 let o = this.gun.get(r)
                   , s = o === `r` || o === `c` ? o : `n`
@@ -2194,12 +2205,12 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             for (let n = 0; n < 2; n++) {
                 let n = e / 2;
                 r.x += r.vx * n,
-                this.walls.some(e => t(r.x, r.y, e, 6)) && (r.x -= r.vx * n,
+                this.wallsAt(r.x, r.y).some(e => t(r.x, r.y, e, 6)) && (r.x -= r.vx * n,
                 r.vx *= -1,
                 r.b++,
                 this.sfx(`bounce`)),
                 r.y += r.vy * n,
-                this.walls.some(e => t(r.x, r.y, e, 6)) && (r.y -= r.vy * n,
+                this.wallsAt(r.x, r.y).some(e => t(r.x, r.y, e, 6)) && (r.y -= r.vy * n,
                 r.vy *= -1,
                 r.b++,
                 this.sfx(`bounce`))
@@ -2229,7 +2240,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
         this.sh = this.sh.filter(e => e.t < (e.k === `p` ? 1.4 : 6)),
         xt(this.alive, 0);
         for (let e of this.alive)
-            e.solid(this.walls)
+            e.solid(this.wallsAt(e.x, e.y))
     }
     burst(e) {
         this.sfx(`boom`),
@@ -2494,6 +2505,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
         return this.bs.filter(e => e.alive)
     }
     give(e) {
+        if (this.holder) this.holder.p.hud('Beži od bombe!');
+        e.p.hud('💣 Kod tebe je! Dodirni rivala.');
         this.holder = e,
         this.pass = .7,
         e.stun = .35,
@@ -2535,6 +2548,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
                 this.gap = 1.8,
                 e.p.stats.deaths++;
                 let t = this.lives.get(e.p) - 1;
+                e.p.hud(t > 0 ? 'Beži od bombe!' : 'Kraj za tebe');
                 this.lives.set(e.p, t),
                 e.p.fx(t <= 0 ? `ko` : `hit`, t <= 0 ? `BUM! Ispao si!` : `BUM! −1 ❤️`),
                 t <= 0 ? (e.alive = !1,
@@ -3407,32 +3421,9 @@ var qt = 60
         )
     }
 }
-  , Xt = [[[250, 250], [600, 180], [1e3, 190], [1370, 220], [1440, 450], [1340, 710], [1060, 760], [900, 560], [650, 520], [520, 730], [260, 750], [150, 500]], [[200, 210], [500, 165], [850, 175], [1380, 180], [1470, 310], [1360, 430], [1120, 430], [1050, 540], [1180, 620], [1400, 620], [1460, 730], [1340, 810], [800, 800], [250, 800], [140, 650], [160, 400]], [[170, 450], [300, 200], [620, 180], [800, 340], [980, 180], [1300, 190], [1440, 450], [1300, 760], [980, 780], [800, 630], [620, 780], [300, 760]], [[150, 500], [200, 200], [700, 165], [1380, 180], [1470, 285], [1360, 390], [800, 400], [520, 420], [470, 500], [540, 590], [800, 600], [1360, 600], [1470, 700], [1370, 800], [800, 810], [250, 800], [140, 680]]]
-  , Zt = [[1250, 200], [1450, 350], [1450, 610], [1250, 760], [1e3, 660], [800, 480], [600, 300], [350, 200], [150, 350], [150, 610], [350, 760], [600, 660], [800, 480], [1e3, 300]]
-  , Qt = 80
-  , $t = 9
-  , en = [...Xt.map(e => ({
-    p: e
-})), {
-    p: Zt,
-    bridge: Qt
-}];
-function tn(e) {
-    let t = []
-      , n = e.length;
-    for (let r = 0; r < n; r++) {
-        let[i,a,o,s] = [e[(r + n - 1) % n], e[r], e[(r + 1) % n], e[(r + 2) % n]];
-        for (let e = 0; e < 16; e++) {
-            let n = e / 16
-              , r = e => .5 * (2 * a[e] + (o[e] - i[e]) * n + (2 * i[e] - 5 * a[e] + 4 * o[e] - s[e]) * n * n + (3 * a[e] - i[e] - 3 * o[e] + s[e]) * n ** 3);
-            t.push({
-                x: r(0),
-                y: r(1)
-            })
-        }
-    }
-    return t
-}
+;
+import { circuit, circuitCount, startingGrid, tangent } from './circuits.js';
+const $t = 9;
 var nn = class {
     constructor(e) {
         b(this, `p`, void 0),
@@ -3457,8 +3448,8 @@ var nn = class {
   , on = class extends k {
     constructor(...e) {
         super(...e),
-        b(this, `lay`, en[yt(`race`, en.length)]),
-        b(this, `pts`, tn(this.lay.p)),
+        b(this, `lay`, circuit(yt(`race`, circuitCount))),
+        b(this, `pts`, this.lay.path),
         b(this, `n`, this.pts.length),
         b(this, `cars`, this.ps.map(e => new nn(e))),
         b(this, `place`, 0),
@@ -3520,28 +3511,12 @@ var nn = class {
         }, {
             l: `DRIFT`,
             c: `#2e86ff`
-        }]),
-        l(this.cars).forEach( (e, t) => {
-            let n = (this.n - 3 - Math.floor(t / 2) * 3) % this.n
-              , r = this.tan(n)
-              , i = t % 2 ? 26 : -26
-              , a = this.pts[n];
-            e.x = a.x - r.y * i,
-            e.y = a.y + r.x * i,
-            e.a = Math.atan2(r.y, r.x),
-            e.idx = n,
-            e.prog = n - this.n
-        }
-        )
+        }]);
+        const grid = startingGrid(this.pts, this.cars.length);
+        l(this.cars).forEach((car, slot) => Object.assign(car, grid[slot]));
     }
     tan(e) {
-        let t = this.pts[(e + this.n - 1) % this.n]
-          , n = this.pts[(e + 1) % this.n]
-          , r = h(t, n) || 1;
-        return {
-            x: (n.x - t.x) / r,
-            y: (n.y - t.y) / r
-        }
+        return tangent(this.pts, e);
     }
     paint(e) {
         _e(e, `#7ed957`, `#74cf4e`, 80);
@@ -3591,6 +3566,21 @@ var nn = class {
                 e.fillStyle = (t + n) % 2 ? `#fff` : w,
                 e.fillRect(-16 + n * 16, -64 + t * 16, 16, 16);
         e.restore();
+        for (let j = 10; j < this.n - 17; j += 18) {
+            const point = this.pts[j], direction = this.tan(j);
+            if (this.pads.some(index => Math.abs(index - j) < 4)) continue;
+            e.save();
+            e.translate(point.x, point.y);
+            e.rotate(Math.atan2(direction.y, direction.x));
+            e.strokeStyle = '#ffffff90';
+            e.lineWidth = 5;
+            e.beginPath();
+            e.moveTo(-9, -12);
+            e.lineTo(6, 0);
+            e.lineTo(-9, 12);
+            e.stroke();
+            e.restore();
+        }
         for (let t of this.pads) {
             let r = this.pts[t]
               , i = this.tan(t);
@@ -3620,7 +3610,7 @@ var nn = class {
                 n.p.x = throttle * Math.cos(heading);
                 n.p.y = throttle * Math.sin(heading);
                 n.p.held = 0;
-                n.p.q[0] = Number(turn < .08 && n.turbo >= .95);
+                n.p.q[0] = Number(this.t > 1 + n.p.color * .18 && turn < .08 && n.turbo >= .95);
             }
             let r = n.p
               , i = !n.done
@@ -3755,6 +3745,7 @@ var nn = class {
     }
     cars_(t, i) {
         for (let a of i) {
+            a.p.hud(`${this.lay.name} · ${a.turbo >= .5 ? '🔥 Turbo spreman' : 'Punjenje turba…'}`);
             a.done && (t.globalAlpha = .45),
             t.save(),
             t.translate(a.x, a.y + 6),
@@ -3773,9 +3764,11 @@ var nn = class {
             n(t, -26, -11, 56, 22, 10, a.p.col, 4),
             n(t, 6, -4, 24, 8, 3, `#fff`, 0),
             _(t, -4, 0, 8, `#fff3d6`, 3),
-            t.restore(),
-            e(t, a.p.name, a.x, a.y - 40, 20, `#fff`, {
-                w: 5
+            t.restore();
+            const grid = this.t < 1.4;
+            const below = grid && a.y > this.pts[a.idx].y;
+            e(t, a.p.name, u(a.x, 52, m - 52), a.y + (below ? 47 : -40), 20, `#fff`, {
+                w: 5, max: grid ? 62 : 100
             }),
             ve(t, a.x - 24, a.y + 28, 48, 10, a.turbo, a.turbo >= .5 ? `#ff8a1f` : `#8a84a8`),
             t.globalAlpha = 1
@@ -3791,6 +3784,7 @@ var nn = class {
         b(this, `hideTimer`, !0),
         b(this, `rounds`, 8),
         b(this, `round`, 0),
+        b(this, `kinds`, l(['emoji', 'color', 'math', 'word', 'emoji', 'color', 'math', 'word'])),
         b(this, `phase`, `rule`),
         b(this, `pt`, 0),
         b(this, `kind`, `emoji`),
@@ -3823,7 +3817,7 @@ var nn = class {
             this.order = 0,
             this.isGood = !1,
             this.cur = null,
-            this.kind = [`emoji`, `color`, `math`, `word`][(this.round - 1 + o(2)) % 4],
+            this.kind = this.kinds.pop(),
             this.left = 2 + o(6),
             this.kind === `emoji`) {
                 let e = l(sn);
@@ -4108,6 +4102,7 @@ var nn = class {
             let n = this.span - this.w;
             Math.abs(t.a) > n && (t.a = Math.sign(t.a) * n,
             t.d = -Math.sign(t.a))
+            t.p.hud(t.d > 0 ? '↻ U smeru kazaljke' : '↺ Suprotno od kazaljke');
         }
         for (let t of [...this.balls]) {
             if ((t.wait -= e) > 0 || (t.x += t.vx * e,
@@ -4196,7 +4191,7 @@ var nn = class {
   , gn = class extends wt {
     constructor(...e) {
         super(...e),
-        b(this, `trail`, []),
+        b(this, `trail`, new Map),
         b(this, `cv`, void 0),
         b(this, `g`, void 0),
         b(this, `gap`, new Map),
@@ -4213,7 +4208,7 @@ var nn = class {
         this.begin()
     }
     setup() {
-        this.trail = [],
+        this.trail.clear(),
         this.rt = 0,
         this.cv = x( () => {}
         ),
@@ -4226,6 +4221,22 @@ var nn = class {
             this.gap.set(e, y(1, 2))
         }
         )
+    }
+    mark(body) {
+        const cell = Math.floor(body.y / 32) * 64 + Math.floor(body.x / 32);
+        if (!this.trail.has(cell)) this.trail.set(cell, []);
+        this.trail.get(cell).push({ x: body.x, y: body.y, t: this.rt, b: body });
+    }
+    touchesTrail(body) {
+        // Only cells within the 12 px contact radius can contain a collision.
+        for (let row = Math.floor((body.y - 12) / 32); row <= Math.floor((body.y + 12) / 32); row++) {
+            for (let col = Math.floor((body.x - 12) / 32); col <= Math.floor((body.x + 12) / 32); col++) {
+                const points = this.trail.get(row * 64 + col);
+                if (points?.some(pt => (pt.b !== body || this.rt - pt.t > .3)
+                    && (pt.x - body.x) ** 2 + (pt.y - body.y) ** 2 < 144)) return true;
+            }
+        }
+        return false;
     }
     update(e) {
         let t = this.between(e);
@@ -4242,12 +4253,7 @@ var nn = class {
             let a = this.gap.get(t) - e;
             a < -.28 && (a = y(1.3, 2.4)),
             this.gap.set(t, a),
-            a > 0 && (this.trail.push({
-                x: t.x,
-                y: t.y,
-                t: this.rt,
-                b: t
-            }),
+            a > 0 && (this.mark(t),
             this.g.strokeStyle = t.p.col,
             this.g.lineWidth = 12,
             this.g.beginPath(),
@@ -4255,7 +4261,7 @@ var nn = class {
             this.g.lineTo(t.x, t.y),
             this.g.stroke())
         }
-        let r = this.alive.filter(e => e.x < 32 || e.x > 1568 || e.y < 92 || e.y > 868 || this.trail.some(t => (t.b !== e || this.rt - t.t > .3) && Math.abs(t.x - e.x) < 12 && Math.hypot(t.x - e.x, t.y - e.y) < 12))
+        let r = this.alive.filter(e => e.x < 32 || e.x > 1568 || e.y < 92 || e.y > 868 || this.touchesTrail(e))
           , i = this.outN;
         for (let e of r)
             this.fx.boom(e.x, e.y, .7),
@@ -4344,6 +4350,7 @@ var nn = class {
                 t.y = Math.max(0, t.y + t.v * e),
                 t.y || (t.v = 0,
                 t.j = 0));
+                t.p.hud(`Preostalo skokova: ${2 - t.j}`);
                 for (let e of this.ob)
                     !t.hit.has(e) && t.inv <= 0 && Math.abs(e.x - 260) < 34 && (e.k === 0 ? t.y < 36 : e.k === 1 ? t.y < 78 : t.y > 30) && (t.hit.add(e),
                     t.l--,
@@ -4498,6 +4505,7 @@ var nn = class {
                 y1: u(t.y + Math.sin(t.face) * 300, 110, 850),
                 t: 0
             }))
+            t.p.hud(this.has[n] ? '🎨 Bomba spremna!' : 'Pokupi paletu za bombu');
         }
         ),
         this.gifts = this.gifts.filter(e => e.x > 0),
@@ -4662,6 +4670,7 @@ var wn = 8, Tn = class extends k {
             }
         this.strip(t, e => this.sc.get(e) || 0, e => !this.as[this.ps.indexOf(e)].n),
         this.as.forEach( (n, r) => {
+            n.p.hud(`Preostalo: ${n.n} / ${wn} · Poeni: ${this.sc.get(n.p)}`);
             let a = stripX(r, this.ps.length);
             e(t, `●`.repeat(n.n), a + 88, 76, 20, n.p.col, {
                 w: 4
@@ -4814,6 +4823,12 @@ var wn = 8, Tn = class extends k {
         super(...e),
         b(this, `bs`, this.ps.map(e => new bt(e))),
         b(this, `edges`, [this.edge(0), this.edge(1)])
+    }
+    steerBot(body, x, y, speed = .8) {
+        const dx = x - body.x, dy = y - body.y;
+        const scale = speed / Math.max(28, Math.hypot(dx, dy));
+        body.p.x = dx * scale;
+        body.p.y = dy * scale;
     }
     home(e, t=190) {
         let n = this.team(e.p.team)
@@ -5029,6 +5044,22 @@ var wn = 8, Tn = class extends k {
                 t.inv = 1.5,
                 t.stun = 0);
                 continue
+            }
+            if (t.p.bot) {
+                const target = this.core[1 - t.p.team];
+                const lane = t.p.color % 2 ? 318 : 652;
+                const distance = Math.abs(target.x - t.x);
+                const nearHome = Math.abs(this.core[t.p.team].x - t.x) < 290;
+                if (nearHome) this.steerBot(t, t.p.team ? 1190 : 410, 485);
+                else if (distance > 375) this.steerBot(t, t.x + (t.p.team ? -145 : 145), lane);
+                else this.steerBot(t, target.x + (t.p.team ? 275 : -275), 485);
+                const enemy = this.bs.find(p => p.alive && p.p.team !== t.p.team && h(p, t) < 320);
+                const aim = enemy && distance > 380 ? enemy : target;
+                const angle = Math.atan2(aim.y - t.y, aim.x - t.x);
+                const strength = u((h(aim, t) - 110) / 350, .15, 1);
+                t.p.aim[0] = { x: Math.cos(angle), y: Math.sin(angle) };
+                t.p.aim[1] = { x: Math.cos(angle) * strength, y: Math.sin(angle) * strength };
+                if (h(t, aim) > 490) t.p.q[1] = 0;
             }
             let n = this.edges[t.p.team];
             t.move(e, 265 * (1 + (n - 1) * .12) * (this.has(t, `brz`) ? 1.45 : 1), 12),
@@ -5263,10 +5294,33 @@ var wn = 8, Tn = class extends k {
             t.x = e.x,
             t.y = e.y)
     }
+    chaseFlag(body, carrying, dt) {
+        const player = body.p;
+        const home = this.fl[player.team], enemy = this.fl[1 - player.team];
+        const team = this.team(player.team);
+        const defender = team.length > 1 && team[0] === player;
+        const target = carrying ? {x: home.hx, y: home.hy} : defender && home.by ? home.by :
+            defender ? {x: home.hx + (player.team ? -130 : 130), y: 485} : enemy;
+        const lane = player.color % 2 ? 653 : 317;
+        // Pass the side barriers outside, then cross between the two central walls.
+        const right = target.x > body.x;
+        const x = right ? body.x : m - body.x;
+        const end = right ? target.x : m - target.x;
+        const goal = (ahead, y) => this.steerBot(body, right ? ahead : m - ahead, y);
+        if (x < 555 && end > 550) goal(595, lane);
+        else if (x < 914 && end > 915) goal(937, 485);
+        else if (x < 1000 && end > 1150 && Math.abs(body.y - lane) > 30) goal(967, lane);
+        else if (x < 1160 && end > 1150) goal(1190, lane);
+        else this.steerBot(body, target.x, target.y);
+        const rival = this.bs.find(p => p.p.team !== player.team && h(body, p) < 127);
+        player.q[0] = Number(!carrying && !!rival && Math.random() < dt * 1.6);
+        if (player.q[0]) this.steerBot(body, rival.x, rival.y);
+    }
     update(e) {
         for (let t of this.bs) {
             let n = this.edges[t.p.team]
               , r = this.fl.some(e => e.by === t);
+            if (t.p.bot) this.chaseFlag(t, r, e);
             t.move(e, 290 * (1 + (n - 1) * .14) * (r ? .86 : 1), t.dash > 0 ? 2 : 10),
             t.p.pressed(0) && t.cd <= 0 && t.stun <= 0 && (t.cd = 1.3 / n,
             t.dash = .22,
@@ -5527,6 +5581,20 @@ var wn = 8, Tn = class extends k {
             k: v([`brz`, `velik`, `top`])
         }));
         for (let n of this.bs) {
+            if (n.p.bot) {
+                const dir = n.p.team ? -1 : 1;
+                const distance = h(n, t);
+                const nearer = this.bs.filter(body => body.p.team === n.p.team && h(body, t) < distance).length;
+                const goal = dir > 0 ? 1490 : 110;
+                const aligned = (t.x - n.x) * dir > 0;
+                const kick = distance < 88 && aligned && (this.swing.get(n) || 0) <= 0;
+                if (kick) this.steerBot(n, goal, 480 + (n.p.color % 3 - 1) * 55);
+                else if (!nearer) this.steerBot(n, t.x - dir * 43, t.y + (aligned ? 0 : t.y > 480 ? -65 : 65), .91);
+                else this.steerBot(n, u(t.x - dir * (130 + nearer * 90), 185, 1415),
+                    u(t.y + (nearer % 2 ? -1 : 1) * 105, 160, 800), .72);
+                n.p.q[0] = Number(kick);
+                n.p.q[1] = Number(!nearer && distance > 325 && aligned);
+            }
             let r = this.eff.get(n);
             r && (r.t -= e,
             r.t <= 0 && this.eff.delete(n));
@@ -5942,8 +6010,14 @@ var wn = 8, Tn = class extends k {
             else {
                 for (let i of t.crew) {
                     let o = this.roles(i)
-                      , s = o.length === 3
-                      , c = Math.hypot(i.x, i.y);
+                      , s = o.length === 3;
+                    if (i.bot && o[0] === 'TOPDŽIJA') {
+                        const angle = this.lead(t, n, .55) + .15 * Math.sin(this.t * 3 + i.color);
+                        i.x = Math.cos(angle);
+                        i.y = Math.sin(angle);
+                        i.held = n.dead > 0 ? 0 : 1;
+                    }
+                    const c = Math.hypot(i.x, i.y);
                     if (o.includes(`PILOT`)) {
                         if (c > .2) {
                             let n = Math.atan2(i.y, i.x);
@@ -6141,9 +6215,9 @@ var wn = 8, Tn = class extends k {
     emoji: `🏎️`,
     team: !1,
     min: 2,
-    limit: 100,
+    limit: 120,
     color: `#ff4757`,
-    desc: `Tri kruga do slave! Turbo se puni sam, a žuta polja daju ubrzanje.`,
+    desc: `Vozi tri kruga u smeru strelica. Žuta polja ubrzavaju, a 🔥 znači da je turbo spreman.`,
     keys: [[Gn, `Gas i smer`], [`🔥`, `Turbo`], [`🌀`, `Drži za drift`]],
     make: e => new on(e)
 }, {
@@ -6509,7 +6583,7 @@ var wn = 8, Tn = class extends k {
     setView(e) {
         let t = this.view && JSON.stringify(this.view) === JSON.stringify(e);
         this.view = e,
-        e.v !== `pad` && (this.stat = ``),
+        e.v !== `pad` && (this.stat = this.lastHud = ``),
         t && e.v !== `choice` && e.v !== `text` && e.v !== `draw` || (this.gen = (this.gen + 1) % 1e5,
         this.zero(),
         this.send({
@@ -6528,8 +6602,11 @@ var wn = 8, Tn = class extends k {
             t: `st`,
             s: this.stat
         })
+        if (this.lastHud) this.send({ t: 'hud', s: this.lastHud });
     }
     hud(e) {
+        if (this.lastHud === e) return;
+        this.lastHud = e;
         this.send({
             t: `hud`,
             s: e
@@ -7405,7 +7482,7 @@ function ii(e) {
 }
 function ai(t) {
     let n = $n.width / m;
-    if (I.setTransform(n, 0, 0, n, 0, 0),
+    if (I.setTransform(n, 0, 0, $n.height / 900, 0, 0),
     I.save(),
     q.shakeV > .5 && I.translate((Math.random() - .5) * q.shakeV, (Math.random() - .5) * q.shakeV),
     G && [`count`, `play`, `end`].includes(L)) {
@@ -7432,8 +7509,8 @@ function ai(t) {
               , n = 1 - R % .85 / .85;
             e(I, t > 0 ? String(t) : `KRENI!`, 800, 450, 200 + 120 * n, `#ffd93d`)
         }
-        if (L === `play` && R < .7 && (I.globalAlpha = 1 - R / .7,
-        e(I, `KRENI!`, 800, 450, 200 + R * 150, `#8dff9a`),
+        if (L === `play` && R < .7 && !G.hideTimer && (I.globalAlpha = 1 - R / .7,
+        e(I, `KRENI!`, 800, 100, 58 + R * 28, `#8dff9a`),
         I.globalAlpha = 1),
         L === `end`) {
             let t = Math.min(1, R * 4);
@@ -7485,7 +7562,6 @@ function ui(now) {
     // The TV clock never depends on phone packets or monitor refresh rate.
     ci += Math.min(.1, Math.max(0, now - si) / 1000);
     si = now;
-    if (ci < step) return;
     while (ci >= step) {
         ci -= step;
         li += step;

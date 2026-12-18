@@ -440,14 +440,15 @@ function ee(e, t, n=`ok`) {
     i
 }
 function te(t) {
-    let n = 1.5
-      , r = document.createElement(`canvas`);
-    r.width = e * n,
-    r.height = 900 * n;
-    let i = r.getContext(`2d`);
-    return i.scale(n, n),
-    t(i),
-    r
+    // Match cached layers to the actual TV buffer instead of scaling a 2400x1350 image every frame.
+    const screen = document.getElementById('cv');
+    const layer = document.createElement('canvas');
+    layer.width = screen.width;
+    layer.height = screen.height;
+    const ctx = layer.getContext('2d');
+    ctx.scale(layer.width / e, layer.height / 900);
+    t(ctx);
+    return layer;
 }
 function ne(e, t, n=`#8d7bd8`, r=`#5b49a3`, i=14, a=12) {
     y(e, t.x, t.y, t.w, t.h + i, a, r, 5),

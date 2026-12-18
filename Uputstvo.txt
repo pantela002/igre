@@ -1,7 +1,7 @@
 VISOKE IGRE · lokalno izdanje
 
-Za Windows x64 raspakuj celu fasciklu. Prenosivi paket ne zahteva instalaciju,
-nalog, pristup internetu ili povezivanje sa tuđim serverom.
+Na računaru sa prenosivim Node.js i instaliranim zavisnostima otvori
+Probaj.cmd ili Pokreni.cmd. Za izvorni kod prati uputstvo na kraju.
 
 PROBA NA JEDNOM RAČUNARU
 
@@ -40,8 +40,54 @@ IGRA SA TELEFONIMA
 
 Na TV-u: F za ceo ekran, N za merenje FPS-a i mreže, B za dodavanje bota
 u sobi, Shift+B za uklanjanje. Drži aktivan tab sa glavnim ekranom: on
-izračunava igru 60 puta u sekundi. Stvarni broj prikazanih kadrova zavisi
+izračunava igru 60 puta u sekundi, a prikaz prati osvežavanje ekrana.
+Stvarni broj prikazanih kadrova zavisi
 od ekrana, grafike, opterećenja i režima štednje energije.
+
+CILJ I KOMANDE
+
+ 1. Formule — tri kruga za najviše 120 sekundi. Prati strelice, drži drift
+    u krivinama i koristi turbo na pravcu. Žuta polja daju dodatni zalet.
+    Staze se smenjuju: Velika nagrada, Dve ukosnice, Šikana, Serpentina
+    i Nadvožnjak. Na nadvožnjaku se vozila na različitim nivoima ne sudaraju.
+ 2. Brzi prst — u osam zadataka sačekaj traženi znak, boju, račun ili reč.
+    Gleda se brzina; pogrešan ili prerani pritisak oduzima dva poena.
+ 3. Tenkovi u lavirintu — preživi tri runde. Meci se odbijaju, zato pazi
+    i na svoj hitac. U kontrolama možeš isključiti pucanje pri puštanju.
+ 4. Sumo na ledu — pusti da se smer okrene, pa drži da izguraš druge sa sante.
+ 5. Vruća bomba — dotakni rivala da predaš bombu. Štedi sprint za kraj.
+ 6. Pod koji nestaje — izbegni pad i ostani poslednji. Ne stoj dugo na istoj
+    pločici; treće oštećenje je ruši. Preskoči praznine.
+ 7. Nađi sebe — prepoznaj svog lika kretanjem. Obiđi pet statua i pogodi
+    stvarne igrače, ne prolaznike. Tri promašaja te izbacuju.
+ 8. Kviz — na osam pitanja biraj tačan odgovor. Brži pogoci vrede više.
+ 9. Crtaj i pogađaj — biraj reč, crtaj, a ostali kucaju. I crtač dobija
+    poene za pogotke. Kvačice nisu obavezne.
+10. Ko laže? — pogledaj svoj telefon u tajnosti. Redom naglas dajte po
+    jednu asocijaciju, pa raspravite i glasajte. Lažov zna samo kategoriju.
+11. Tajmer — kad sat nestane, nastavi da brojiš i zaustavi ga blizu cilja.
+12. Čuvari kruga — menjaj smer štita da odbraniš svoj deo kruga. Imaš
+    četiri života. Posle 25 sekundi ulazi druga lopta.
+13. Zmijice — drži levo ili desno, prolazi kroz rupe u tragovima i ne
+    udaraj u zid ili linije. Igraju se tri runde.
+14. Trkači — preskoči običnu prepreku, crvenu dvostrukim skokom, a ispod
+    ljubičaste protrči po zemlji. Imaš tri života.
+15. Bojenje — drži da ideš pravo, pusti da skrećeš. Preboji tuđa polja,
+    pokupi paletu i upotrebi bombu. Pobeđuje najveća površina na kraju.
+16. Meta — osam pokušaja; sačekaj da tvoj nišan pređe preko sredine.
+17. Kula — spuštaj blokove na prethodni sprat. Višak otpada, savršeno
+    poravnanje vraća deo širine. Najviša kula pobeđuje.
+18. Rat baza — povuci dugme da nanišaniš i pusti za akciju. Brani svoju
+    bazu, skupljaj pojačanja i obori zdravlje druge baze na nulu.
+19. Ukradi zastavu — donesi protivničku zastavu u svoju bazu tri puta.
+    Zalet može izbiti zastavu iz ruku protivnika.
+20. Ludi fudbal — šutiraj blizu lopte u smeru kretanja. Sprint i pojačanja
+    pomažu da prvi stignete do pet golova.
+21. Nadvlačenje konopca — pritisni kad se krugovi spoje. Promašen takt
+    može odmoći ekipi. Prva ekipa sa dve pobede dobija igru.
+22. Posada broda — pilot upravlja, topdžija cilja, mehaničar popravlja,
+    a u četvoročlanoj posadi kopilot daje turbo. Uloge se menjaju na 25
+    sekundi. Prvi tim koji tri puta onesposobi protivnički brod pobeđuje.
 
 Igra koristi lokalni WebSocket server. Port 3212 je samo za računar,
 a 3213 je na privatnoj mrežnoj adresi koju Pokreni.cmd ispiše u prozoru.

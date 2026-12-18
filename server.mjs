@@ -19,7 +19,7 @@ function assets() {
     });
   }
   for (const file of ['index.html', 'play.html', 'main-BlyVmzhI.js', 'paint-4vwk3EW5.js',
-    'paint-Np6RRdCZ.css', 'local.css', 'phone.js', 'controls.js', 'sr.json']) {
+    'paint-Np6RRdCZ.css', 'local.css', 'phone.js', 'controls.js', 'circuits.js', 'sr.json']) {
     add(file, `./public/${file}`);
   }
   for (const lang of ['latin', 'latin-ext']) {
