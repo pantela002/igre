@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { lab, visualGames } from '../public/visual.js';
+import { colorError, visualGames } from '../public/visual.js';
 
 class Game {
   constructor({ ps }) {
@@ -51,10 +51,23 @@ test('one second of shared color, ten seconds of private picks and three rounds'
   assert(g.over);
 });
 
-test('nearby reds across the hue boundary beat blue and grays ignore hue', () => {
-  const distance = (a, b) => Math.hypot(...lab(a).map((n, i) => n - lab(b)[i]));
-  assert(distance([359,90,50], [1,90,50]) < distance([359,90,50], [230,90,50]));
-  assert.equal(distance([1,0,40], [240,0,40]), 0);
+test('HSV uses circular hue plus absolute saturation and brightness errors', () => {
+  assert.equal(colorError([359,90,50], [1,90,50]), 1.111);
+  assert.equal(colorError([1,0,40], [240,0,40]), 0);
+  assert.equal(colorError([210,100,50], [210,100,25]), 50);
+  assert.equal(colorError([210,100,50], [210,100,75]), 50);
+});
+
+test('blue beats black for a dark blue target even with the black hue slider on target', () => {
+  const g = start('shade');
+  step(g, 180);
+  g.target = [226, 100, 16];
+  const [a, b] = g.ps;
+  submit(g, a, [215, 77, 49]);
+  submit(g, b, [226, 100, 0]);
+  g.reveal();
+  assert(g.sc.get(a) > g.sc.get(b));
+  assert.equal(colorError([226, 100, 0], g.target), colorError([0, 0, 0], g.target));
 });
 
 test('masked pictures and photo years rotate, keep answers hidden and allow ties', t => {

@@ -137,45 +137,48 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
       this.order = shuffle([...this.ps]);
       this.prefix = '';
       this.previous = '';
-      this.turn = 0;
       this.next();
     }
     next() {
       this.left = 600;
-      this.current = this.order[this.turn % this.order.length];
-      for (const p of this.ps) {
+      this.current = this.order[0];
+      for (const p of this.order) {
         if (p !== this.current) wait(p, `Igra ${this.current.name}`, this.previous, '⏳');
       }
-      this.prompt();
+      screen(this.current, 'chain', { prefix: this.prefix, previous: this.previous, seconds: 10 });
     }
-    prompt(error = '') {
-      screen(this.current, 'chain', { prefix: this.prefix, previous: this.previous, error, turn: this.turn, seconds: Math.ceil(this.left / 60) });
-    }
-    advance(word) {
-      if (word) {
-        this.used.add(word);
-        this.previous = word;
-        this.prefix = letters(word).slice(-2).join('');
-        this.add(this.current, 1);
+    eliminate(reason) {
+      const out = this.order.shift();
+      this.add(out, this.ps.length - this.order.length - 1);
+      wait(out, `Ispadanje · ${this.order.length + 1}. mesto`, reason, '❌');
+      if (this.order.length === 1) {
+        this.current = this.order[0];
+        this.add(this.current, this.ps.length - 1);
+        this.result = `${this.current.name} pobeđuje!`;
+        this.left = 240;
+        wait(this.current, 'Pobeda!', 'Poslednji u igri', '🏆');
+        this.sfx('good');
       } else {
-        this.prefix = '';
-        this.previous = 'Vreme je isteklo · novi lanac';
+        this.sfx('bad');
+        this.next();
       }
-      if (++this.turn === this.ps.length * 3) this.finish('Kraj lanca!');
-      else this.next();
     }
     act(p, msg) {
       if (p !== this.current || this.result || typeof msg.value !== 'string') return;
       const raw = msg.value.trim();
       const word = fold(raw);
-      if (!latin.test(raw) || letters(word).length < 3 || !dictionary.has(word)) return this.prompt('Nema u rečniku · najmanje 3 slova.');
-      if (this.used.has(word)) return this.prompt('Reč je već iskorišćena.');
-      if (word.endsWith('ka')) return this.prompt('Reč ne sme da se završi na KA.');
-      if (this.prefix && letters(word).slice(0, 2).join('') !== this.prefix) return this.prompt(`Počni sa ${this.prefix.toUpperCase()}.`);
-      this.advance(word);
+      if (!latin.test(raw) || letters(word).length < 3 || !dictionary.has(word)) return this.eliminate('Nema u rečniku · najmanje 3 slova.');
+      if (this.used.has(word)) return this.eliminate('Reč je već iskorišćena.');
+      if (word.endsWith('ka')) return this.eliminate('Reč ne sme da se završi na KA.');
+      if (this.prefix && letters(word).slice(0, 2).join('') !== this.prefix) return this.eliminate(`Tražena slova: ${this.prefix.toUpperCase()}.`);
+      this.used.add(word);
+      this.previous = word;
+      this.prefix = letters(word).slice(-2).join('');
+      this.order.push(this.order.shift());
+      this.next();
     }
     tick() {
-      if (!this.left) return this.advance();
+      if (!this.left) return this.eliminate('Vreme je isteklo.');
       if (this.current.bot && this.left === 400) {
         const pool = (this.prefix ? chains.get(this.prefix) ?? [] : targets).filter(w => !this.used.has(w));
         if (pool.length) this.act(this.current, { value: choose(pool) });
@@ -184,7 +187,8 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
     drawTable(ctx) {
       this.board(ctx, `${this.current.name}  ·  ${Math.ceil(this.left / 60)} s`,
         `${this.previous || 'Prva reč'}  →  ${this.prefix.toUpperCase() || 'Bilo koje slovo'}…`,
-        p => p === this.current && !this.result ? 'Tvoj potez' : `${this.sc.get(p)} reči`);
+        p => !this.order.includes(p) ? `${this.ps.length - this.sc.get(p)}. mesto` :
+          p === this.current ? (this.result ? 'Pobeda!' : 'Tvoj potez') : 'U igri');
     }
   }
 
@@ -287,12 +291,20 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
         return;
       }
       if (this.sent.has(p)) return;
-      const values = this.fields.map((field, i) => {
-        const v = typeof msg.value[i] === 'string' ? msg.value[i].trim().slice(0, 42) : '';
-        return field && letters(v)[0] === fold(this.letter) && /^[\p{L} .’'-]+$/u.test(v) && clean(v).length > 1 ? v : '';
+      const values = this.fields.map((field, i) => field && typeof msg.value[i] === 'string'
+        ? msg.value[i].trim().slice(0, 42) : '');
+      const status = values.map((v, i) => {
+        if (!v) return 'empty';
+        if (clean(v).length < 2 || !/^[\p{L} .’'-]+$/u.test(v)) return 'invalid';
+        if (this.answers[i].has(clean(v))) return 'known';
+        if (letters(v)[0] !== fold(this.letter)) return 'initial';
+        return 'unknown';
       });
+      const invalid = status.some(s => s === 'invalid' || s === 'initial');
+      if (!p.bot && (msg.draft || invalid)) p.send({ t: 'geoCheck', gen: p.gen, revision: msg.revision, status });
+      status.forEach((s, i) => { if (s === 'invalid' || s === 'initial') values[i] = ''; });
       this.entries.set(p, values);
-      if (!msg.draft) {
+      if (!msg.draft && !invalid) {
         this.sent.add(p);
         wait(p, 'Predato!', 'Sačekaj ostale');
       }
@@ -410,7 +422,7 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
   return [
     ['five', 'Pet tragova', '🔤', '#7550bd', 95, 'Pogodi reč od pet slova u šest pokušaja. Zeleno je na mestu, žuto je na drugom mestu. Piši bez kvačica.', Five],
     ['atlas', 'Ubodi državu', '🌍', '#177ca9', 125, 'Na telefonu uvećaj kartu i označi traženu državu. Pet rundi po 20 sekundi, svaki pogodak donosi 10 poena.', Atlas],
-    ['chain', 'Kaladont', '🔗', '#d46930', 245, 'Imaš 10 sekundi da nastaviš poslednja dva slova. Bez ponavljanja i završetka KA. Svako igra tri puta.', Chain],
+    ['chain', 'Kaladont', '🔗', '#d46930', Infinity, 'Nastavi poslednja dva slova za 10 sekundi. Greška, ponavljanje ili završetak KA znače ispadanje. Poslednji u igri pobeđuje!', Chain],
     ['flight', 'Nebeski prolaz', '🪽', '#338ac4', 40, 'Dodir za zamah! Proleti između kristala. Svaki prolaz vredi poen, sudar kratko zaustavlja let.', Flight],
     ['geo', 'Zanimljiva geografija', '🧭', '#23856f', 115, 'Za 75 sekundi popuni kategorije na zadato slovo. Jedinstveno +10, isto +5. Glasajte za tačne odgovore van baze.', Geography]
   ].map(([id, name, emoji, color, limit, desc, Game]) => ({

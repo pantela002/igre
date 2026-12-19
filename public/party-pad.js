@@ -77,6 +77,21 @@ async function mapPad(root, view, submit, signal) {
   confirm.onclick = () => submit(Number(selected.dataset.id));
 }
 
+export function geoFeedback(root, msg, letter) {
+  const form = root.querySelector('form.geo-list');
+  if (!form || form.dataset.revision !== String(msg.revision)) return;
+  const labels = { known: '✓ U bazi', unknown: '? Nije u bazi · glasanje', initial: `✗ Počni na ${letter}`, invalid: '✗ Proveri unos', empty: '' };
+  for (const input of form.querySelectorAll('input')) {
+    const state = msg.status[Number(input.name)];
+    input.dataset.state = state;
+    input.nextElementSibling.textContent = labels[state];
+  }
+  const button = form.querySelector('button');
+  button.disabled = msg.status.some(s => s === 'invalid' || s === 'initial');
+  button.textContent = button.disabled ? 'Ispravi crvena polja' :
+    msg.status.includes('unknown') ? 'Predaj i pošalji na glasanje' : 'Potvrdi ✓';
+}
+
 export function partyPad(root, view, act, signal) {
   const submit = (value, draft = false) => act('answer', { value, draft });
   const button = '<button class="btn confirm" type="submit">Potvrdi ✓</button>';
@@ -91,12 +106,28 @@ export function partyPad(root, view, act, signal) {
     root.innerHTML = `<h2>Slovo ${esc(view.letter)} · <span data-time>75</span> s</h2>
       <small>Može i bez kvačica. Odgovori se čuvaju dok pišeš.</small>
       <form class="geo-list">${view.fields.map((name, i) => name ?
-        `<label>${esc(name)}<input name="${i}" maxlength="42" autocomplete="off" autocorrect="off" spellcheck="false"></label>` : '').join('')}
+        `<label>${esc(name)}<input name="${i}" maxlength="42" autocomplete="off" autocorrect="off" spellcheck="false"><small aria-live="polite"></small></label>` : '').join('')}
       ${button}</form>`;
     const form = root.querySelector('form');
     const values = () => view.fields.map((name, i) => name ? form.elements.namedItem(String(i)).value : '');
-    form.oninput = () => submit(values(), true);
-    form.onsubmit = e => { e.preventDefault(); submit(values()); };
+    const confirm = form.querySelector('button');
+    let revision = 0;
+    function check(event) {
+      form.dataset.revision = String(++revision);
+      confirm.disabled = true;
+      confirm.textContent = 'Provera…';
+      if (event?.target.tagName === 'INPUT') {
+        event.target.dataset.state = 'pending';
+        event.target.nextElementSibling.textContent = 'Provera…';
+      }
+      act('answer', { value: values(), draft: true, revision });
+    }
+    form.oninput = check;
+    root.addEventListener('resumed', check, { signal });
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!confirm.disabled) act('answer', { value: values(), revision });
+    };
     return;
   }
   if (view.kind === 'report') {
@@ -123,10 +154,10 @@ export function partyPad(root, view, act, signal) {
   root.innerHTML = five ? `<h2>Pet tragova</h2><div class="letter-board">${rows}</div>
     <small>🟩 Na mestu · 🟨 Drugo mesto · ⬜ Nema ga</small>` :
     `<h2>Kaladont · <span data-time>${view.seconds}</span> s</h2><p>${esc(view.previous)}</p>
-    <strong>${esc(view.prefix.toUpperCase()) || 'Slobodna reč'}…</strong><p>Bez završetka KA</p>`;
+    <strong>${esc(view.prefix.toUpperCase()) || 'Slobodna reč'}…</strong><p>Bez ponavljanja i završetka KA. Greška znači ispadanje!</p>`;
   root.insertAdjacentHTML('beforeend', `<form class="word-form"><input required maxlength="${five ? 5 : 24}"
     autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Reč"
-    placeholder="${five ? '5 slova' : 'Tvoja reč'}">${button}</form><p role="alert">${esc(view.error)}</p>`);
+    placeholder="${five ? '5 slova' : 'Tvoja reč'}">${button}</form><p role="alert">${esc(view.error || '')}</p>`);
   const input = root.querySelector('input');
   root.querySelector('form').onsubmit = event => {
     event.preventDefault();

@@ -1,14 +1,16 @@
 const ink = '#241a45', gold = '#ffdb4d';
 const photos = [
-  [1903, 'Prvi let braće Rajt'],
-  [1936, 'Majka migrantkinja · Dorotea Lang'],
-  [1945, 'Triniti · naknadno obojena fotografija'],
-  [1968, 'Izlazak Zemlje · Apolo 8'],
-  [1969, 'Baz Oldrin na Mesecu · Apolo 11'],
-  [1972, 'Plavi mermer · Apolo 17'],
-  [2011, 'Poslednje sletanje Atlantisa'],
-  [2021, 'Spuštanje rovera Perseverance na Mars']
+  [1889, 'Pariz · Svetska izložba'],
+  [1906, 'San Francisko iz vazduha'],
+  [1909, 'Njujork · izgradnja Menhetnskog mosta'],
+  [2006, 'Njujork · stanica Grand Central'],
+  [2008, 'Njujork · Empajer stejt bilding'],
+  [2009, 'Njujork · Tajms skver'],
+  [2017, 'San Francisko · Golden gejt'],
+  [2020, 'Rim · Koloseum']
 ].map(([year, title], id) => ({ year, title, id }));
+const credits = ['Neurdein (?)', 'George R. Lawrence', 'Irving Underhill', 'Diliff / Janke · CC BY 2.5',
+  'Daniel Schwen · CC BY-SA 4.0', 'Francisco Diez · CC BY 2.0', 'Frank Schulenburg · CC BY-SA 4.0', 'FeaturedPics · CC BY-SA 4.0'];
 
 const pictures = [
   ['Doraemon', [208, 63, 60]],
@@ -29,20 +31,19 @@ const css = ([h, s, l]) => `hsl(${h} ${s}% ${l}%)`;
 const limit = (x, a, b) => Math.min(b, Math.max(a, x));
 const random = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
-// Compare colors in OKLab so hue wraparound and low saturation do not skew the ranking.
-export function lab([h, s, l]) {
-  l /= 100;
-  const a = s / 100 * Math.min(l, 1 - l);
-  const [r, g, b] = [0, 8, 4].map(n => {
-    const k = (n + h / 30) % 12;
-    const v = l - a * limit(Math.min(k - 3, 9 - k), -1, 1);
-    return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
-  });
-  const x = Math.cbrt(.41222147*r + .53633254*g + .05144599*b);
-  const y = Math.cbrt(.2119035*r + .68069955*g + .10739695*b);
-  const z = Math.cbrt(.08830246*r + .28171884*g + .6299787*b);
-  return [.210454*x + .793618*y - .004072*z, 1.977998*x - 2.428592*y + .450594*z,
-    .025904*x + .782772*y - .808676*z];
+// The picker renders HSL. Compare the actual colors in HSV, not the raw slider values.
+function hsv([h, s, l]) {
+  const v = l + s / 100 * Math.min(l, 100 - l);
+  return [h, v ? 200 * (v - l) / v : 0, v];
+}
+
+export function colorError(value, target) {
+  const [h, s, v] = hsv(value);
+  const [h0, s0, v0] = hsv(target);
+  const diff = Math.abs(h - h0);
+  // A gray swatch has no hue, regardless of the position of its hue slider.
+  const hue = s && s0 ? Math.min(diff, 360 - diff) / 180 : Number(Boolean(s) !== Boolean(s0));
+  return Math.round((hue * 100 + Math.abs(s - s0) + Math.abs(v - v0)) * 1000) / 1000;
 }
 
 let mask;
@@ -183,18 +184,18 @@ export function visualGames(Base, { text, box, tiles, pick }) {
     reveal() {
       this.phase = 'show';
       this.left = 360;
-      const target = this.year ? null : lab(this.target);
       this.results = this.ps.map(p => {
         const value = this.entries.get(p);
         const error = value === undefined ? Infinity : this.year ? Math.abs(value - this.target)
-          : Math.hypot(...lab(value).map((v, i) => v - target[i]));
+          : colorError(value, this.target);
         return { p, value, error };
       }).sort((a, b) => a.error - b.error);
       for (const result of this.results) {
         const { p, error, value } = result;
         result.gain = value === undefined ? 0 : this.ps.length - this.results.filter(r => r.error < error).length;
         this.add(p, result.gain);
-        const sub = value === undefined ? 'Bez odgovora' : this.year ? `${value} · Tačno: ${this.target}` : 'Uporedi boje na TV-u';
+        const sub = value === undefined ? 'Bez odgovora' : this.year ? `${value} · Tačno: ${this.target}` :
+          `HSV odstupanje: ${error.toFixed(1)} · manje je bolje`;
         p.setView({ v: 'wait', title: `+${result.gain} · Ukupno ${this.sc.get(p)}`, sub, emoji: result.gain === this.ps.length ? '🏆' : '🎯' });
       }
       this.sfx('good');
@@ -256,6 +257,7 @@ export function visualGames(Base, { text, box, tiles, pick }) {
         else if (this.item) picture(ctx, this.item.id, css(this.target), 317, 466, 454);
         else box(ctx, 77, 225, 480, 470, 23, css(this.target));
         text(ctx, this.year ? this.target : 'Original', 317, 754, 54, gold);
+        if (this.year) text(ctx, `Wikimedia Commons · ${credits[this.item.id]}`, 317, 848, 21, '#fff', { max: 530 });
         this.results.forEach(({ p, value, gain }, i) => {
           const x = 610 + (i % 2) * 474, y = 198 + Math.floor(i/2) * 157;
           box(ctx, x, y, 451, 142, 22, ink, 4, gain === this.ps.length ? gold : p.col);

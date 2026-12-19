@@ -129,6 +129,10 @@ button:disabled { cursor: default; opacity: .55 }
 .letter-board .mark2 { background: #0f9777 }
 .party form { display: grid; width: min(100%,480px); gap: 10px; margin-inline: auto }
 .party form label { display: grid; grid-template-columns: 30% 70%; align-items: center; text-align: left; font-size: 17px }
+.party .geo-list label small { grid-column: 2; line-height: 1.2; min-height: 17px; color: #ffdf75; font-size: 14px }
+.party .geo-list input[data-state=known] + small { color: #68ffc9 }
+.party .geo-list input:is([data-state=initial],[data-state=invalid]) + small { color: #ff9b9b }
+.party .geo-list input:is([data-state=initial],[data-state=invalid]) { outline: 3px solid #ff5967 }
 .phone #app.party input { width: 100%; min-width: 0; height: 45px; padding: 4px 10px; font-size: 19px; border-radius: 13px; color: #211645; background: white; user-select: text }
 .party form label.vote { display: flex; gap: 12px; background: #ffffff18; padding: 8px; border-radius: 14px; overflow-wrap: anywhere }
 .phone #app.party input[type=checkbox] { width: 26px; height: 26px; flex: none; accent-color: #18c99a; appearance: auto }

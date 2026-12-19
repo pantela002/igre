@@ -50,24 +50,40 @@ test('five-letter feedback consumes each letter only once and never shares guess
   assert.equal(g.sc.get(a), 5);
 });
 
-test('chain validates the prefix, KA ending, repeats, plain Latin and exact timeout', () => {
-  const g = start('chain');
-  const [a, b] = g.ps;
+test('chain eliminates on repeats, KA, wrong prefix and timeout without breaking the chain', () => {
+  const g = start('chain', 5);
+  const [a, b, c, d, e] = g.ps;
   g.act(b, { value: 'lopta' });
-  g.act(a, { value: 'macka' });
-  assert.match(a.view.error, /KA/);
   g.act(a, { value: 'tata' });
-  g.act(b, { value: 'lopta' });
-  g.act(b, { value: 'tata' });
-  assert.equal(g.current, b);
-  g.act(b, { value: 'tavan' });
+  g.act(b, { value: 'TATA' });
+  assert.match(b.view.sub, /iskorišćena/);
+  g.act(c, { value: 'tacka' });
+  assert.match(c.view.sub, /KA/);
+  g.act(d, { value: 'lopta' });
+  assert.equal(e.view.prefix, 'ta');
+  g.act(e, { value: 'tavan' });
   assert.equal(a.view.prefix, 'an');
   step(g, 599);
   assert.equal(g.current, a);
   step(g, 1);
-  assert.equal(g.current, b);
-  g.act(b, { value: 'suma' });
-  assert.equal(a.view.prefix, 'ma');
+  assert.equal(g.current, e);
+  assert.deepEqual([...g.sc.values()], [3, 0, 1, 2, 4]);
+  step(g, 240);
+  assert(g.over);
+});
+
+test('timeout skips the eliminated player and keeps the last valid suffix for a full ten seconds', () => {
+  const g = start('chain', 3);
+  const [a, b, c] = g.ps;
+  g.act(a, { value: 'lopta' });
+  step(g, 600);
+  assert.equal(c.view.prefix, 'ta');
+  assert.equal(g.left, 600);
+  g.act(b, { value: 'tavan' });
+  g.act(c, { value: 'tata' });
+  g.act(a, { value: 'tavan' });
+  assert.equal(g.current, c);
+  assert.equal(c.view.prefix, 'an');
 });
 
 test('atlas scores one selection in each of five rounds, without leaking the target id', () => {
@@ -92,6 +108,8 @@ test('geography distinguishes common and unique answers and lets peers approve a
   const [a, b, c] = g.ps;
   g.act(a, { value: ['Srbija', 'Subotica', '', '', '', '', '', 'Svetomir'] });
   g.act(b, { value: ['SRBIJA', 'Beograd'] });
+  assert(!g.sent.has(b));
+  g.act(b, { value: ['SRBIJA', ''] });
   g.act(c, { value: ['Slovenija'] });
   step(g, 1);
   assert.equal(b.view.kind, 'review');
@@ -100,6 +118,21 @@ test('geography distinguishes common and unique answers and lets peers approve a
   step(g, 1);
   assert.deepEqual([...g.sc.values()], [25, 5, 10]);
   assert.equal(a.view.kind, 'report');
+});
+
+test('private geography feedback checks every draft before submission and permits corrections', () => {
+  choice = 'S';
+  const g = start('geo');
+  const [a, b] = g.ps;
+  const messages = [];
+  a.send = msg => messages.push(msg);
+  b.send = () => assert.fail('draft shared with another player');
+  g.act(a, { draft: true, revision: 1, value: ['Srbija', 'Beograd', '', 'S', '', '', '', 'Svetomir'] });
+  assert.deepEqual(messages[0].status, ['known', 'initial', 'empty', 'invalid', 'empty', 'empty', 'empty', 'unknown']);
+  g.act(a, { draft: true, revision: 2, value: ['Srbija', 'Subotica'] });
+  assert.equal(messages[1].revision, 2);
+  assert.equal(messages[1].status[1], 'known');
+  assert.equal(g.sent.size, 0);
 });
 
 test('geography offers all Serbian initials, including digraphs, without requiring nonexistent countries', () => {
@@ -128,7 +161,7 @@ test('flight uses balanced columns from two to eight players and awards each pas
 test('eight-player bot rounds fit their game limits', () => {
   for (const game of games) {
     const g = start(game.id, 8, true);
-    step(g, game.limit * 60);
+    step(g, (game.id === 'chain' ? 3600 : game.limit) * 60);
     if (game.id === 'flight') assert([...g.sc.values()].some(n => n > 0));
     else assert(g.over, game.name);
   }

@@ -4,7 +4,7 @@ import {
 } from './paint-4vwk3EW5.js';
 import { drawing, pad } from './controls.js';
 import { challengePad } from './challenge-pad.js';
-import { partyPad } from './party-pad.js';
+import { geoFeedback, partyPad } from './party-pad.js';
 import { visualPad } from './visual.js';
 
 const app = document.getElementById('app');
@@ -267,12 +267,16 @@ function setPaused(value) {
     panel.close();
     window.dispatchEvent(new Event('gamepause'));
   } else {
+    app.dispatchEvent(new Event('resumed'));
     for (const button of app.querySelectorAll('.opt, [data-do="clock"]')) button.disabled = false;
   }
 }
 function receive(msg) {
   switch (msg.t) {
     case 'paused': setPaused(msg.value); break;
+    case 'geoCheck':
+      if (view?.kind === 'geo' && gen === msg.gen) geoFeedback(app, msg, view.letter);
+      break;
     case 'partyTime': {
       const clock = app.querySelector('[data-time]');
       if (clock && gen === msg.gen) clock.textContent = msg.seconds;
