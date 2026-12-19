@@ -8112,6 +8112,11 @@ controller.addEventListener('load', () => {
 });
 addEventListener(`pointerdown`, Ti),
 addEventListener(`keydown`, e => {
+    if (e.key === 'Escape' && _i) {
+        _i = false;
+        gi();
+        return;
+    }
     if (e.code === 'KeyP' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
         pauseGame(!paused);
         return;

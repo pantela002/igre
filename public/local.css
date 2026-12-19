@@ -44,15 +44,16 @@ button:disabled { cursor: default; opacity: .55 }
 .sets .gsel:active { transform: translateY(4px); box-shadow: none }
 .hint { font-size: 30px }
 .gpanel { padding-block: 20px; gap: 12px }
-.gpanel .gc { height: 148px }
-.gpanel .gc span { font-size: 50px }
+.gpanel .grid { flex: 1; min-height: 0; overflow-y: auto; grid-auto-rows: minmax(124px, 1fr); gap: 10px 16px; padding: 5px }
+.gpanel .gc { height: 100% }
+.gpanel .gc span { font-size: 40px }
 .gpanel .gc b { max-width: 100% }
 .gpanel .gc i { margin-top: 3px }
 .gpanel .gc:hover, .gpanel .gc:focus-visible { outline: 5px solid #ffd93d; z-index: 1 }
 .gpanel .gc:disabled { filter: grayscale(1) }
 .gpanel .grid, .pick .grid { grid-template-columns: repeat(8, minmax(0, 1fr)) }
 .gpanel .gc, .pick .gc { font-size: 21px; line-height: 1.03; padding-inline: 4px }
-.gbar { font-size: 27px }
+.gbar { flex: none; font-size: 27px }
 .gbar .btn { padding: 6px 22px }
 .rdy { max-width: 1490px; justify-content: center; flex-wrap: wrap }
 .rdy div { max-width: 320px }

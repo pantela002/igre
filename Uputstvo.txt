@@ -29,6 +29,7 @@ IGRA SA TELEFONIMA
    džojstika, fiksni centar i vibraciju.
 4. Prvi telefon nosi krunu. TV i kapiten mogu menjati broj igara (1, 3, 5 ili
    7), izbor igara i zvuk. Uključivanje svih igara ne menja trajanje partije.
+   Na računaru se vrati iz izbora pomoću GOTOVO ili Esc, pa klikni POČNI.
    Dugme Samo na telefonu bira jednu konkretnu igru. Nema ponavljanja unutar
    partije; ako je izbor manji, igra se onoliko koliko je dostupno.
 5. U sobi ima mesta za 2–8 učesnika, uključujući botove. Ko laže? traži
