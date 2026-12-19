@@ -60,13 +60,14 @@ export function arenaGames(Base, art) {
       lane.stop = Math.round(lane.goal * 60 * (.82 + Math.random() * .36));
       lane.active = lane.players[lane.times.length];
       this.clock(lane);
+      if (lane.active && !lane.active.bot) lane.active.buzz(50);
     }
     clock(lane) {
       lane.players.forEach((p, i) => {
         const done = i < lane.times.length;
         p.setView({ v: 'clock', round: this.round, active: p === lane.active,
           current: lane.active?.name, running: lane.start !== null, auto: lane.start === startWindow,
-          goal: goalLabel(lane.goal), done, missed: done && lane.times[i] === null,
+          goal: goalLabel(lane.goal), done, next: i === lane.times.length + 1, missed: done && lane.times[i] === null,
           tint: teams[lane.team], team: `${lane.team ? '🔵 PLAVI' : '🔴 CRVENI'} · ${i + 1}/${lane.players.length}` });
       });
       this.progress(lane);
@@ -194,7 +195,7 @@ export function arenaGames(Base, art) {
           s.dy = Math.sin(angle) * power;
         } else {
           s.p.setView({ v: 'pad', stick: true, keepDirection: true, stickLabel: 'SMER I SNAGA',
-            title: `Potez ${this.turn} · Izaberi zalet`, tint: s.p.col, btns: [{ l: 'POTVRDI', c: '#16b89d' }] });
+            title: `Potez ${this.turn}`, seconds: 6, tint: s.p.col, btns: [{ l: 'POTVRDI', c: '#16b89d' }] });
         }
       }
     }
@@ -206,10 +207,12 @@ export function arenaGames(Base, art) {
           if (s.locked) continue;
           s.dx = s.p.x;
           s.dy = s.p.y;
+          if (this.left && this.left % 60 === 0) s.p.send({ t: 'partyTime', gen: s.p.gen, seconds: this.left / 60 });
           if (s.p.pressed(0)) {
             s.locked = true;
             s.p.buzz(35);
-            s.p.setView({ v: 'wait', title: 'Zalet potvrđen!', emoji: '🔒', sub: 'Gledaj led' });
+            s.p.setView({ v: 'wait', title: 'Zalet potvrđen!', emoji: '🔒',
+              sub: `Snaga: ${Math.round(100 * Math.hypot(s.dx, s.dy))}% · gledaj led` });
           }
         }
         if (this.left && !active.every(s => s.locked)) return;
@@ -258,6 +261,7 @@ export function arenaGames(Base, art) {
     }
     draw(ctx) {
       tiles(ctx, '#087fae', '#0876a4', 82);
+      if (!this.skaters) return;
       const r = this.radius;
       circle(ctx, 800, 489, r, '#47bddf', 7, ink);
       circle(ctx, 800, 475, r, '#c6f6ff', 7, '#fff');
@@ -343,7 +347,8 @@ export function arenaGames(Base, art) {
             p.buzz(28);
           }
         }
-        p.hud(`Preostalo: ${spot.left} · Pogoci: ${this.sc.get(p)}`);
+        const status = !spot.left ? 'Nema više bacanja' : this.t < spot.ready ? 'Sačekaj…' : `Preostalo: ${spot.left}`;
+        p.hud(`${status} · Pogoci: ${this.sc.get(p)}`);
       }
       if (this.spots.every(s => !s.flight && (!s.left || !s.p.on))) this.over = true;
     }
@@ -395,7 +400,7 @@ export function arenaGames(Base, art) {
 
   class Arrows extends Base {
     start() {
-      this.pad([{ l: 'ZATEGNI I PUSTI', aim: true, c: '#6c4abb' }]);
+      this.pad([{ l: 'ZATEGNI I PUSTI', aim: true, c: '#6c4abb', moveLabel: '↑ SKOK' }]);
       this.shots = [];
       const positions = shuffle(starts);
       this.balls = this.ps.map((p, i) => {
@@ -555,8 +560,8 @@ export function arenaGames(Base, art) {
   }
 
   return [
-    { id: 'iceRush', emoji: '🐧', name: 'Sumo na ledu 2', color: '#068fb5', limit: 110, team: false, min: 2,
-      desc: 'Tajno izaberi smer i snagu za 6 sekundi. Potvrdi zalet ili sačekaj. Svi kreću zajedno! Led se smanjuje, poslednji pingvin na ledu pobeđuje.',
+    { id: 'iceRush', emoji: '🐧', name: 'Sumo na ledu 2', color: '#068fb5', limit: 110, team: false, min: 2, startOnPlay: true,
+      desc: 'Povuci dalje za jači zalet. Pusti prst da zadržiš smer, pa potvrdi. Posle 6 s svi kreću zajedno. Poslednji pingvin na ledu pobeđuje!',
       keys: [['🕹️', 'Smer i snaga'], ['🔒', 'Potvrdi zalet']], make: env => new IceRush(env) },
     { id: 'blades', emoji: '🎯', name: 'Vrtlog sečiva', color: '#c34383', limit: 30, team: false, min: 2,
       desc: 'Baci osam noževa sa svog mesta u rotirajući disk. Pogodi prazninu između drški. Svaki uspešan pogodak vredi poen.',

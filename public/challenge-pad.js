@@ -34,7 +34,7 @@ export function challengePad(root, view, act, signal) {
   }
   const label = puzzle ? 'Spoji 1 → 6' : `Označi ${size} polja`;
   root.innerHTML = `<section class="matrix-task${puzzle ? ' route' : ''}">
-    <header><b>${title}</b><h2>${label}</h2><output aria-live="polite"></output></header>
+    <header><b>${title} · <span data-time>${view.seconds}</span> s</b><h2>${label}</h2><output aria-live="polite"></output></header>
     <div class="matrix">${cells.map(i => {
       const stop = puzzle ? puzzle.stops.indexOf(i) + 1 : 0;
       const right = puzzle?.walls.includes(edge(i, i + 1));
@@ -54,18 +54,24 @@ export function challengePad(root, view, act, signal) {
       const active = puzzle ? path.includes(i) : selected.has(i);
       button.setAttribute('aria-pressed', active);
       button.classList.toggle('tip', path?.at(-1) === i);
-      button.querySelector('i')?.remove();
     }
     if (puzzle) {
-      for (let i = 1; i < path.length; i++) {
-        const link = document.createElement('i');
-        link.style.transform = `rotate(${({1:0, '-1':180, 5:90, '-5':270})[path[i] - path[i-1]]}deg)`;
-        tiles[path[i-1]].append(link);
+      for (const [cell, tile] of tiles.entries()) {
+        const pos = path.indexOf(cell);
+        const link = tile.querySelector('i');
+        if (pos < 0 || pos === path.length - 1) {
+          link?.remove();
+        } else if (!link) {
+          const segment = document.createElement('i');
+          segment.style.transform = `rotate(${({1:0, '-1':180, 5:90, '-5':270})[path[pos + 1] - cell]}deg)`;
+          tile.append(segment);
+        }
       }
-      output.textContent = `${path.length} / 25`;
+      const next = puzzle.stops.findIndex(cell => !path.includes(cell));
+      output.textContent = `${path.length}/25 · ${next < 0 ? 'Spojeno!' : `Sledeći: ${next + 1}`}`;
       root.querySelector('[data-back]').disabled = path.length === 1;
     } else {
-      output.textContent = `${selected.size} / ${size}`;
+      output.textContent = selected.size === size ? 'Spremno · potvrdi izbor' : `Još ${size - selected.size} · ${selected.size}/${size}`;
       root.querySelector('.confirm').disabled = selected.size !== size;
     }
   }
@@ -84,7 +90,8 @@ export function challengePad(root, view, act, signal) {
   }
   function change(next) {
     if (!validRoute(next, puzzle)) {
-      output.textContent = 'Prati redosled i zidove';
+      output.textContent = next.at(-1) === puzzle.stops.at(-1) && next.length < 25 ?
+        'Do broja 6 tek na kraju!' : 'Prati redosled i zidove';
       return;
     }
     path = next;
@@ -98,7 +105,16 @@ export function challengePad(root, view, act, signal) {
     const pos = path.indexOf(cell);
     if (pos >= 0) {
       if (!dragging || pos === path.length - 2) change(path.slice(0, pos + 1));
-    } else change([...path, cell]);
+    } else {
+      const last = path.at(-1);
+      const sameRow = Math.floor(last / 5) === Math.floor(cell / 5);
+      if (dragging && (sameRow || last % 5 === cell % 5)) {
+        const delta = Math.sign(cell - last) * (sameRow ? 1 : 5);
+        const line = [];
+        for (let i = last + delta; i !== cell; i += delta) line.push(i);
+        change([...path, ...line, cell]);
+      } else change([...path, cell]);
+    }
   }
   root.querySelector('[data-back]').onclick = () => change(path.slice(0, -1));
   root.querySelector('[data-reset]').onclick = () => change(path.slice(0, 1));
@@ -117,10 +133,11 @@ export function challengePad(root, view, act, signal) {
     }
   };
   grid.onlostpointercapture = () => { finger = undefined; };
+  window.addEventListener('gamepause', () => { finger = undefined; }, { signal });
   grid.onclick = event => { if (!event.detail) visit(event.target.closest('[data-cell]'), false); };
   window.addEventListener('keydown', event => {
     const delta = {ArrowLeft:-1, ArrowRight:1, ArrowDown:5, ArrowUp:-5}[event.key];
-    if (!delta) return;
+    if (!delta || root.inert) return;
     event.preventDefault();
     visit(tiles[path.at(-1) + delta], true);
   }, { signal });

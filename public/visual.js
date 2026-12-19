@@ -160,7 +160,8 @@ export function visualGames(Base, { text, box, tiles, pick }) {
           mask.src = '/toon-mask.png';
         }
       }
-      for (const p of this.ps) p.setView({ v: 'wait', emoji: '👀', title: 'Gledaj u ekran!', sub: `Runda ${this.round}/3` });
+      this.hint = this.year ? 'Gledaj fotografiju na TV-u' : this.memory ? 'Zapamti boju za 1 s' : 'Vrati boju sivom delu';
+      for (const p of this.ps) p.setView({ v: 'wait', emoji: '👀', title: this.hint, sub: `Runda ${this.round}/3` });
     }
     open() {
       this.phase = 'guess';
@@ -238,7 +239,7 @@ export function visualGames(Base, { text, box, tiles, pick }) {
       if (!this.round) return;
       this.strip(ctx, p => this.sc.get(p));
       const show = this.phase === 'show';
-      const title = this.phase === 'prepare' ? 'Gledaj u ekran!' : show ? this.item?.title || 'Uporedi boje'
+      const title = this.phase === 'prepare' ? this.hint : show ? this.item?.title || 'Uporedi boje'
         : this.year ? 'Koje godine je snimljeno?' : this.item?.title || (this.phase === 'watch' ? 'Zapamti boju!' : 'Pogodi nijansu na telefonu');
       text(ctx, `${this.round}/3 · ${title} · ${Math.ceil(this.left / 60)} s`, 800, 125, 48, gold, { max: 1450 });
       if (this.phase === 'prepare' || this.phase === 'watch') {
@@ -249,7 +250,10 @@ export function visualGames(Base, { text, box, tiles, pick }) {
       } else if (!show) {
         if (this.year) this.photo(ctx, 800, 477, 1340, 610);
         else if (this.item) picture(ctx, this.item.id, '#a6a6ae', 800, 480, 540);
-        else text(ctx, `${this.done.size} / ${this.ps.length}`, 800, 451, 128, '#fff');
+        else {
+          text(ctx, 'Podesi tri klizača', 800, 397, 82, '#fff');
+          text(ctx, 'Nijansa · Zasićenje · Svetlina', 800, 514, 48, gold);
+        }
         text(ctx, `Potvrđeno: ${this.done.size}/${this.ps.length}`, 800, 832, 40, '#fff');
       } else {
         box(ctx, 52, 200, 530, 620, 32, ink);
@@ -291,7 +295,7 @@ export function visualPad(root, view, act, signal) {
   const values = year ? [1950] : [180, 50, 50];
   let touched = false;
   root.innerHTML = `<h2></h2><span>${view.round}/3 · <b data-time>${view.seconds}</b> s</span>
-    ${year ? '<output></output>' : '<div class="swatch"><canvas width="400" height="400"></canvas></div>'}
+    ${year ? '<div class="year-step"><button class="btn alt" data-step="-1" aria-label="Godinu ranije">−</button><output></output><button class="btn alt" data-step="1" aria-label="Godinu kasnije">+</button></div>' : '<div class="swatch"><canvas width="400" height="400"></canvas></div>'}
     ${labels.map((label, i) => `<label>${label}<input type="range" min="${year ? 1850 : 0}"
       max="${year ? 2026 : i ? 100 : 359}" value="${values[i]}"></label>`).join('')}
     <button class="btn confirm">Potvrdi ✓</button>`;
@@ -315,15 +319,38 @@ export function visualPad(root, view, act, signal) {
     }
   }
   paint();
-  const confirm = root.querySelector('button');
+  const confirm = root.querySelector('.confirm');
   confirm.disabled = view.picture !== undefined;
   if (view.picture === 0 && !mask.complete) mask.addEventListener('load', paint, { signal, once: true });
-  inputs.forEach((input, i) => input.oninput = () => {
-    touched = true;
-    confirm.disabled = false;
-    values[i] = input.valueAsNumber;
-    paint();
+  let draftTimer;
+  let lastSent = -Infinity;
+  function flush() {
+    clearTimeout(draftTimer);
+    draftTimer = undefined;
+    lastSent = performance.now();
     send(true);
+  }
+  signal.addEventListener('abort', () => clearTimeout(draftTimer), { once: true });
+  inputs.forEach((input, i) => {
+    input.oninput = () => {
+      touched = true;
+      confirm.disabled = false;
+      values[i] = input.valueAsNumber;
+      paint();
+      const remaining = 32 - (performance.now() - lastSent);
+      if (remaining <= 0) flush();
+      else draftTimer ??= setTimeout(flush, remaining);
+    };
+    input.onchange = () => { if (draftTimer !== undefined) flush(); };
   });
-  confirm.onclick = () => send(false);
+  for (const button of root.querySelectorAll('[data-step]')) button.onclick = () => {
+    inputs[0].valueAsNumber = values[0] + Number(button.dataset.step);
+    inputs[0].dispatchEvent(new Event('input'));
+    inputs[0].dispatchEvent(new Event('change'));
+  };
+  confirm.onclick = () => {
+    clearTimeout(draftTimer);
+    draftTimer = undefined;
+    send(false);
+  };
 }

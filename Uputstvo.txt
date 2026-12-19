@@ -128,6 +128,7 @@ CILJ I KOMANDE
     Poveži brojeve 1–6 redom kroz sva
     polja. Dodiruj ili prevlači vodoravno i uspravno. Ne prelazi crvene
     zidove i ne koristi polje dvaput. Dodir ranijeg polja skraćuje put.
+    Na telefonu vidiš koji broj sledi i koliko je sekundi ostalo.
     Prvi dobija onoliko poena koliko ima igrača, svaki sledeći po jedan
     manje. Nezavršena mreža vredi 0. Sabiraju se poeni iz sve tri runde.
 28. Vrtlog sečiva — oko diska je po jedno mesto za svakog igrača. Svako
@@ -163,7 +164,7 @@ CILJ I KOMANDE
     Možeš i bez kvačica (đ = dj). Pogrešna ili ponovljena reč, završetak KA
     i istek vremena znače ispadanje. Sledeći igrač ima novih 10 sekundi
     za nastavak poslednje ispravne reči. Plasman određuje redosled ispadanja.
-35. Nebeski prolaz — levo i desno su staze za igrače. Dodirni ZAMAH
+35. Nebeski prolaz — na telefonu su označeni strana i red tvoje staze. Dodirni ZAMAH
     da poletiš. Za 40 sekundi prođi kroz što više otvora između kristala.
     Sudar te nakratko zaustavlja, a igra se nastavlja.
 36. Zanimljiva geografija — 75 sekundi za odgovore na zajedničko slovo.
@@ -182,7 +183,7 @@ CILJ I KOMANDE
     Nijansa se meri kraćim putem oko kruga, zasićenje i svetlina apsolutnom
     razlikom. Crna, bela i siva nemaju nijansu.
 39. Koja godina? — na TV-u je fotografija grada ili građevine. Na telefonu izaberi
-    godinu snimanja za 15 sekundi.
+    godinu snimanja za 15 sekundi. Dugmad − i + menjaju izbor za jednu godinu.
 40. Impostor 2 — 3–8 igrača, tri runde. Svi osim impostora tajno dobiju
     istu reč. Svako jednom po 8 sekundi dopunjava isti crtež na telefonu.
     Nema brisanja. Posle poslednjeg poteza imate 20 sekundi za glasanje.

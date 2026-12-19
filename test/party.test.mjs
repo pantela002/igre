@@ -23,7 +23,7 @@ const games = partyGames(Base, {
 
 function start(id, count = 2, bots = false) {
   const ps = Array.from({ length: count }, (_, i) => ({
-    name: `P${i}`, bot: bots, setView(view) { this.view = view; }, send() {}, pressed() { return false; }, buzz() {}
+    name: `P${i}`, bot: bots, setView(view) { this.view = view; }, send() {}, hud() {}, pressed() { return false; }, buzz() {}
   }));
   const game = games.find(g => g.id === id);
   const g = game.make({ ps });

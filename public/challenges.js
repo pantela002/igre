@@ -82,7 +82,8 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       }
       if (id === 'split' || id === 'network') return this.open();
       this.watchSeconds = this.round > 3 ? 1 : 2;
-      for (const p of this.ps) p.setView({ v: 'wait', title: 'Gledaj TV!', emoji: this.game.emoji, sub: `Runda ${this.round}/${this.rounds}` });
+      const hint = this.pattern ? ` · ${this.pattern.length} polja · ${this.watchSeconds} s` : '';
+      for (const p of this.ps) p.setView({ v: 'wait', title: 'Gledaj TV!', emoji: this.game.emoji, sub: `Runda ${this.round}/${this.rounds}${hint}` });
     }
     open() {
       this.phase = 'answer';
@@ -91,7 +92,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       this.bots = new Map();
       for (const p of this.ps) {
         const view = { v: 'challenge', kind: this.game.id, round: this.round, rounds: this.rounds, prompt: this.prompt,
-          size: this.pattern?.length, puzzle: this.puzzle, right: this.right };
+          seconds: this.duration, size: this.pattern?.length, puzzle: this.puzzle, right: this.right };
         if (this.puzzle) {
           view.path = [this.puzzle.stops[0]];
           this.paths.set(p, view.path);
@@ -193,6 +194,10 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
         }
         if (this.frame === this.watchSeconds * 60) this.open();
       } else if (this.phase === 'answer') {
+        if ((this.puzzle || this.pattern) && this.frame % 60 === 0 && this.frame < this.duration * 60) {
+          for (const p of this.ps) if (p.on && !p.bot && !this.answers.has(p))
+            p.send({ t: 'partyTime', gen: p.gen, seconds: this.duration - this.frame / 60 });
+        }
         for (const [p, seconds] of this.bots) if (!this.answers.has(p)) this.bot(p, seconds);
         if (this.frame >= this.duration * 60 || this.ps.every(p => this.answers.has(p) || !p.on)) this.reveal();
       } else if (this.phase === 'show' && this.frame >= 240) {

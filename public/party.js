@@ -68,7 +68,7 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
       if (!this.result) this.tick();
       else if (!this.left) this.over = true;
       if (this.left % 60 === 0) {
-        for (const p of this.ps) if (!p.bot && ['chain', 'geo', 'review'].includes(p.view?.kind))
+        for (const p of this.ps) if (!p.bot && ['chain', 'geo', 'review', 'five'].includes(p.view?.kind))
           p.send({ t: 'partyTime', gen: p.gen, seconds: this.left / 60 });
       }
     }
@@ -99,7 +99,7 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
       for (const p of this.ps) this.prompt(p);
     }
     prompt(p, error = '') {
-      screen(p, 'five', { rows: this.rows.get(p).slice(), error });
+      screen(p, 'five', { rows: this.rows.get(p).slice(), error, seconds: Math.ceil(this.left / 60) });
     }
     act(p, msg) {
       if (this.done.has(p) || this.result || typeof msg.value !== 'string') return;
@@ -143,7 +143,7 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
       this.left = 600;
       this.current = this.order[0];
       for (const p of this.order) {
-        if (p !== this.current) wait(p, `Igra ${this.current.name}`, this.previous, '⏳');
+        if (p !== this.current) wait(p, `Igra ${this.current.name}`, p === this.order[1] ? 'Ti si sledeći!' : this.previous, '⏳');
       }
       screen(this.current, 'chain', { prefix: this.prefix, previous: this.previous, seconds: 10 });
     }
@@ -186,7 +186,7 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
     }
     drawTable(ctx) {
       this.board(ctx, `${this.current.name}  ·  ${Math.ceil(this.left / 60)} s`,
-        `${this.previous || 'Prva reč'}  →  ${this.prefix.toUpperCase() || 'Bilo koje slovo'}…`,
+        `${this.previous || 'Prva reč'}  →  ${this.prefix.toUpperCase() || 'Bilo koje slovo'}…${this.order.length > 1 ? '   ·   Sledeći: ' + this.order[1].name : ''}`,
         p => !this.order.includes(p) ? `${this.ps.length - this.sc.get(p)}. mesto` :
           p === this.current ? (this.result ? 'Pobeda!' : 'Tvoj potez') : 'U igri');
     }
@@ -237,6 +237,9 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
       }
       if (this.left === 840) for (const p of this.ps) {
         if (p.bot) this.act(p, { value: (Math.random() < .6 ? this.goal : choose(playable)).id });
+      }
+      if (this.left && this.left % 60 === 0) for (const p of this.ps) {
+        if (!p.bot && !this.votes.has(p)) p.send({ t: 'partyTime', gen: p.gen, seconds: this.left / 60 });
       }
       if (this.left && this.votes.size !== this.ps.length) return;
       this.reveal = true;
@@ -361,6 +364,11 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
     start() {
       this.pad([{ l: 'ZAMAH', c: '#ff6854' }], false);
       this.fliers = this.ps.map(p => ({ p, y: .5, vy: 0, stun: 0 }));
+      const half = Math.ceil(this.ps.length / 2);
+      this.fliers.forEach((f, i) => {
+        f.lane = `${i < half ? '← Levo' : 'Desno →'} · ${i % half + 1}. red`;
+        f.p.hud(f.lane);
+      });
       this.gates = [];
       this.next = .6;
     }
@@ -375,7 +383,11 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
       this.gates = this.gates.filter(g => g.x > -.1);
       const target = this.gates.find(g => g.x > .15)?.y ?? .5;
       for (const f of this.fliers) {
-        if (f.stun > 0) { f.stun -= dt; continue; }
+        if (f.stun > 0) {
+          f.stun -= dt;
+          if (f.stun <= 0) f.p.hud(f.lane);
+          continue;
+        }
         if (f.p.bot ? f.y > target + .055 && f.vy > 0 : f.p.pressed(0)) f.vy = -.84;
         f.vy += 2.55 * dt;
         f.y += f.vy * dt;
@@ -384,6 +396,7 @@ export function partyGames(Base, art, { words, geography, atlas, familiar = [] }
           f.stun = .68;
           f.y = .5;
           f.vy = 0;
+          f.p.hud('Sudar · sačekaj');
           f.p.buzz(70);
         } else if (this.gates.some(g => g.x < .145 && g.x + dt * speed >= .145)) {
           this.add(f.p, 1);

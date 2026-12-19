@@ -17,7 +17,7 @@ class Round {
 
 function game(id, count = 3, shuffle = list => [...list]) {
   const ps = Array.from({ length: count }, () => ({
-    on: true, x: 0, y: 0, setView(view) { this.view = view; }, buzz() {}, hud() {}, pressed: () => false
+    on: true, x: 0, y: 0, setView(view) { this.view = view; }, send() {}, buzz() {}, hud() {}, pressed: () => false
   }));
   const games = newGames(Round, { shuffle, clamp: (n, lo, hi) => Math.max(lo, Math.min(hi, n)) });
   const round = games.find(g => g.id === id).make({ ps });
@@ -116,6 +116,19 @@ test('memory counts down before each pattern and halves exposure in rounds four 
   }
   assert(g.over);
   assert.deepEqual([...g.sc.values()], [39, 34]);
+});
+
+test('only pending players receive the remaining time for the current board', () => {
+  for (const id of ['pixels', 'network']) {
+    const g = game(id, 2);
+    const [a, b] = g.ps;
+    const updates = [];
+    for (const p of g.ps) p.send = msg => updates.push([p, msg.seconds]);
+    if (id === 'pixels') frames(g, 240);
+    g.act(a, { a: id === 'pixels' ? 'answer' : 'route', round: 1, value: g.pattern ?? g.solution });
+    frames(g, 60);
+    assert.deepEqual(updates, [[b, id === 'pixels' ? 17 : 74]]);
+  }
 });
 
 test('each puzzle has a full solution; no skipping, crossing walls, wrapping rows or early finish', () => {

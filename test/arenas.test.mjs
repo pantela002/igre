@@ -45,6 +45,8 @@ test('ice rush locks a private choice, launches everyone together and awards the
   a.p.x = -1;
   step(g, 358);
   assert.equal(g.phase, 'plan');
+  assert.equal(b.p.last.seconds, 1);
+  assert.equal(a.p.view.v, 'wait');
   assert.equal(a.x, 1080);
   assert.equal(b.p.view.v, 'pad');
   b.p.y = .4;
@@ -98,6 +100,7 @@ test('relay accepts two taps per player in order, rotates the starter and ends a
   for (let round = 0; round < 3; round++) {
     const [a,b] = g.lanes;
     assert.equal(a.active, g.team(0)[round]);
+    assert.equal(a.players[1].view.next, true);
     for (let i = 0; i < 3; i++) {
       const first = a.active, second = b.active;
       tap(second, true);
@@ -109,6 +112,7 @@ test('relay accepts two taps per player in order, rotates the starter and ends a
       tap(first, false);
       step(g, 60 * a.goal);
       tap(first, true);
+      if (i < 2) assert.equal(a.players[i + 1].view.active, true);
       step(g, 5);
       tap(second, true);
     }

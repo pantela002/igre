@@ -1,23 +1,29 @@
 import { escapeText as esc } from './paint-4vwk3EW5.js';
 
 let atlas;
+export function prepareAtlas() {
+  atlas ??= fetch('/atlas.json').then(async response => {
+    if (!response.ok) throw Error(`Karta: ${response.status}`);
+    const countries = await response.json();
+    return countries.map(c => `<path data-id="${c.id}" d="${c.path}" fill-rule="evenodd"/>`).join('');
+  }).catch(error => {
+    atlas = null;
+    throw error;
+  });
+  return atlas;
+}
 async function mapPad(root, view, submit, signal) {
-  root.innerHTML = `<h2>${view.round}/5 · ${esc(view.name)}</h2>
+  root.innerHTML = `<h2>${view.round}/5 · ${esc(view.name)} · <span data-time>20</span> s</h2>
     <div class="world">Učitavanje karte…</div>
     <small>Raširi prste za zum · prevuci kartu · tapni državu</small>
     <div class="zoom"><button class="btn alt" data-zoom=".6">−</button>
     <button class="btn alt" data-zoom="0">Ceo svet</button><button class="btn alt" data-zoom="1.7">+</button></div>
     <button class="btn confirm" disabled>Potvrdi oznaku</button>`;
-  if (!atlas) {
-    const response = await fetch('/atlas.json');
-    if (!response.ok) throw Error(`Karta: ${response.status}`);
-    atlas = await response.json();
-  }
+  const paths = await prepareAtlas();
   if (signal.aborted) return;
   const world = root.querySelector('.world');
   const confirm = root.querySelector('.confirm');
-  world.innerHTML = `<svg aria-label="Karta sveta" viewBox="0 0 3600 1800">${atlas.map(c =>
-    `<path data-id="${c.id}" d="${c.path}" fill-rule="evenodd"/>`).join('')}</svg>`;
+  world.innerHTML = `<svg aria-label="Karta sveta" viewBox="0 0 3600 1800">${paths}</svg>`;
   const svg = world.firstElementChild;
   let z = 1, x = 1800, y = 900, selected, dragged;
   const pointers = new Map();
@@ -65,6 +71,7 @@ async function mapPad(root, view, submit, signal) {
     pointers.set(e.pointerId, e);
   };
   svg.onpointerup = e => {
+    if (!pointers.has(e.pointerId)) return;
     pointers.delete(e.pointerId);
     const path = document.elementFromPoint(e.clientX, e.clientY)?.closest('path[data-id]');
     if (dragged || !path || !svg.contains(path)) return;
@@ -74,7 +81,11 @@ async function mapPad(root, view, submit, signal) {
     confirm.disabled = false;
   };
   svg.onlostpointercapture = e => pointers.delete(e.pointerId);
-  confirm.onclick = () => submit(Number(selected.dataset.id));
+  window.addEventListener('gamepause', () => pointers.clear(), { signal });
+  confirm.onclick = () => {
+    confirm.disabled = true;
+    submit(Number(selected.dataset.id));
+  };
 }
 
 export function geoFeedback(root, msg, letter) {
@@ -86,13 +97,14 @@ export function geoFeedback(root, msg, letter) {
     input.dataset.state = state;
     input.nextElementSibling.textContent = labels[state];
   }
-  const button = form.querySelector('button');
+  const button = root.querySelector('.confirm');
   button.disabled = msg.status.some(s => s === 'invalid' || s === 'initial');
   button.textContent = button.disabled ? 'Ispravi crvena polja' :
     msg.status.includes('unknown') ? 'Predaj i pošalji na glasanje' : 'Potvrdi ✓';
 }
 
 export function partyPad(root, view, act, signal) {
+  root.classList.add(`task-${view.kind}`);
   const submit = (value, draft = false) => act('answer', { value, draft });
   const button = '<button class="btn confirm" type="submit">Potvrdi ✓</button>';
   if (view.kind === 'atlas') {
@@ -104,13 +116,25 @@ export function partyPad(root, view, act, signal) {
   }
   if (view.kind === 'geo') {
     root.innerHTML = `<h2>Slovo ${esc(view.letter)} · <span data-time>75</span> s</h2>
-      <small>Može i bez kvačica. Odgovori se čuvaju dok pišeš.</small>
+      <small>Može bez kvačica · automatsko čuvanje</small>
       <form class="geo-list">${view.fields.map((name, i) => name ?
         `<label>${esc(name)}<input name="${i}" maxlength="42" autocomplete="off" autocorrect="off" spellcheck="false"><small aria-live="polite"></small></label>` : '').join('')}
-      ${button}</form>`;
+      </form>${button}`;
     const form = root.querySelector('form');
     const values = () => view.fields.map((name, i) => name ? form.elements.namedItem(String(i)).value : '');
-    const confirm = form.querySelector('button');
+    form.id = 'geo-answers';
+    const confirm = root.querySelector('.confirm');
+    confirm.setAttribute('form', form.id);
+    const inputs = [...form.querySelectorAll('input')];
+    inputs.forEach((input, index) => {
+      input.enterKeyHint = index === inputs.length - 1 ? 'done' : 'next';
+      input.onkeydown = e => {
+        if (e.key !== 'Enter' || e.isComposing) return;
+        e.preventDefault();
+        if (inputs[index + 1]) inputs[index + 1].focus();
+        else input.blur();
+      };
+    });
     let revision = 0;
     function check(event) {
       form.dataset.revision = String(++revision);
@@ -151,10 +175,10 @@ export function partyPad(root, view, act, signal) {
     return Array.from({ length: 5 }, (_, j) =>
       `<b class="mark${row?.marks[j] ?? ''}">${esc(row?.word[j] || '')}</b>`).join('');
   }).join('') : '';
-  root.innerHTML = five ? `<h2>Pet tragova</h2><div class="letter-board">${rows}</div>
+  root.innerHTML = five ? `<h2>Pokušaj ${view.rows.length + 1}/6 · <span data-time>${view.seconds}</span> s</h2><div class="letter-board">${rows}</div>
     <small>🟩 Na mestu · 🟨 Drugo mesto · ⬜ Nema ga</small>` :
-    `<h2>Kaladont · <span data-time>${view.seconds}</span> s</h2><p>${esc(view.previous)}</p>
-    <strong>${esc(view.prefix.toUpperCase()) || 'Slobodna reč'}…</strong><p>Bez ponavljanja i završetka KA. Greška znači ispadanje!</p>`;
+    `<h2>Tvoj potez · <span data-time>${view.seconds}</span> s</h2><p>${view.prefix ? `Poslednja reč: ${esc(view.previous)}` : 'Ti počinješ!'}</p>
+    <strong>${view.prefix ? 'Počni na ' + esc(view.prefix.toUpperCase()) : 'Slobodna reč'}…</strong><p>Najmanje 3 slova · bez ponavljanja i završetka KA</p>`;
   root.insertAdjacentHTML('beforeend', `<form class="word-form"><input required maxlength="${five ? 5 : 24}"
     autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Reč"
     placeholder="${five ? '5 slova' : 'Tvoja reč'}">${button}</form><p role="alert">${esc(view.error || '')}</p>`);

@@ -107,6 +107,10 @@ button:disabled { cursor: default; opacity: .55 }
 .visual input::-webkit-slider-thumb { appearance: none; width: 32px; height: 38px; background: #fff7; border: 4px solid white; border-radius: 12px; box-shadow: 0 1px 6px #000a }
 .visual input::-moz-range-thumb { width: 26px; height: 30px; background: #fff7; border: 4px solid white; border-radius: 12px }
 .visual output { font-size: clamp(60px,20vmin,110px); color: #ffdc62 }
+.year-step { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums }
+.year-step .btn { width: 46px; font-size: 25px }
+.phone #app.visual:has(.year-step) { gap: 6px }
+.visual .year-step output { font-size: clamp(42px,17vmin,88px) }
 .visual .confirm { width: min(100%,480px); background: #15876c }
 @media (orientation: landscape) and (max-height: 500px) {
     .phone #app.visual:has(canvas) { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: repeat(5,auto); gap: 4px 12px }
@@ -137,6 +141,34 @@ button:disabled { cursor: default; opacity: .55 }
 .party form label.vote { display: flex; gap: 12px; background: #ffffff18; padding: 8px; border-radius: 14px; overflow-wrap: anywhere }
 .phone #app.party input[type=checkbox] { width: 26px; height: 26px; flex: none; accent-color: #18c99a; appearance: auto }
 .party [role=alert] { color: #ffcf76 }
+.party [role=alert]:empty { display: none }
+.phone #app.party.task-geo { gap: 5px }
+.phone #app.task-geo form.geo-list { flex: 0 1 auto; gap: 4px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; min-height: 0 }
+.task-geo .confirm { flex: none }
+.phone #app.task-geo input { height: 40px; font-size: 17px }
+@media (orientation: portrait) and (max-height: 610px) {
+    .phone #app.task-geo > small { display: none }
+    .phone #app.task-geo input { height: 34px }
+    .phone #app.task-geo form.geo-list { gap: 2px }
+}
+.phone #app [data-time] { color: #82ffe0; font-variant-numeric: tabular-nums }
+.phone #app [data-time].urgent { color: #ffac86 }
+@media (orientation: landscape) and (max-height: 560px) {
+    .phone #app.party:is(.task-atlas,.task-five) {
+        display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);
+        grid-template-rows: repeat(4,auto); align-content: center; gap: 8px 14px
+    }
+    .task-atlas .world, .task-five .letter-board { grid-area: 1/1/5/2; justify-self: center }
+    .task-atlas .world { height: 86dvh }
+    .task-atlas .zoom { gap: 6px; justify-content: center }
+    .task-atlas .zoom .btn { min-width: 44px; padding: 6px; font-size: 16px }
+    .task-five .letter-board { width: min(100%,66dvh) }
+    .task-geo form.geo-list { grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; column-gap: 16px }
+    .task-geo .geo-list label { font-size: 15px }
+    .phone #app.task-geo input { height: 34px }
+    .phone #app.task-geo > small { display: none }
+    .phone #app.party { padding-block: max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-bottom)) }
+}
 .phone #app.challenge, .phone #app.clock {
     background: linear-gradient(#241a4520,#241a4580), conic-gradient(#ffffff14 25%, transparent 0 50%, #ffffff14 0 75%, transparent 0) 0 0/82px 82px;
     background-color: var(--tint);
@@ -367,6 +399,9 @@ button:disabled { cursor: default; opacity: .55 }
 .mid { container-type: size; min-height: 0 }
 .draw canvas { width: min(100cqw, 178.57cqh); height: auto; cursor: crosshair }
 .draw .word { max-width: 98%; text-overflow: ellipsis; overflow: hidden; z-index: 1 }
+.draw.shared .mid { flex-direction: column; gap: 6px }
+.draw.shared .word { position: static; transform: none; flex: none; background: #171333; color: #ffdf75 }
+.draw.shared canvas { width: min(100cqw, calc(178.57cqh - 62px)) }
 .tools, .pal { min-height: 0 }
 @media (orientation: portrait) {
     .phone #app.pad.with-stick.with-actions {

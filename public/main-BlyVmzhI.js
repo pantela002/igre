@@ -3465,7 +3465,7 @@ class DrawingImpostor extends Yt {
         this.firstStroke = this.art.ops.length;
         const player = this.order[this.who];
         for (const p of this.ps) {
-            if (p !== player) this.wait(p, `${player.name} crta · gledaj TV`);
+            if (p !== player) this.wait(p, `${player.name} crta · ${p === this.order[this.who + 1] ? 'ti si sledeći!' : 'gledaj TV'}`);
             else {
                 p.setView({ v: 'draw', word: this.role(p), shared: true, k: this.n });
                 replayInk(p, this.art);
@@ -3512,7 +3512,7 @@ class DrawingImpostor extends Yt {
         }
         if (!this.frames) {
             if (++this.who < this.order.length) this.turn();
-            else this.vote('Ko je impostor?');
+            else this.vote('Ko je impostor? Izaberi jednog igrača.');
         }
     }
     draw(ctx) {
@@ -7079,10 +7079,12 @@ function Ar(e, t) {
     ,
     z.onmsg = Fr,
     z.oninput = (e, t) => {
-        if (paused) return;
         let n = B.find(t => t.id === e);
-        n && (n.on || Mr(n, !0),
-        n.packet(t))
+        if (!n) return;
+        if (!n.on) Mr(n, true);
+        n.packet(t);
+        // Consume cumulative presses during pause so they can't fire on resume.
+        if (paused) n.zero();
     }
     ,
     z.onleave = e => {
@@ -7371,6 +7373,7 @@ function Z(e, replay) {
         for (let e of K)
             e.setView({
                 v: `ready`,
+                game: W.id,
                 title: W.name,
                 emoji: W.emoji,
                 desc: W.desc,

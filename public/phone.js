@@ -4,7 +4,7 @@ import {
 } from './paint-4vwk3EW5.js';
 import { drawing, pad } from './controls.js';
 import { challengePad } from './challenge-pad.js';
-import { geoFeedback, partyPad } from './party-pad.js';
+import { geoFeedback, partyPad, prepareAtlas } from './party-pad.js';
 import { visualPad } from './visual.js';
 
 const app = document.getElementById('app');
@@ -174,12 +174,13 @@ function pageContent() {
   switch (view.v) {
     case 'clock': {
       const status = view.done ? (view.missed ? '✕ STOP je istekao' : '✓ Izmereno') :
-        view.active ? (view.running ? (view.auto ? '▶ Automatski start' : '▶ Merenje') : 'Tvoj red') : 'Sačekaj svoj red';
+        view.active ? (view.running ? (view.auto ? '▶ Automatski start' : '▶ Merenje') : 'Tvoj red') :
+          view.next ? 'Ti si sledeći!' : 'Sačekaj svoj red';
       return `<div class="team">${esc(view.team)}</div><h2>${esc(view.goal)}</h2>
         <b class="clock-status">${status}</b>
         ${view.current && !view.active ? `<p>Na redu: ${esc(view.current)}</p>` : ''}
         ${view.current && !view.running ? `<div class="count-in">
-          <span>Automatski start · <b id="seconds">6</b> s</span><div><i id="clock-bar"></i></div></div>` : ''}
+          <span>${view.active ? 'Tvoj automatski start' : 'Start saigrača'} · <b id="seconds">6</b> s</span><div><i id="clock-bar"></i></div></div>` : ''}
         ${view.active ? `<button class="btn big ${view.running ? 'red' : ''}" data-do="clock">${view.running ? 'STOP' : 'START'}</button>` : ''}`;
     }
     case 'lobby': return lobby();
@@ -211,6 +212,7 @@ function render(message) {
   events?.abort();
   events = new AbortController();
   view = message.view;
+  if (view.v === 'ready' && view.game === 'atlas') prepareAtlas().catch(error => console.warn('Karta će se ponovo učitati na početku igre.', error));
   if (view.v === 'ready' || view.v === 'challenge') document.querySelector('.boom')?.remove();
   gen = message.gen;
   paper = null;
@@ -226,7 +228,7 @@ function render(message) {
   else if (view.v === 'party') partyPad(app, view, act, events.signal);
   else if (view.v === 'visual') visualPad(app, view, act, events.signal);
   else app.innerHTML = pageContent();
-  app.scrollTop = scroll;
+  app.scrollTop = view.v === 'party' ? 0 : scroll;
   if (testing) {
     window.focus();
     if (view.v === 'text') app.querySelector('input').focus();
@@ -279,7 +281,10 @@ function receive(msg) {
       break;
     case 'partyTime': {
       const clock = app.querySelector('[data-time]');
-      if (clock && gen === msg.gen) clock.textContent = msg.seconds;
+      if (clock && gen === msg.gen) {
+        clock.textContent = msg.seconds;
+        clock.classList.toggle('urgent', msg.seconds <= 3);
+      }
       break;
     }
     case 'clockBar': {
@@ -361,6 +366,16 @@ function connect() {
   socket.open();
 }
 
+function clockTap(button) {
+  if (app.inert || button.disabled || !view?.active) return;
+  button.disabled = true;
+  act('clock', { running: view.running });
+}
+document.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  const button = event.target.closest('[data-do="clock"]');
+  if (button) clockTap(button);
+});
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
@@ -381,8 +396,7 @@ document.addEventListener('click', event => {
   }
   switch (data.do) {
     case 'clock':
-      button.disabled = true;
-      act('clock', { running: view.running });
+      if (!event.detail) clockTap(button);
       break;
     case 'controls': controls(); break;
     case 'full': full(true); break;

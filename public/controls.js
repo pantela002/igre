@@ -92,26 +92,30 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
     </button>`).join('');
   root.innerHTML = `<header class="pad-head">
       <b class="player-tag"><i></i>${esc(profile.name)}</b>
-      <div class="hud" id="hud">${esc(view.title || (race ? 'Formule' : ''))}</div>
+      <div class="hud" id="hud">${esc(view.title || (race ? 'Formule' : ''))}${view.seconds ? ` · <span data-time>${view.seconds}</span> s` : ''}</div>
       <div class="stat" id="stat" hidden></div></header>
     ${view.stick ? `<div class="steering">
       <div class="zone" aria-label="${race ? 'Smer i gas' : 'Džojstik'}">${base}</div>
-      <div class="stick-label">${race ? 'SMER I GAS' : esc(view.stickLabel || 'KRETANJE')}<span class="direction">Povuci palcem</span></div>
+      <div class="stick-label">${race ? 'SMER I GAS' : esc(view.stickLabel || view.btns[0]?.moveLabel || 'KRETANJE')}<span class="direction">Povuci palcem</span></div>
     </div>` : ''}
     ${buttons ? `<div class="bs${!view.stick && view.btns.length === 1 ? ' solo' : ''}${split ? ' lr' : ''}">
       ${buttons}</div>` : ''}`;
   const session = crypto.getRandomValues(new Uint32Array(1))[0];
   const presses = [0, 0], aim = [0, 0, 0, 0], keys = new Set();
   const cancel = [];
-  let x = 0, y = 0, held = 0, seq = 0, animation;
+  let x = 0, y = 0, held = 0, seq = 0, animation, lastPacket = -Infinity;
   const round = n => Math.round(n * 1000) / 1000;
   // Press counters preserve quick taps even when both edges arrive inside one TV tick.
   function transmit() {
     cancelAnimationFrame(animation);
     animation = undefined;
+    lastPacket = performance.now();
     send([gen, session, seq++, round(x), round(y), held, ...presses, latency(), ...aim.map(round)]);
   }
-  const schedule = () => { animation ??= requestAnimationFrame(transmit); };
+  function schedule() {
+    if (performance.now() - lastPacket >= 1000 / 60) transmit();
+    else animation ??= requestAnimationFrame(transmit);
+  }
   const controls = [...root.querySelectorAll('[data-pad]')];
   const stickBase = root.querySelector('.zone .base');
   const direction = root.querySelector('.direction');
@@ -120,7 +124,8 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
     y = dy;
     const power = Math.min(1, Math.hypot(x, y));
     const angle = Math.round(Math.atan2(y, x) * 4 / Math.PI);
-    const label = power ? `${'→↘↓↙←↖↑↗'[(angle + 8) % 8]}  ${Math.round(power * 100)}%` : 'Povuci palcem';
+    const label = power ? `${'→↘↓↙←↖↑↗'[(angle + 8) % 8]}  ${Math.round(power * 100)}%` :
+      view.keepDirection ? 'Miruješ · 0%' : 'Povuci palcem';
     if (direction.textContent !== label) direction.textContent = label;
     if (immediate) transmit();
     else schedule();
@@ -134,8 +139,12 @@ export function pad(root, view, gen, prefs, send, latency, signal, profile) {
     transmit();
   }
   if (view.stick) {
-    cancel.push(stick(root.querySelector('.zone'), prefs.fixed, steer, completed => {
-      if (view.keepDirection && completed) transmit();
+    cancel.push(stick(root.querySelector('.zone'), prefs.fixed || view.keepDirection, steer, completed => {
+      if (view.keepDirection && completed) {
+        const radius = stickBase.getBoundingClientRect().width * .28;
+        stickBase.querySelector('.knob').style.transform = `translate(${x * radius}px,${y * radius}px)`;
+        transmit();
+      }
       else steer(0, 0, true);
     }, signal));
   }
@@ -216,6 +225,7 @@ export function drawing(root, view, act, signal) {
   </div>`;
   root.querySelector('.mid').append(art.cv);
   if (view.shared) {
+    root.classList.add('shared');
     for (const button of root.querySelectorAll('[data-tool], [data-ink="1"]')) button.remove();
     root.querySelector('.word').insertAdjacentHTML('beforeend', ' · <b data-time>8</b> s');
   }
