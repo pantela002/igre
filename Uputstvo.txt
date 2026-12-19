@@ -6,7 +6,7 @@ Probaj.cmd ili Pokreni.cmd. Za izvorni kod prati uputstvo na kraju.
 PROBA NA JEDNOM RAČUNARU
 
 Otvori Probaj.cmd ili http://127.0.0.1:3212/test ako je proba već pokrenuta.
-Izaberi broj igrača (ti i botovi), pa jednu od 30 igara. Sa desne strane je
+Izaberi broj igrača (ti i botovi), pa jednu od 40 igara. Sa desne strane je
 kontroler. Pritisni SPREMAN/NA! i prati sliku na glavnom ekranu. Ponovi
 vraća istu igru na početak, a Izbor igara vraća katalog.
 
@@ -34,9 +34,23 @@ IGRA SA TELEFONIMA
 5. U sobi ima mesta za 2–8 učesnika, uključujući botove. Ko laže? traži
    najmanje tri. Timske igre raspoređuju ekipe točkom. U Posadi broda
    četvrti član ekipe, kopilot, preuzima turbo.
-6. Na kraju igre kapiten može pauzirati odbrojavanje ili preći na sledeću
-   igru. Finale vredi dvostruko. Posle podijuma vrati se u sobu ili ponovi
+6. Za pauzu na računaru klikni „Pauza“ ili pritisni P. Nastavi pomoću
+   istog tastera ili dugmeta „Nastavi“. Telefoni ne mogu menjati pauzu.
+   U pauzi možeš i završiti partiju. Kapiten može preći na sledeću igru
+   između rundi. Finale vredi dvostruko. Posle podijuma vrati se u sobu ili ponovi
    partiju. Za kraj zatvori komandni prozor ili pritisni Ctrl+C.
+
+Na računaru klikni ✕ uz igrača u sobi ili izaberi igrača u pauzi.
+Izlazak iz sobe odmah oslobađa mesto. Ako ode kapiten, krunu preuzima
+sledeći povezani igrač. Kad se sastav promeni tokom igre, ista mini-igra
+počinje iznova bez gubitka poena iz prethodnih igara. Ako nema dovoljno
+igrača, partija čeka na tabeli.
+
+Za povratak otvori isti link u istom pregledaču na telefonu i potvrdi
+prethodno ime. Dok nisi u sobi, nema te na tabeli. Ime, izgled i poeni
+iz partije ostaju vezani za tvoj pregledač, ne za sam link. Drugi telefon
+ne može preuzeti tvoje ime. Za povratak mora biti mesta u sobi. Izbacivanje
+preko ✕ briše pravo na povratak sa starim poenima.
 
 Na TV-u: F za ceo ekran, N za merenje FPS-a i mreže, B za dodavanje bota
 u sobi, Shift+B za uklanjanje. Drži aktivan tab sa glavnim ekranom: on
@@ -55,10 +69,10 @@ CILJ I KOMANDE
     i Nadvožnjak. Na nadvožnjaku se vozila na različitim nivoima ne sudaraju.
  2. Brzi prst — u osam zadataka sačekaj traženi znak, boju, račun ili reč.
     Gleda se brzina; pogrešan ili prerani pritisak oduzima dva poena.
- 3. Tenkovi u lavirintu — preživi tri runde. Meci se odbijaju, zato pazi
-    i na svoj hitac. Levo vozi, desno okreći kupolu, a za jedan hitac
-    dodirni PUCAJ. Puštanje džojstika ne puca. Tastatura: WASD za vožnju,
-    strelice za nišan i razmak za hitac.
+    Ciljni emodžiji i reči se ne ponavljaju dok se ne iscrpi njihova grupa.
+ 3. Tenkovi u lavirintu — tri runde do 45 sekundi. Džojstik istovremeno
+    okreće tenk i cev. Pusti ga da staneš i zadržiš smer. Dodirni PUCAJ
+    za jedan hitac. Pazi na odbijene metke! WASD ili strelice i razmak.
  4. Sumo na ledu — pusti da se smer okrene, pa drži da izguraš druge sa sante.
  5. Vruća bomba — dotakni rivala da predaš bombu. Štedi sprint za kraj.
  6. Pod koji nestaje — izbegni pad i ostani poslednji. Ne stoj dugo na istoj
@@ -95,42 +109,91 @@ CILJ I KOMANDE
     a u četvoročlanoj posadi kopilot daje turbo. Uloge se menjaju na 25
     sekundi. Prvi tim koji tri puta onesposobi protivnički brod pobeđuje.
 23. Tačkice — tri puta gledaj TV po dve sekunde. Upiši broj pokretnih
-    tačkica (10–200) na telefonu u roku od 12 sekundi.
-24. Podeli liniju — u tri runde označi procenat ili razlomak od žutog
-    kraja linije, sleva ili zdesna. Povuci oznaku i potvrdi za 14 sekundi.
+    tačkica (10–200) na telefonu u roku od 12 sekundi. Svaki broj ima
+    istu šansu u svakoj rundi. Tačkice se kreću nezavisno i mogu se preklopiti.
+24. Podeli liniju — meri od žutog kraja ka belom. U trećoj rundi nastavi
+    preko belog kraja (npr. 7/6 od leve strane je 1/6 iza desnog kraja).
+    Klizač ide još pola dužine na obe strane. Potvrdi za 14 sekundi.
     U obe igre procene najbliži dobija onoliko poena koliko ima igrača,
     sledeći jedan manje itd. Jednaka greška daje isti broj poena. Potpuno
     tačan odgovor donosi još 2 poena. Bez odgovora nema poena.
 25. Lov na krugove — džojstikom skupljaj zlatne krugove 35 sekundi.
     Zalet koristi u pokretu. Svaki krug vredi jedan poen.
-26. Piksel pamćenje — na TV-u se na dve sekunde oboji 5, zatim 7 i na
-    kraju 10 polja mreže 5×5. Ponovi raspored na telefonu za 18 sekundi.
+26. Piksel pamćenje — traka na TV-u odbrojava 2 sekunde pre svake runde.
+    Zapamti 5, 7 i 10 polja za po 2 sekunde, zatim 7 i 10 za po 1 sekundu.
+    Ponovi raspored na telefonu za 18 sekundi.
     Dodirni ponovo za poništavanje. Svako pogođeno polje vredi poen.
-27. Signalna mreža — za 75 sekundi poveži brojeve 1–6 redom kroz sva
+27. Signalna mreža — laka, srednja i teška runda, svaka do 75 sekundi.
+    Poveži brojeve 1–6 redom kroz sva
     polja. Dodiruj ili prevlači vodoravno i uspravno. Ne prelazi crvene
     zidove i ne koristi polje dvaput. Dodir ranijeg polja skraćuje put.
-    Najbrže rešenje pobeđuje. Ako niko ne završi, broje se pređeni koraci.
+    Prvi dobija onoliko poena koliko ima igrača, svaki sledeći po jedan
+    manje. Nezavršena mreža vredi 0. Sabiraju se poeni iz sve tri runde.
 28. Vrtlog sečiva — oko diska je po jedno mesto za svakog igrača. Svako
     ima osam pokušaja. Dodirni BACI kad je put slobodan. Ako pogodiš već
     zabodeni nož, gubiš taj pokušaj. Najviše pogodaka za 30 sekundi pobeđuje.
 29. Tajmer 2 — obe ekipe dobijaju isti cilj od 3 do 15 sekundi. Članovi
     unutar ekipe mere redom po jednak deo. Za 9 s i troje igrača svako
-    meri 3 s: dodirne START, broji u sebi i dodirne STOP. Vreme čekanja
+    meri 3 s: dodirne START, broji u sebi i dodirne STOP. Ako ne dodirne
+    START, merenje počinje samo kad se isprazni žuta traka (6 s).
+    Propušten je samo potez bez STOP-a do 5 s nakon cilja. Vreme čekanja
     između igrača se ne računa. Prvi igrač se smenjuje. Manje propuštenih
     poteza ima prednost, zatim zbir bliži cilju. Nerešeno ne donosi poen.
     Na 2:2 igra se najkraći cilj deljiv veličinom oba tima. Prvi do 3 pobeđuje.
 30. Streličari — levim džojstikom se kreći i skoči nagore. Desnim nanišani,
     drži za veću snagu pa pusti strelu. Pogodak oduzima jedno od tri srca
-    i odguruje te. Izbegavaj žute ivice. Poslednji u areni pobeđuje,
+    i odguruje te. Žute linije su odskočne površine: donje te lansiraju
+    uvis, a bočne prema sredini. Poslednji u areni pobeđuje,
     a nakon 90 sekundi odlučuju preostala srca.
+
+31. Sumo na ledu 2 — imaš 6 sekundi za tajni zalet. Povuci džojstik
+    u željenom smeru; dalje od centra znači jače. Pusti i dodirni POTVRDI
+    ili sačekaj istek vremena. Svi pingvini kreću zajedno. Svetli obod
+    nestaje posle svakog zaleta. Poslednji na ledu pobeđuje.
+32. Pet tragova — svi traže istu reč od 5 slova, sa najviše 6 pokušaja
+    za 90 sekundi. Tražene reči nemaju kvačice ni dvoslove. Zeleno je
+    na mestu, žuto na drugom mestu, sivo nema više u reči. Prvi pokušaj
+    vredi 6 poena, svaki sledeći pogodak po jedan manje.
+33. Ubodi državu — pet rundi po 20 sekundi. Na telefonu raširi prste ili
+    koristi + i −, prevuci kartu i dodirni državu. Potvrdi oznaku za 10 poena.
+    Posle runde TV žutom bojom prikazuje traženu državu.
+34. Kaladont — svako ima tri poteza po 10 sekundi. Nastavi poslednja dva
+    slova, bez ponavljanja i bez završetka KA. Upisuj srpske reči od bar tri
+    slova, latinicom. Možeš i bez kvačica (đ = dj). Pogodak vredi poen.
+    Ako vreme istekne, sledeći igrač započinje novi lanac.
+35. Nebeski prolaz — levo i desno su staze za igrače. Dodirni ZAMAH
+    da poletiš. Za 40 sekundi prođi kroz što više otvora između kristala.
+    Sudar te nakratko zaustavlja, a igra se nastavlja.
+36. Zanimljiva geografija — 75 sekundi za odgovore na zajedničko slovo.
+    Piši latinicom, može i bez kvačica. Prazno polje vredi 0. Kategorije
+    bez primera za izvučeno slovo se preskaču. Igra proverava i poslednji
+    unos ako nisi pritisnuo Potvrdi. Za odgovore kojih nema u bazi glasa
+    većina ostalih ljudskih igrača, u roku od 30 sekundi. Botovi ne glasaju.
+    Jedinstven tačan odgovor donosi 10, ponovljen 5 poena.
+37. Pogodi boju — posle odbrojavanja ista boja se prikazuje jednu sekundu
+    na TV-u i telefonu. Za 10 sekundi podesi nijansu, zasićenje i svetlinu.
+38. Pogodi boju 2 — na slici nedostaje boja sivog dela. Pomeri klizače
+    i za 10 sekundi vrati boju po sećanju. TV zatim upoređuje sve slike.
+39. Koja godina? — na TV-u je arhivska fotografija. Na telefonu izaberi
+    godinu snimanja za 15 sekundi.
+40. Impostor 2 — 3–8 igrača, tri runde. Svi osim impostora tajno dobiju
+    istu reč. Svako jednom po 8 sekundi dopunjava isti crtež na telefonu.
+    Nema brisanja. Posle poslednjeg poteza imate 20 sekundi za glasanje.
+    Impostor je uhvaćen samo ako sam ima najviše glasova. Ako pobegne,
+    dobija 5 poena. Ostali dobijaju 2 za tačan glas i 2 ako je uhvaćen.
+
+U igrama 37–39 igraju se tri runde. Poslednja promena klizača se računa
+ako vreme istekne pre potvrde. Najbliži dobija onoliko poena koliko ima
+igrača, sledeći poen manje. Jednaka greška deli mesto. Bez odgovora 0.
 
 Poeni iz rundi određuju plasman u mini-igri. Za ukupnu tabelu važi isto
 bodovanje po mestu kao u drugim solo igrama, uključujući duplo finale.
 
 Igra koristi lokalni WebSocket server. Port 3212 je samo za računar,
 a 3213 je na privatnoj mrežnoj adresi koju Pokreni.cmd ispiše u prozoru.
-U slučaju prekida veze otvori isti tab. Kratko osvežavanje telefona
-crtača vraća crtež. Osvežavanje TV-a prekida trenutnu rundu.
+Kada server registruje zatvaranje veze telefona, mesto se oslobađa.
+Ponovnim ulaskom tokom igre čekaš sledeću igru. Osvežavanje TV-a
+prekida trenutnu rundu.
 
 U glavnom pregledaču čuva se istorija odigranih pitanja i reči. Zbirka ima
 500 pitanja i 500 pojmova, plus 20 skica za botove. Proba ima zasebnu
@@ -141,3 +204,36 @@ Za rad iz izvornog koda: Node.js 20 ili noviji, npm ci, npm test.
 npm start pokreće lokalni server, npm run lan igru za privatnu mrežu.
 Licence za Node, Baloo 2 i ws su uz njihove fajlove, a za biblioteke
 za QR kod u fascikli licenses.
+
+PODACI ZA REČI I GEOGRAFIJU
+
+Rečnik: Milutin Smiljanić, sr-Latn.dic za LibreOffice, MPL 2.0.
+https://github.com/LibreOffice/dictionaries/tree/master/sr
+Prilagođeni spisak public/reci.json je izvorni tekst pod MPL 2.0:
+uklonjene su oznake za promene oblika, duplikati, velika početna slova
+i pojedini unosi. Licenca: licenses/MPL-2.0.txt, https://mozilla.org/MPL/2.0/.
+Spisak ne obuhvata sve oblike reči i ne određuje njihovu etimologiju.
+
+Karta i međunarodni nazivi: Natural Earth, javni domen, naturalearthdata.com.
+Granice u razmeri 1:50m pojednostavljene su za prikaz u igri. Za ciljeve
+se biraju 148 država. Lokalizacija naziva država: Unicode CLDR preko Intl.
+Gradovi, naselja, reke i planinski vrhovi: Natural Earth i GeoNames.
+GeoNames (https://www.geonames.org/, RS.zip), CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/. Odabrani su nazivi po tipu
+i broju stanovnika, uklonjeni duplikati i dodati domaći primeri i varijante.
+Razlikovanje sela i gradova je približno. Baza nije potpun popis sveta.
+Igra ne šalje odgovore spoljnim servisima.
+
+FOTOGRAFIJE I ILUSTRACIJE
+
+Fotografije su smanjene za lokalni prikaz. Redom, moment0–moment7:
+1903, John T. Daniels, https://commons.wikimedia.org/wiki/File:First_flight2.jpg
+1936, Dorothea Lange, https://commons.wikimedia.org/wiki/File:Lange-MigrantMother02.jpg
+1945, US Department of Energy (obojeno), https://commons.wikimedia.org/wiki/File:Trinity_Detonation_T%26B.jpg
+1968, NASA / William Anders, https://images.nasa.gov/details/as08-14-2383
+1969, NASA / Neil Armstrong, https://images.nasa.gov/details/as11-40-5903
+1972, NASA / Apollo 17, https://images.nasa.gov/details/as17-148-22727
+2011, NASA, https://images.nasa.gov/details/sts135-s-161
+2021, NASA/JPL-Caltech, https://images.nasa.gov/details/PIA24428
+Maska za Doraemona izvedena je iz slike koju je korisnik priložio.
+Za javno objavljivanje te ilustracije proveriti prava korišćenja.

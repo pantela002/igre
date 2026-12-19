@@ -4,6 +4,8 @@ import {
 } from './paint-4vwk3EW5.js';
 import { drawing, pad } from './controls.js';
 import { challengePad } from './challenge-pad.js';
+import { partyPad } from './party-pad.js';
+import { visualPad } from './visual.js';
 
 const app = document.getElementById('app');
 const panel = document.getElementById('panel');
@@ -15,11 +17,15 @@ const prefs = { fixed: true, swap: false, vibrate: true, stick: 1, buttons: 1,
 const profile = testing ? { name: 'Ti', color: 1, avatar: 0 } :
   storage.get('local', 'vi_profile') ?? { name: '', color: 0, avatar: 0 };
 const seat = !testing && storage.get('session', 'vi_pad');
+const savedSeats = () => storage.get('local', 'vi_returns') ?? [];
+const savedSeat = (room, name) => savedSeats().find(item => item.code === room &&
+  (!name || item.name.toLowerCase() === name.toLowerCase()));
 const screenRoot = document.documentElement;
 const standardFull = document.fullscreenEnabled && screenRoot.requestFullscreen && document.exitFullscreen;
 const webkitFull = document.webkitFullscreenEnabled && screenRoot.webkitRequestFullscreen && document.webkitExitFullscreen;
 const fullscreen = !testing && (standardFull || webkitFull);
 let code = (params.get('s') ?? seat?.code ?? '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+if (!testing && seat?.code !== code) profile.name = savedSeat(code)?.name ?? profile.name;
 let id = seat?.code === code ? seat.id : newId();
 let socket, view, gen, events, paper, ping, popup, lastLatency = 0;
 
@@ -94,7 +100,7 @@ function join(error = '') {
     }
     profile.name = name;
     code = room.value.toUpperCase();
-    if (seat?.code !== code) id = newId();
+    id = savedSeat(code, name)?.id ?? newId(24);
     full();
     connect();
   };
@@ -166,10 +172,16 @@ function pageContent() {
   const title = `${view.emoji ? `<div class="emo">${esc(view.emoji)}</div>` : ''}
     <h1>${esc(view.title || '')}</h1>${view.sub ? `<p>${esc(view.sub)}</p>` : ''}`;
   switch (view.v) {
-    case 'clock':
-      return `<div class="team">${esc(view.team)}</div><h2>Tvoj deo: ${view.goal} s</h2>
-        <p>${view.running ? 'Broj u sebi, pa zaustavi.' : 'Pokreni kad budeš spreman.'}</p>
-        <button class="btn big ${view.running ? 'red' : ''}" data-do="clock">${view.running ? 'STOP' : 'START'}</button>`;
+    case 'clock': {
+      const status = view.done ? (view.missed ? '✕ STOP je istekao' : '✓ Izmereno') :
+        view.active ? (view.running ? (view.auto ? '▶ Automatski start' : '▶ Merenje') : 'Tvoj red') : 'Sačekaj svoj red';
+      return `<div class="team">${esc(view.team)}</div><h2>${esc(view.goal)}</h2>
+        <b class="clock-status">${status}</b>
+        ${view.current && !view.active ? `<p>Na redu: ${esc(view.current)}</p>` : ''}
+        ${view.current && !view.running ? `<div class="count-in">
+          <span>Automatski start · <b id="seconds">6</b> s</span><div><i id="clock-bar"></i></div></div>` : ''}
+        ${view.active ? `<button class="btn big ${view.running ? 'red' : ''}" data-do="clock">${view.running ? 'STOP' : 'START'}</button>` : ''}`;
+    }
     case 'lobby': return lobby();
     case 'wait': return title;
     case 'ready':
@@ -185,7 +197,6 @@ function pageContent() {
         <button class="btn" type="submit">Pošalji</button></form><div class="log" aria-live="polite"></div>`;
     case 'board':
       return `${title}${view.host ? `<button class="btn big" data-do="next" ${view.canNext || view.last ? '' : 'disabled'}>${view.last ? 'PODIJUM' : 'SLEDEĆA IGRA'} →</button>
-        <button class="btn alt" data-do="pause">${view.paused ? 'Nastavi' : 'Pauza'}</button>
         ${testing ? '' : '<button class="btn alt" data-do="main">U sobu</button>'}` : '<p>Čekamo kapitena…</p>'}
         ${testing ? '' : players()}`;
     case 'podium':
@@ -212,6 +223,8 @@ function render(message) {
   if (view.v === 'pad') pad(app, view, gen, prefs, send, () => lastLatency, events.signal, profile);
   else if (view.v === 'draw') paper = drawing(app, view, act, events.signal);
   else if (view.v === 'challenge') challengePad(app, view, act, events.signal);
+  else if (view.v === 'party') partyPad(app, view, act, events.signal);
+  else if (view.v === 'visual') visualPad(app, view, act, events.signal);
   else app.innerHTML = pageContent();
   app.scrollTop = scroll;
   if (testing) {
@@ -220,6 +233,7 @@ function render(message) {
   }
 }
 function leave(error = '') {
+  setPaused(false);
   events?.abort();
   if (socket?.ws?.readyState === WebSocket.OPEN) socket.send({ t: 'bye' });
   socket?.close();
@@ -245,8 +259,33 @@ function effect({ k, s }) {
 function hello() {
   send({ t: 'hello', b: build, ...profile, fresh: true });
 }
+function setPaused(value) {
+  if (app.inert === value) return;
+  app.inert = value;
+  document.body.classList.toggle('frozen', value);
+  if (value) {
+    panel.close();
+    window.dispatchEvent(new Event('gamepause'));
+  } else {
+    for (const button of app.querySelectorAll('.opt, [data-do="clock"]')) button.disabled = false;
+  }
+}
 function receive(msg) {
   switch (msg.t) {
+    case 'paused': setPaused(msg.value); break;
+    case 'partyTime': {
+      const clock = app.querySelector('[data-time]');
+      if (clock && gen === msg.gen) clock.textContent = msg.seconds;
+      break;
+    }
+    case 'clockBar': {
+      const bar = document.getElementById('clock-bar');
+      if (bar && gen === msg.gen) {
+        bar.style.transform = `scaleX(${msg.left})`;
+        document.getElementById('seconds').textContent = msg.seconds;
+      }
+      break;
+    }
     case 'who': hello(); break;
     case 'hold': notice('Čekamo glavni ekran…'); break;
     case 'welcome':
@@ -256,6 +295,8 @@ function receive(msg) {
       Object.assign(profile, { name: msg.name, avatar: msg.avatar, color: msg.color });
       if (!testing) {
         storage.set('local', 'vi_profile', profile);
+        const others = savedSeats().filter(item => item.code !== code || item.id !== id);
+        storage.set('local', 'vi_returns', [{ code, id, name: msg.name }, ...others].slice(0, 12));
         storage.set('session', 'vi_pad', { code, id });
         history.replaceState(null, '', `/play.html?s=${code}`);
       }
@@ -288,6 +329,7 @@ function receive(msg) {
       if (prefs.vibrate && navigator.userActivation?.hasBeenActive) navigator.vibrate?.(msg.ms);
       break;
     case 'full': leave('Soba je puna.'); break;
+    case 'taken': leave('Ime je zauzeto. Za povratak koristi isti telefon i pregledač ili izaberi drugo ime.'); break;
     case 'closed': leave('Soba je zatvorena.'); break;
     case 'kicked': leave('Uklonjen si iz sobe.'); break;
     case 'old':
@@ -347,7 +389,6 @@ document.addEventListener('click', event => {
     case 'ready':
     case 'start':
     case 'bot':
-    case 'pause':
     case 'reset':
     case 'main': act(data.do); break;
     case 'sound': act('set', { s: { sound: !view.settings.sound } }); break;
@@ -395,7 +436,7 @@ app.addEventListener('submit', event => {
   input.focus();
 });
 window.addEventListener('keydown', event => {
-  if (panel.open || event.repeat || event.target.matches('input,button')) return;
+  if (app.inert || panel.open || event.repeat || event.target.matches('input,button')) return;
   if (view?.v === 'choice' && /^[1-7]$/.test(event.key)) app.querySelector(`[data-choice="${Number(event.key) - 1}"]`)?.click();
   if (event.key === 'Enter' && view?.v === 'ready') act('ready');
   if (event.code === 'Space' && view?.v === 'clock') {

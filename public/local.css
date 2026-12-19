@@ -3,6 +3,30 @@ button { cursor: pointer }
 button:disabled { cursor: default; opacity: .55 }
 .screen { display: flex; align-items: stretch }
 #display { flex: 1; min-width: 0; min-height: 0; position: relative; overflow: hidden }
+#pause-game { position: absolute; bottom: 12px; right: 14px; z-index: 6; padding: 3px 15px; font-size: 24px; opacity: .85 }
+#pause-game:hover, #pause-game:focus-visible { opacity: 1 }
+#break { position: absolute; inset: 0; background: #140c31e6; display: grid; place-items: center; z-index: 10 }
+#break .card { display: grid; width: 870px; gap: 24px; padding: 32px 46px 44px; text-align: center }
+#break h2 { font-size: 68px }
+#break .btn { font-size: 36px }
+#break-note { font-size: 24px }
+#roster { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+#roster:empty, #break-note:empty { display: none }
+.remove-player, .slot .kick { font: inherit; font-size: 27px; color: white; text-shadow: 0 2px 3px var(--ink); border: 4px solid var(--ink); border-radius: 19px; padding: 6px }
+.slot { position: relative }
+.slot .kick { position: absolute; top: 6px; right: 6px; background: #241a45; line-height: 1; width: 46px; height: 46px }
+.slot .kick:hover, .remove-player:hover { outline: 4px solid #ff4757 }
+.phone.frozen::after { content: "Ⅱ  Pauza"; position: fixed; inset: 0; background: #211846ed; z-index: 80; display: grid; place-items: center; font-size: 44px; color: #ffdf75 }
+.count-in { text-align: center; width: min(95%, 420px); font-size: 17px }
+.count-in > div { margin-top: 7px; border: 3px solid var(--ink); background: var(--ink); border-radius: 20px; overflow: hidden }
+#clock-bar { display: block; height: 17px; background: #ffdf75; transform-origin: left; transition: transform .1s linear; border-radius: 20px }
+.clock-status { color: #fff; font-size: 21px; text-align: center }
+@media (orientation: landscape) and (max-height: 480px) {
+    .phone #app.clock { gap: 5px; padding-block: max(7px, env(safe-area-inset-top)) max(13px, env(safe-area-inset-bottom)) }
+    .phone #app.clock .btn.big { min-height: min(31dvh,120px); font-size: 38px }
+    .clock-status, .count-in { font-size: 16px }
+    #clock-bar { height: 10px }
+}
 .home .lab-link, .back-lobby { position: absolute; right: 24px; top: 22px; font-size: 24px }
 .back-lobby { top: auto; bottom: 24px }
 #ui:is(.lobby, .pick) { display: block; padding: 0 }
@@ -73,12 +97,48 @@ button:disabled { cursor: default; opacity: .55 }
 .phone button { touch-action: manipulation }
 .phone .btn { font-size: 19px; padding: 10px; line-height: 1.15; min-height: 44px }
 .phone #app { gap: 13px }
+.phone #app.visual { background: #2b224d; justify-content: safe center; gap: 9px; text-align: center }
+.visual h2 { color: #ffdc62; font-size: clamp(20px,5vmin,32px); line-height: 1.1 }
+.visual .swatch { flex: 1; min-height: 95px; width: min(100%,560px); border-radius: 24px; overflow: hidden }
+.visual canvas { width: 100%; height: 100%; object-fit: contain }
+.visual label { width: min(100%,480px); font-size: 16px; text-align: left }
+.phone #app.visual input[type=range] { display: block; width: 100%; margin: 5px 0; appearance: none; border: none; padding: 0; background: #afa0fa; height: 26px; border-radius: 18px; touch-action: none }
+.visual input::-webkit-slider-thumb { appearance: none; width: 32px; height: 38px; background: #fff7; border: 4px solid white; border-radius: 12px; box-shadow: 0 1px 6px #000a }
+.visual input::-moz-range-thumb { width: 26px; height: 30px; background: #fff7; border: 4px solid white; border-radius: 12px }
+.visual output { font-size: clamp(60px,20vmin,110px); color: #ffdc62 }
+.visual .confirm { width: min(100%,480px); background: #15876c }
+@media (orientation: landscape) and (max-height: 500px) {
+    .phone #app.visual:has(canvas) { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: repeat(5,auto); gap: 4px 12px }
+    .visual .swatch:has(canvas) { grid-column: 1; grid-row: 2/6; height: 100%; min-height: 0 }
+    .visual canvas { max-height: 65dvh }
+}
+.phone #app.party { background: linear-gradient(160deg,#453189,#181339); text-align: center; gap: 10px; justify-content: safe center }
+.party h2, .party strong { color: #ffdf65; font-size: clamp(22px,6vmin,34px); line-height: 1.1 }
+.party .btn.confirm { background: #17bf94; width: min(100%,440px) }
+.party .world { width: 100%; flex: 1; min-height: 145px; overflow: hidden; background: #166097; border-radius: 20px; border: 3px solid #90ddff }
+.world svg { width: 100%; height: 100%; touch-action: none; cursor: crosshair; display: block }
+.world path { fill: #a3e5ce; stroke: #183659; stroke-width: .8px; vector-effect: non-scaling-stroke }
+.world path.marked { fill: #ffce38; stroke: #fc5d38; stroke-width: 2px }
+.zoom { display: flex; gap: 14px }
+.zoom .btn { min-width: 58px }
+.letter-board { display: grid; width: min(85vw,43dvh,330px); grid-template-columns: repeat(5,1fr); gap: 5px }
+.letter-board b { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: #292354; border: 2px solid #ffffff44; font-size: clamp(17px,5.4vmin,35px); text-transform: uppercase }
+.letter-board .mark0 { background: #596077 }
+.letter-board .mark1 { background: #ffce42; color: #231a42 }
+.letter-board .mark2 { background: #0f9777 }
+.party form { display: grid; width: min(100%,480px); gap: 10px; margin-inline: auto }
+.party form label { display: grid; grid-template-columns: 30% 70%; align-items: center; text-align: left; font-size: 17px }
+.phone #app.party input { width: 100%; min-width: 0; height: 45px; padding: 4px 10px; font-size: 19px; border-radius: 13px; color: #211645; background: white; user-select: text }
+.party form label.vote { display: flex; gap: 12px; background: #ffffff18; padding: 8px; border-radius: 14px; overflow-wrap: anywhere }
+.phone #app.party input[type=checkbox] { width: 26px; height: 26px; flex: none; accent-color: #18c99a; appearance: auto }
+.party [role=alert] { color: #ffcf76 }
 .phone #app.challenge, .phone #app.clock {
     background: linear-gradient(#241a4520,#241a4580), conic-gradient(#ffffff14 25%, transparent 0 50%, #ffffff14 0 75%, transparent 0) 0 0/82px 82px;
     background-color: var(--tint);
     line-height: 1.18; text-shadow: 0 2px 0 var(--ink)
 }
 .phone #app.clock .btn { min-height: min(42dvh,270px); font-size: clamp(35px,10vmin,72px); border-radius: 40px }
+.phone #app.clock .clock-status { line-height: 1.1 }
 .phone #app.challenge h2, .phone #app.clock h2 { color: #ffdf75; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill }
 .phone #app.challenge .estimate > b, .matrix-task header b, .matrix-task output {
     border-radius: 24px; background: var(--ink); padding: 4px 14px; justify-self: center
@@ -95,12 +155,14 @@ button:disabled { cursor: default; opacity: .55 }
     content: ""; position: absolute; top: 21px; width: 18px; height: 18px;
     border-radius: 50%; pointer-events: none; background: #fff
 }
-.ruler::before { left: 9px }
-.ruler::after { right: 9px }
+.ruler::before { left: 25% }
+.ruler::after { right: 25% }
 .ruler:not(.right)::before, .ruler.right::after { background: #ffdb4d; box-shadow: 0 0 14px #ffdb4d }
 #app.challenge .ruler input {
     appearance: none; -webkit-appearance: none; border: 0; padding: 0; border-radius: 0; touch-action: none;
-    background: linear-gradient(white,white) center / calc(100% - 36px) 6px no-repeat
+    width: 100%; margin: 0;
+    background: linear-gradient(white,white) center / calc(50% - 18px) 7px no-repeat,
+        linear-gradient(#ffffff65,#ffffff65) center / calc(100% - 36px) 3px no-repeat
 }
 .ruler input::-webkit-slider-thumb {
     -webkit-appearance: none; width: 36px; height: 48px; border-radius: 13px;
@@ -284,16 +346,6 @@ button:disabled { cursor: default; opacity: .55 }
 }
 .phone #app.pad .pbtn.down { transform: translateY(5px); box-shadow: 0 2px #090722, inset 0 4px 10px #0003 }
 .phone #app.pad .pbtn.aim.down { transform: none }
-.phone #app.pad.turret.with-stick.with-actions {
-    grid-template: "head head" auto "stick action" minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr)
-}
-.phone #app.pad.turret .bs { flex-direction: column; gap: 10px }
-.phone #app.pad.turret .pbtn { flex: 0 0 clamp(48px,16dvh,112px); font-size: clamp(17px,5vmin,30px) }
-.sight { position: relative; flex: 1; min-height: 0; touch-action: none; border: 2px solid #ff9c90; border-radius: 30px; background: #602949 }
-.sight b { position: absolute; top: 3px; left: 0; width: 100%; font-size: 13px; text-align: center; pointer-events: none }
-.phone #app.pad .sight .knob { background: linear-gradient(#fff2a8,#ff8464); box-shadow: inset 0 -4px #cc4b47 }
-.phone #app.pad .sight .knob::after { border-color: #7a2949 }
-.phone #app.pad.turret .stick-label { flex-wrap: wrap; gap: 4px }
 .phone #app.racing .pbtn { flex-direction: column; gap: 3px; line-height: 1.05; text-shadow: none; font-family: "Baloo 2", system-ui, sans-serif }
 .phone #app.racing [data-pad="0"] { background: linear-gradient(160deg,#ffe580,#ffac32); color: #422309 }
 .phone #app.racing [data-pad="1"] { background: linear-gradient(160deg,#647bff,#3c4ad8); color: white }
@@ -318,7 +370,7 @@ button:disabled { cursor: default; opacity: .55 }
     .phone.swap #app.pad.with-stick.with-actions {
         grid-template: "head" auto "stick" minmax(0,1.65fr) "action" minmax(0,var(--right)) / minmax(0,1fr)
     }
-    .phone #app.pad.with-stick:not(.turret) .bs { flex-direction: row }
+    .phone #app.pad.with-stick .bs { flex-direction: row }
     .phone #app.racing .pad-head { flex-wrap: wrap; justify-content: space-between }
     .racing .pad-head .hud { order: 1; flex: 0 0 100% }
     .racing .player-tag { max-width: 60% }

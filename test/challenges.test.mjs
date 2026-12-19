@@ -32,9 +32,19 @@ function frames(g, n) {
   }
 }
 
-test('dot rounds cover both inclusive extremes, hide the count and accept one answer after exactly 2 seconds', () => {
+test('each of 191 equal probability intervals selects its own dot count', t => {
+  const random = t.mock.method(Math, 'random', () => .5);
+  for (let i = 0; i < 191; i++) {
+    random.mock.mockImplementationOnce(() => (i + .5) / 191);
+    assert.equal(game('dots').dots.length, 10 + i);
+  }
+});
+
+test('dot rounds cover both inclusive extremes, hide the count and accept one answer after exactly 2 seconds', t => {
+  const random = t.mock.method(Math, 'random');
   for (const target of [10, 200]) {
-    const g = game('dots', 3, list => target === 10 ? [...list].reverse() : [...list]);
+    random.mock.mockImplementationOnce(() => target === 10 ? 0 : .999999);
+    const g = game('dots');
     const [a, b, c] = g.ps;
     assert.equal(g.dots.length, target);
     frames(g, 119);
@@ -51,7 +61,7 @@ test('dot rounds cover both inclusive extremes, hide the count and accept one an
     frames(g, 1);
     assert.deepEqual([...g.sc.values()], [5, 2, 2]);
     frames(g, 240);
-    assert.notEqual(g.target, target);
+    assert.equal(g.round, 2);
     frames(g, 2 * (120 + 720 + 240));
     assert.equal(g.round, 3);
     assert(g.over);
@@ -64,25 +74,32 @@ test('split uses the named end, measures distance not speed, and ignores stale s
   const ends = new Set();
   for (let round = 1; round <= 3; round++) {
     ends.add(g.right);
-    const prompt = g.prompt.split(' ')[0];
-    const value = round === 2 ? Number(prompt[0]) * 200 : Math.round(parseFloat(prompt.replace(',', '.')) * 10);
+    const [, n, d, side] = g.prompt.match(/^(\d+)\/(\d+) od (leve|desne) strane$/);
+    assert.equal(side === 'desne', g.right);
+    const value = Math.round(1000 * n / d);
+    assert.equal(value > 1000, round === 3);
     const correct = g.right ? 1000 - value : value;
     const [a, b, c] = g.ps;
     g.act(a, { a: 'answer', round: round - 1, value: correct });
-    g.act(a, { a: 'answer', round, value: correct - 10 });
-    g.act(b, { a: 'answer', round, value: correct + 10 });
+    const offset = correct < 500 ? 10 : -10;
+    g.act(a, { a: 'answer', round, value: correct + 2 * offset });
+    g.act(b, { a: 'answer', round, value: correct + offset });
     g.act(c, { a: 'answer', round, value: correct });
     frames(g, 241);
   }
   assert(g.over);
   assert.equal(ends.size, 2);
-  assert.deepEqual([...g.sc.values()], [6, 6, 15]);
+  assert.deepEqual([...g.sc.values()], [3, 6, 15]);
 });
 
-test('memory requires 5, 7, 10 distinct squares on a blank phone grid', () => {
+test('memory counts down before each pattern and halves exposure in rounds four and five', () => {
   const g = game('pixels', 2);
-  for (const size of [5, 7, 10]) {
+  for (const size of [5, 7, 10, 7, 10]) {
     frames(g, 119);
+    assert.equal(g.phase, 'prepare');
+    frames(g, 1);
+    assert.equal(g.phase, 'watch');
+    frames(g, g.round <= 3 ? 119 : 59);
     assert.equal(g.phase, 'watch');
     frames(g, 1);
     const [a, b] = g.ps;
@@ -98,15 +115,23 @@ test('memory requires 5, 7, 10 distinct squares on a blank phone grid', () => {
     frames(g, 241);
   }
   assert(g.over);
-  assert.deepEqual([...g.sc.values()], [22, 19]);
+  assert.deepEqual([...g.sc.values()], [39, 34]);
 });
 
 test('each puzzle has a full solution; no skipping, crossing walls, wrapping rows or early finish', () => {
   for (let i = 0; i < 100; i++) {
-    const { puzzle, path } = makePuzzle(list => [...list].reverse());
+    const round = i % 3 + 1;
+    const { puzzle, path } = makePuzzle(list => [...list].reverse(), round);
     assert.equal(path.length, 25);
     assert.equal(new Set(path).size, 25);
-    assert.equal(new Set(puzzle.walls).size, 7);
+    let choices = 0;
+    for (let j = 1; j < path.length; j++) {
+      for (const cell of path.slice(j + 1)) {
+        if (validRoute([...path.slice(0, j), cell], puzzle)) choices++;
+      }
+    }
+    if (round === 3) assert(choices > 4);
+    else assert.equal(choices, round === 1 ? 1 : 4);
     assert(validRoute(path, puzzle));
     assert(!validRoute([...path, path[0]], puzzle));
     assert(!validRoute(path, { ...puzzle, walls: [edge(path[0], path[1])] }));
@@ -117,18 +142,27 @@ test('each puzzle has a full solution; no skipping, crossing walls, wrapping row
   assert(!validRoute([0, 6], { stops: [0, 24], walls: [] }));
 });
 
-test('route progress survives reconnect, and even a one-tick lead beats a later finish', () => {
+test('network ranks even same-tick finishes in arrival order and sums three rounds', () => {
   const g = game('network');
   const [a, b, c] = g.ps;
-  const submit = (p, value) => g.act(p, { a: 'route', round: 1, value });
+  const submit = (p, value) => g.act(p, { a: 'route', round: g.round, value });
   submit(c, g.solution.slice(0, 24));
   assert.equal(c.view.path.length, 24);
   assert.equal(c.view.puzzle.path, undefined);
   submit(a, g.solution);
-  frames(g, 1);
   submit(b, g.solution);
-  frames(g, 4499);
-  assert.deepEqual([...g.sc.values()], [26, 25, 23]);
+  frames(g, 4500);
+  assert.deepEqual([...g.sc.values()], [3, 2, 0]);
+  frames(g, 240);
+  for (const round of [2, 3]) {
+    assert.equal(g.round, round);
+    g.act(a, { a: 'route', round: round - 1, value: g.solution });
+    assert.equal(g.answers.size, 0);
+    for (const player of [c, b, a]) submit(player, g.solution);
+    frames(g, 241);
+  }
+  assert(g.over);
+  assert.deepEqual([...g.sc.values()], [5, 6, 6]);
 });
 
 test('only the closest player gets a ring and a new ring replaces it', () => {

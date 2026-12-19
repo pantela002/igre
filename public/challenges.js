@@ -42,7 +42,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       this.hideTimer = true;
       this.phase = 'before';
       this.round = 0;
-      this.rounds = game.id === 'network' ? 1 : 3;
+      this.rounds = game.id === 'pixels' ? 5 : 3;
       this.answers = new Map();
       this.paths = new Map();
     }
@@ -57,28 +57,32 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       this.phase = 'watch';
       const { id } = this.game;
       if (id === 'dots') {
-        this.counts ??= shuffle(Array.from({ length: 191 }, (_, i) => i + 10));
-        this.target = this.counts.pop();
-        // Separate moving cells keep all dots visible, including at the upper limit.
-        this.dots = shuffle(Array.from({ length: 200 }, (_, i) => i)).slice(0, this.target).map(i => ({
-          x: 135 + 70 * (i % 20) + integer(0, 10), y: 182 + 56 * Math.floor(i / 20) + integer(0, 8),
-          angle: Math.random() * Math.PI * 2, speed: integer(3, 6)
+        this.target = integer(10, 200);
+        this.dots = Array.from({ length: this.target }, () => ({
+          x: 85 + Math.random() * 1430, y: 120 + Math.random() * 570,
+          angle: Math.random() * Math.PI * 2, speed: 1 + Math.random() * 2
         }));
       } else if (id === 'pixels') {
-        this.pattern = shuffle(cells).slice(0, [5, 7, 10][this.round - 1]);
+        this.phase = 'prepare';
+        this.pattern = shuffle(cells).slice(0, [5, 7, 10, 7, 10][this.round - 1]);
       } else if (id === 'split') {
         this.right = this.round === 1 ? Math.random() < .5 : !this.right;
-        const fraction = this.round === 2;
-        const value = fraction ? integer(1, 4) * 200 : integer(1, 8) * 100 + (this.round === 1 ? 50 : integer(1, 9) * 10);
+        this.denominators ??= shuffle([3, 4, 5, 6, 7, 8, 9]);
+        const denominator = this.denominators.pop();
+        const numerator = this.round === 3 ? integer(denominator + 1, Math.floor(1.5 * denominator))
+          : integer(1, denominator - 1);
+        const value = Math.round(1000 * numerator / denominator);
         this.target = this.right ? 1000 - value : value;
-        this.prompt = `${fraction ? `${value / 200}/5` : percentage(value)} ${this.right ? 'zdesna' : 'sleva'}`;
+        this.prompt = `${numerator}/${denominator} od ${this.right ? 'desne' : 'leve'} strane`;
       } else {
-        const { puzzle, path } = makePuzzle(shuffle);
+        this.prompt = ['Laka', 'Srednja', 'Teška'][this.round - 1];
+        const { puzzle, path } = makePuzzle(shuffle, this.round);
         this.puzzle = puzzle;
         this.solution = path;
       }
       if (id === 'split' || id === 'network') return this.open();
-      for (const p of this.ps) p.setView({ v: 'wait', title: 'Gledaj TV!', emoji: this.game.emoji, sub: `Runda ${this.round}/3` });
+      this.watchSeconds = this.round > 3 ? 1 : 2;
+      for (const p of this.ps) p.setView({ v: 'wait', title: 'Gledaj TV!', emoji: this.game.emoji, sub: `Runda ${this.round}/${this.rounds}` });
     }
     open() {
       this.phase = 'answer';
@@ -86,7 +90,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       this.duration = { dots: 12, split: 14, pixels: 18, network: 75 }[this.game.id];
       this.bots = new Map();
       for (const p of this.ps) {
-        const view = { v: 'challenge', kind: this.game.id, round: this.round, prompt: this.prompt,
+        const view = { v: 'challenge', kind: this.game.id, round: this.round, rounds: this.rounds, prompt: this.prompt,
           size: this.pattern?.length, puzzle: this.puzzle, right: this.right };
         if (this.puzzle) {
           view.path = [this.puzzle.stops[0]];
@@ -106,8 +110,8 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
         this.paths.set(p, value);
         p.view.path = value;
         if (value.length !== 25) return;
-        error = this.frame;
-        label = `${(error / 60).toFixed(1)} s`;
+        error = this.answers.size;
+        label = `${error + 1}. mesto`;
       } else if (msg.a !== 'answer') {
         return;
       } else if (this.pattern) {
@@ -117,7 +121,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
         label = `${value.length - error}/${value.length}`;
       } else {
         const dots = this.game.id === 'dots';
-        if (!Number.isInteger(value) || value < (dots ? 10 : 0) || value > (dots ? 200 : 1000)) return;
+        if (!Number.isInteger(value) || value < (dots ? 10 : -500) || value > (dots ? 200 : 1500)) return;
         error = Math.abs(value - this.target);
         label = dots ? String(value) : percentage(this.right ? 1000 - value : value);
       }
@@ -130,7 +134,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       const elapsed = this.frame / 60;
       if (this.puzzle) {
         const size = 1 + Math.floor(24 * elapsed / seconds);
-        if (this.paths.get(p).length !== size) this.act(p, { a: 'route', round: 1, value: this.solution.slice(0, size) });
+        if (this.paths.get(p).length !== size) this.act(p, { a: 'route', round: this.round, value: this.solution.slice(0, size) });
         return;
       }
       if (elapsed < seconds) return;
@@ -141,7 +145,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
         value = shuffle(this.pattern).slice(misses).concat(shuffle(cells.filter(i => !this.pattern.includes(i))).slice(0, misses));
       } else if (id === 'dots') {
         value = clamp(Math.round(this.target * (1 + Math.random() * .5 - .25)), 10, 200);
-      } else value = clamp(this.target + integer(-95, 95), 0, 1000);
+      } else value = clamp(this.target + integer(-95, 95), -500, 1500);
       this.act(p, { a: 'answer', round: this.round, value });
     }
     reveal() {
@@ -152,13 +156,13 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
         const answer = this.answers.get(p);
         let gain = 0;
         if (this.puzzle) {
-          gain = answer ? 25 + results.filter(other => other.error > answer.error).length : this.paths.get(p).length - 1;
+          gain = answer ? this.ps.length - answer.error : 0;
         } else if (answer) {
           const better = results.filter(other => other.error < answer.error).length;
           gain = this.pattern ? this.pattern.length - answer.error : this.ps.length - better + (answer.error === 0 ? 2 : 0);
         }
         this.add(p, gain);
-        let sub = answer ? `Tvoj rezultat: ${answer.label}` : this.puzzle ? `${gain + 1}/25 polja` : 'Bez odgovora';
+        let sub = answer ? `Tvoj rezultat: ${answer.label}` : this.puzzle ? `${this.paths.get(p).length}/25 polja` : 'Bez odgovora';
         if (answer && this.game.id === 'dots') sub = `Tvoj broj: ${answer.label} · Tačno: ${this.target}`;
         if (answer && this.game.id === 'split') sub = `Tvoja oznaka: ${answer.label} · Cilj: ${percentage(this.right ? 1000 - this.target : this.target)}`;
         p.setView({ v: 'wait', title: `+${gain} · Ukupno ${this.sc.get(p)}`, emoji: this.game.emoji, sub });
@@ -168,8 +172,26 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
     update() {
       // The shared clock advances in exact 1/60 s steps, independently of rendering.
       this.frame++;
-      if (this.phase === 'watch') {
-        if (this.frame === 120) this.open();
+      if (this.phase === 'prepare' && this.frame === 120) {
+        this.frame = 0;
+        this.phase = 'watch';
+      } else if (this.phase === 'watch') {
+        if (this.game.id === 'dots') {
+          for (const dot of this.dots) {
+            dot.angle += (Math.random() - .5) * .42;
+            dot.x += Math.cos(dot.angle) * dot.speed;
+            dot.y += Math.sin(dot.angle) * dot.speed;
+            if (dot.x < 85 || dot.x > 1515) {
+              dot.x = 2 * clamp(dot.x, 85, 1515) - dot.x;
+              dot.angle = Math.PI - dot.angle;
+            }
+            if (dot.y < 120 || dot.y > 690) {
+              dot.y = 2 * clamp(dot.y, 120, 690) - dot.y;
+              dot.angle = -dot.angle;
+            }
+          }
+        }
+        if (this.frame === this.watchSeconds * 60) this.open();
       } else if (this.phase === 'answer') {
         for (const [p, seconds] of this.bots) if (!this.answers.has(p)) this.bot(p, seconds);
         if (this.frame >= this.duration * 60 || this.ps.every(p => this.answers.has(p) || !p.on)) this.reveal();
@@ -187,29 +209,34 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
       }[id];
       tiles(ctx, light, dark, 88);
       if (!this.round) return;
-      const seconds = (watch ? 2 : show ? 4 : this.duration) - this.frame / 60;
-      text(ctx, `${name}  ·  ${this.round}/${this.rounds}`, 800, 48, 47, gold);
+      const preparing = this.phase === 'prepare';
+      const seconds = (preparing ? 2 : watch ? this.watchSeconds : show ? 4 : this.duration) - this.frame / 60;
+      text(ctx, `${name}  ·  ${this.round}/${this.rounds}${this.puzzle ? ` · ${this.prompt}` : ''}`, 800, 48, 47, gold);
       box(ctx, 53, 99, 1494, 632, 36, '#241a4570');
       box(ctx, 53, 89, 1494, 632, 36, id === 'dots' && watch ? '#30255b' : '#fff8e5', 8, ink);
-      if (id === 'dots') {
+      if (preparing) {
+        text(ctx, 'Gledaj u ekran!', 800, 300, 82, ink, { w: 0 });
+        text(ctx, `${this.pattern.length} polja · ${this.watchSeconds} s`, 800, 405, 48, dark, { w: 0 });
+        box(ctx, 350, 490, 900, 40, 20, ink);
+        box(ctx, 355, 495, 890 * seconds / 2, 30, 15, gold);
+      } else if (id === 'dots') {
         if (watch) {
-          for (const dot of this.dots) {
-            const a = dot.angle + dot.speed * this.frame / 60;
-            circle(ctx, dot.x + 16 * Math.sin(a), dot.y + 12 * Math.cos(a), 10, mint);
-          }
+          for (const dot of this.dots) circle(ctx, dot.x, dot.y, 9, mint, 2, ink);
         } else {
           text(ctx, show ? `Tačno: ${this.target}` : 'Koliko je bilo tačkica?', 800, 355, 91, ink, { w: 0 });
           text(ctx, show ? 'Najmanja greška osvaja rundu' : 'Upiši broj na telefonu', 800, 480, 45, dark, { w: 0 });
         }
       } else if (id === 'split') {
         text(ctx, this.prompt, 800, 230, 80, gold);
-        box(ctx, 220, 397, 1160, 14, 7, ink);
-        for (const x of [220, 1380]) circle(ctx, x, 404, 23, (x === 1380) === this.right ? gold : '#fff', 5);
+        const position = value => 460 + value * .68;
+        box(ctx, 120, 401, 1360, 6, 3, '#241a4550');
+        box(ctx, 460, 397, 680, 14, 7, ink);
+        for (const x of [460, 1140]) circle(ctx, x, 404, 23, (x === 1140) === this.right ? gold : '#fff', 5);
         if (show) {
-          const x = 220 + this.target * 1.16;
+          const x = position(this.target);
           box(ctx, x - 6, 336, 12, 136, 4, '#147657');
           for (const [p, answer] of this.answers) {
-            circle(ctx, 220 + answer.value * 1.16, 352 + this.ps.indexOf(p) * 15, 12, p.col, 3, ink);
+            circle(ctx, position(answer.value), 352 + this.ps.indexOf(p) * 15, 12, p.col, 3, ink);
           }
         }
         text(ctx, show ? `Cilj: ${percentage(this.right ? 1000 - this.target : this.target)}` : 'Označi mesto na telefonu', 800, 573, 46, ink, { w: 0 });
@@ -227,7 +254,7 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
         const x = 50 + width * (i + .5);
         const answer = this.answers.get(p);
         const status = show ? `${answer?.label ?? '—'} · ${this.sc.get(p)} p` :
-          answer ? '✔' : this.puzzle ? `${this.paths.get(p).length}/25` : `${this.sc.get(p)} p`;
+          answer ? (this.puzzle ? answer.label : '✔') : this.puzzle ? `${this.paths.get(p).length}/25` : `${this.sc.get(p)} p`;
         box(ctx, x - 86, 755, 172, 134, 24, '#241a45af', 4, ink);
         avatar(ctx, x, 767, 26, p.col, p.avatar, { mood: answer ? 'happy' : 'ok', noShadow: true });
         text(ctx, p.name, x, 817, 26, '#fff', { max: 152 });
@@ -312,13 +339,13 @@ export function newGames(Base, { text, box, circle, avatar, shuffle, clamp, tile
 
   return [
     ['dots', 'Tačkice', '🫧', '#137e88', 'Izbroj pokretne tačkice za dve sekunde. Upiši broj od 10 do 200. Tri runde, najbliži dobija najviše poena.', 'Upiši procenu'],
-    ['split', 'Podeli liniju', '📏', '#4664be', 'Označi traženi deo linije od žutog kraja. U svakoj od tri runde pobeđuje najbliža procena.', 'Povuci oznaku'],
+    ['split', 'Podeli liniju', '📏', '#4664be', 'Meri od žutog kraja ka belom. Za razlomak veći od jedan nastavi preko belog kraja. Najbliža procena pobeđuje.', 'Povuci oznaku'],
     ['rings', 'Lov na krugove', '🟡', '#ba600e', 'Za 35 sekundi skupi što više zlatnih krugova. Svaki vredi jedan poen. Zalet se puni 2,5 sekunde.', 'Džojstik i zalet'],
-    ['pixels', 'Piksel pamćenje', '🟪', '#843ebe', 'Zapamti žuta polja za dve sekunde. Kad nestanu, ponovi ih na telefonu. Tri runde: 5, 7 i 10 polja.', 'Označi pa potvrdi'],
-    ['network', 'Signalna mreža', '🔗', '#087c68', 'Kreni od 1 i spoji brojeve redom do 6. Pređi svih 25 polja jednom, bez dijagonala i prelaska crvenih zidova. Najbrže rešenje pobeđuje.', 'Vuci ili dodiruj polja']
+    ['pixels', 'Piksel pamćenje', '🟪', '#843ebe', 'Kad se traka isprazni, zapamti žuta polja pa ih ponovi na telefonu. Pet rundi: prve tri gledaj 2 sekunde, poslednje dve samo 1.', 'Označi pa potvrdi'],
+    ['network', 'Signalna mreža', '🔗', '#087c68', 'Spoji 1–6 redom kroz svih 25 polja, bez ponavljanja, dijagonala i prelaska zidova. Tri sve teže runde. Prvi dobija najviše poena.', 'Vuci ili dodiruj polja']
   ].map(([id, name, emoji, color, desc, hint]) => {
     const game = { id, name, emoji, color, desc, min: 2, team: false, startOnPlay: id !== 'rings',
-      limit: id === 'rings' ? 35 : 85, keys: [['📱', hint]] };
+      limit: { rings: 35, network: 240, pixels: 130 }[id] ?? 85, keys: [['📱', hint]] };
     return { ...game, make: env => id === 'rings' ? new Collector(env) : new Challenge(env, game) };
   });
 }

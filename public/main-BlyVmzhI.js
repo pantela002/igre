@@ -2023,7 +2023,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             e.setView({
                 v: `pad`,
                 stick: !0,
-                turret: true,
+                stickLabel: 'VOZI I NIŠANI',
                 tint: e.col,
                 btns: [{
                     l: `PUCAJ 💥`,
@@ -2033,6 +2033,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
         this.begin()
     }
     setup() {
+        this.hideTimer = true;
+        this.roundLeft = 45;
         this.sh = [],
         this.walls = [],
         this.pw = [],
@@ -2108,8 +2110,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             e.x = Et + (n + .5) * A,
             e.y = Dt + (r + .5) * A,
             e.r = 25,
-            e.face = y(0, f),
-            e.turret = e.face
+            e.face = Math.atan2(455 - e.y, 800 - e.x),
+            e.p.hud('')
         }
         ),
         this.bg = x(e => {
@@ -2132,27 +2134,29 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
         return this.localWalls[row * 12 + col];
     }
     update(e) {
-        let n = this.between(e);
+        if (this.between(e)) return;
+        this.roundLeft -= e;
+        if (this.roundLeft <= 0) {
+            for (const tank of this.alive) this.add(tank.p, this.ps.length - 1);
+            this.msg = 'Vreme je isteklo!';
+            this.msgT = this.wait = 2;
+            return;
+        }
         for (let r of this.alive) {
             let i = Math.hypot(r.p.x, r.p.y);
             r.cd -= e;
             let a = 0;
-            if (i > .25) {
-                let t = Math.atan2(r.p.y, r.p.x);
-                r.face = pe(r.face, t, e * 3.4),
-                a = Math.max(0, Math.cos(t - r.face)) * i,
-                r.walk += e * 10
-            }
-            const aim = r.p.aim[0];
-            if (Math.hypot(aim.x, aim.y) > .1) r.turret = Math.atan2(aim.y, aim.x);
+            if (i > .08) r.face = Math.atan2(r.p.y, r.p.x);
+            a = Math.max(0, (i - .2) / .8);
+            r.walk += e * 10 * a;
             if (r.vx = Math.cos(r.face) * 190 * a,
             r.vy = Math.sin(r.face) * 190 * a,
             r.x += r.vx * e,
             r.y += r.vy * e,
             r.solid(this.wallsAt(r.x, r.y)),
-            r.p.pressed(0) && r.cd <= 0 && !n && this.sh.filter(e => e.o === r && e.k !== `p`).length < 4) {
+            r.p.pressed(0) && r.cd <= 0 && this.sh.filter(e => e.o === r && e.k !== `p`).length < 4) {
                 r.cd = .28;
-                let i = Math.cos(r.turret), a = Math.sin(r.turret)
+                let i = Math.cos(r.face), a = Math.sin(r.face)
                   , e = r.x + i * 34, n = r.y + a * 34;
                 this.wallsAt(e, n).some(r => t(e, n, r, 7)) && (e = r.x,
                 n = r.y);
@@ -2185,9 +2189,11 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             o != null && (o - e <= 0 ? this.shield.delete(r) : this.shield.set(r, o - e))
         }
         this.pw = this.pw.filter(e => e.x > 0),
-        n || (this.pwT -= e,
-        this.pwT <= 0 && (this.pwT = y(5, 8),
-        this.pw.length < 2 && this.spawnPow()));
+        this.pwT -= e;
+        if (this.pwT <= 0) {
+            this.pwT = y(5, 8);
+            if (this.pw.length < 2) this.spawnPow();
+        }
         for (let t of this.sh) {
             if (t.k === `r`) {
                 let n = this.alive.filter(e => e !== t.o).sort( (e, n) => h(e, t) - h(n, t))[0] || (t.t > .6 ? t.o : null);
@@ -2217,7 +2223,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
                 r.b++,
                 this.sfx(`bounce`))
             }
-            if (!n) {
+            if (r.t < 99) {
                 for (let e of this.alive)
                     if ((e !== r.o || r.b > 0 || r.t > (r.k === `r` ? .6 : .35)) && Math.hypot(e.x - r.x, e.y - r.y) < e.r + 5) {
                         if (r.k === `c` && this.burst(r),
@@ -2289,8 +2295,8 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
                     t.fillRect(-20 + n * 12 + a.walk % 1 * 5, e * 18 - 4, 4, 8)
             }
             n(t, -20, -17, 40, 34, 9, a.p.col, 4),
-            t.rotate(a.turret - a.face),
             n(t, 4, -6, 32, 12, 4, r(a.p.col, -.2), 4),
+            _(t, 44, 0, 4, `#fff`, 2),
             _(t, 0, 0, 13, r(a.p.col, .25), 4),
             t.restore(),
             e(t, a.p.name, a.x, a.y - 40, 19, `#fff`, {
@@ -2316,6 +2322,7 @@ var Ct = e => [...e].sort( (e, t) => e.y - t.y)
             n(t, -14, -6, 28, 12, 5, e.o.p.col, 3),
             _(t, 13, 0, 5, `#fff`, 2),
             t.restore()) : e.k === `c` ? _(t, e.x, e.y, 11, `#ffd93d`, 4) : _(t, e.x, e.y, e.k === `p` ? 5 : 7, e.o.p.col, 3);
+        e(t, `Runda ${this.round}/3  ·  ${Math.max(0, Math.ceil(this.roundLeft))} s`, 800, 863, 36, `#ffd93d`),
         this.strip(t, e => this.sc.get(e) || 0, e => !this.bs.find(t => t.p === e).alive),
         this.banner(t)
     }
@@ -3302,8 +3309,7 @@ var qt = 60
         let t = Bt;
         this.cat = v(Object.keys(t)),
         this.word = Ut(t[this.cat], e => `w` + e),
-        this.liar = this.lies.find(player => player.on) || v(e);
-        this.lies = this.lies.filter(player => player !== this.liar);
+        this.assignLiar();
         for (let e of this.ps)
             e.setView({
                 v: `wait`,
@@ -3311,6 +3317,10 @@ var qt = 60
                 sub: e === this.liar ? `Ne znaš reč. Kategorija: ${this.cat}. Uklopi se!` : `Kategorija: ${this.cat}. Opiši je, ali ne previše očigledno.`,
                 emoji: e === this.liar ? `🤥` : `🤫`
             })
+    }
+    assignLiar() {
+        this.liar = this.lies.find(player => player.on) || v(this.voters());
+        this.lies = this.lies.filter(player => player !== this.liar);
     }
     voters() {
         return this.ps.filter(e => e.on)
@@ -3347,15 +3357,7 @@ var qt = 60
                 this.pt = 20,
                 this.sfx(`go`));
             else if (this.phase === `talk`) {
-                this.phase = `vote`,
-                this.pt = 20;
-                for (let e of this.ps)
-                    e.setView({
-                        v: `choice`,
-                        q: `Ko laže?`,
-                        opts: this.ps.filter(t => t !== e).map(e => e.name)
-                    });
-                this.sfx(`go`)
+                this.vote('Ko laže?')
             } else if (this.phase === `vote`) {
                 this.phase = `res`,
                 this.pt = 6;
@@ -3378,6 +3380,13 @@ var qt = 60
             } else
                 this.next()
         }
+    }
+    vote(question) {
+        this.phase = 'vote';
+        this.pt = 20;
+        for (const p of this.ps)
+            p.setView({ v: 'choice', q: question, opts: this.ps.filter(other => other !== p).map(other => other.name) });
+        this.sfx('go');
     }
     draw(t) {
         Wt(t, this.t, `#c0396b`),
@@ -3412,10 +3421,136 @@ var qt = 60
     }
 }
 ;
+function replayInk(player, art) {
+    for (const op of art.ops) {
+        if (!op.pts) player.send({ t: 'ink', gen: player.gen, ...op });
+        else for (let i = 0; i < op.pts.length; i += 2000) {
+            player.send({ t: 'ink', gen: player.gen, c: op.c, w: op.w, extend: i > 0, pts: op.pts.slice(i, i + 2000) });
+        }
+    }
+}
+
+class DrawingImpostor extends Yt {
+    art = new me();
+    used = [];
+    next() {
+        if (this.n === this.rounds) {
+            this.over = true;
+            return;
+        }
+        this.n++;
+        this.assignLiar();
+        this.order = l(this.ps);
+        this.who = 0;
+        this.phase = 'see';
+        this.frames = 300;
+        this.art.clear();
+        this.votes.clear();
+        const practice = this.ps.some(p => p.bot);
+        const item = Ut(practice ? bank.sketches : bank.words, w => 'ink:' + w.id, this.used);
+        this.used.push(item);
+        this.word = practice ? item.id : item.word;
+        this.lines = item.lines;
+        for (const p of this.ps) this.wait(p, 'Tajno pogledaj svoju ulogu');
+    }
+    role(p) {
+        return p === this.liar ? 'TI SI IMPOSTOR' : this.word.toUpperCase();
+    }
+    wait(p, sub) {
+        p.setView({ v: 'wait', title: this.role(p), emoji: p === this.liar ? '🎭' : '🤫', sub });
+    }
+    turn() {
+        this.phase = 'pen';
+        this.frames = 480;
+        this.firstStroke = this.art.ops.length;
+        const player = this.order[this.who];
+        for (const p of this.ps) {
+            if (p !== player) this.wait(p, `${player.name} crta · gledaj TV`);
+            else {
+                p.setView({ v: 'draw', word: this.role(p), shared: true, k: this.n });
+                replayInk(p, this.art);
+                p.buzz(60);
+            }
+        }
+        if (player.bot) {
+            const lines = player === this.liar ? v(bank.sketches.filter(s => s.id !== this.word)).lines : this.lines;
+            const segments = lines.flatMap(line => {
+                const parts = [];
+                for (let i = 0; i + 3 < line.length; i += 2) parts.push(line.slice(i, i + 4));
+                return parts;
+            });
+            const start = Math.floor(segments.length * this.who / this.ps.length);
+            const end = Math.floor(segments.length * (this.who + 1) / this.ps.length);
+            this.parts = segments.slice(start, Math.max(start + 1, end));
+        }
+        this.sfx('tick');
+    }
+    act(p, msg) {
+        if (this.phase === 'vote') return super.act(p, msg);
+        if (this.phase !== 'pen' || this.order[this.who] !== p || msg.a !== 'draw') return;
+        const { pts, c, w } = msg;
+        if (!Array.isArray(pts) || pts.length < 2 || pts.length > 400 || pts.length % 2 ||
+            !pts.every((n, i) => Number.isFinite(n) && n >= 0 && n < (i % 2 ? 560 : 1000)) ||
+            !Number.isInteger(c) || !ge[c] || c === 1 || !Number.isInteger(w) || !ae[w]) return;
+        if (msg.n && this.art.ops.length - this.firstStroke < 480) this.art.stroke(c, w, pts);
+        else if (!msg.n && this.art.ops.length > this.firstStroke) this.art.extend(pts);
+    }
+    update(dt) {
+        if (this.phase === 'vote' || this.phase === 'res') return super.update(dt);
+        this.frames--;
+        if (this.phase === 'see') {
+            if (!this.frames) this.turn();
+            return;
+        }
+        const player = this.order[this.who];
+        if (player.bot) {
+            const count = Math.floor((480 - this.frames) * this.parts.length / 420);
+            for (let i = this.art.ops.length - this.firstStroke; i < Math.min(count, this.parts.length); i++)
+                this.art.stroke(0, 1, this.parts[i]);
+        } else if (this.frames && this.frames % 60 === 0) {
+            player.send({ t: 'partyTime', gen: player.gen, seconds: this.frames / 60 });
+        }
+        if (!this.frames) {
+            if (++this.who < this.order.length) this.turn();
+            else this.vote('Ko je impostor?');
+        }
+    }
+    draw(ctx) {
+        Wt(ctx, this.t, '#7348b6');
+        if (!this.n) return;
+        const result = this.phase === 'res', vote = this.phase === 'vote';
+        const current = this.phase === 'pen' && this.order[this.who];
+        const title = result ? `${this.caught ? 'Uhvaćen' : 'Pobegao'}: ${this.liar.name} · ${this.word.toUpperCase()}`
+            : vote ? 'Ko je impostor? Glasajte!' : current ? `${current.name} crta · ${this.who + 1}/${this.ps.length}` : 'Pogledaj svoj telefon!';
+        e(ctx, `${this.n}/3 · ${title}`, 720, 64, 52, '#ffd93d', { max: 1340 });
+        e(ctx, `${Math.ceil(vote || result ? this.pt : this.frames / 60)} s`, 1490, 64, 48);
+        n(ctx, 45, 140, 1100, 620, 24, '#fff', 7);
+        ctx.drawImage(this.art.cv, 55, 148, 1080, 605);
+        if (current) ve(ctx, 45, 795, 1100, 30, this.frames / 480, '#ffd93d');
+        this.order.forEach((p, i) => {
+            const y = 161 + i * 85;
+            const active = current === p || (result && this.liar === p);
+            n(ctx, 1180, y - 36, 380, 74, 22, active ? '#ffbf35' : '#241a45', 4);
+            g(ctx, 1225, y, 26, p.col, p.avatar, { noShadow: true });
+            e(ctx, p.name, 1270, y, 29, '#fff', { align: 'left', max: 195 });
+            const label = result ? `×${[...this.votes.values()].filter(t => t === p).length}`
+                : vote ? this.votes.has(p) ? '✓' : '…' : current === p ? '✎' : i < this.who ? '✓' : i + 1;
+            e(ctx, label, 1510, y, 32);
+        });
+    }
+}
+
 import { circuit, circuitCount, startingGrid, tangent } from './circuits.js';
 import { newGames } from './challenges.js';
 import { arenaGames } from './arenas.js';
-const gameArt = { text: e, box: n, circle: _, avatar: g, shuffle: l, clamp: u, tiles: _e, teams: C };
+import { partyGames } from './party.js';
+import { visualGames } from './visual.js';
+const [words, geography, atlas] = await Promise.all(['reci', 'geography', 'atlas'].map(async file => {
+    const response = await fetch(`/${file}.json`);
+    if (!response.ok) throw Error(`Greška pri učitavanju ${file}: ${response.status}`);
+    return response.json();
+}));
+const gameArt = { text: e, box: n, circle: _, avatar: g, shuffle: l, clamp: u, tiles: _e, teams: C, collide: xt };
 const $t = 9;
 var nn = class {
     constructor(e) {
@@ -3768,10 +3903,29 @@ var nn = class {
         }
     }
 }
-  , sn = [`🍕`, `🐸`, `🚀`, `🎃`, `🐔`, `🍉`, `👑`, `🦄`, `⚽`, `🌵`, `🍔`, `🐙`]
+  , sn = `🍕 🐸 🚀 🎃 🐔 🍉 👑 🦄 ⚽ 🌵 🍔 🐙
+          🥑 🍓 🍩 🌽 🍒 🍌 🍟 🍿 🍇 🥨 🥝 🧀
+          🐼 🦊 🐝 🐢 🐬 🐧 🦁 🐵 🐳 🦋 🐷 🦀
+          🚒 🚲 🚁 🛸 🚂 ⛵ 🎸 🎯 🎲 🎮 🎺 🏆
+          🌈 🔥 ⛄ 🌙 🌻 💎 🔑 🎈 🎁 🧲 ⏰ 👽`.split(/\s+/)
   , cn = [[`CRVENO`, `#ff4757`], [`PLAVO`, `#2e86ff`], [`ZELENO`, `#2ed573`], [`ŽUTO`, `#ffc312`], [`LJUBIČASTO`, `#9b59ff`], [`ROZE`, `#ff7ad9`]]
   , ln = [[`BANANA`, `BANENA`, `BANNANA`, `BENANA`, `BANANE`], [`KOBASICA`, `KOBISACA`, `KOBASIKA`, `KOBASICE`, `KOPASICA`], [`PALAČINKA`, `PALAČINKE`, `PALAMINKA`, `PALIČANKA`, `PALANČIKA`], [`TRAKTOR`, `FAKTOR`, `TRAKOTR`, `TRATKOR`, `REAKTOR`], [`ŠRAFCIGER`, `ŠRAFCINGER`, `ŠARFCIGER`, `ŠRAFCIGAR`, `SRAFCIGER`], [`PRESTOLONASLEDNIK`, `PRESTONASLEDNIK`, `PRESTOLONASLEDIK`, `PERSTOLONASLEDNIK`, `PRESTOLONASLENDIK`], [`NEUSTRAŠIV`, `NEUSTARŠIV`, `NEUSRTAŠIV`, `NEUSTRAŠAV`, `NEOSTRAŠIV`], [`KRASTAVAC`, `KRASTAVAĆ`, `KARSTAVAC`, `KRASTEVAC`, `KRASATVAC`], [`ĐUVEČ`, `DJUVEČ`, `ĐUVEĆ`, `ĐUBEČ`, `DUVEČ`], [`KOMPJUTER`, `KOMPUJTER`, `KOMJPUTER`, `KOMPJUTAR`, `KONPJUTER`], [`NILSKI KONJ`, `NILKSI KONJ`, `NILSKI KOJN`, `NISLKI KONJ`, `NILSKI KONI`], [`VEVERICA`, `VERVERICA`, `VEVRICA`, `VEVERIGA`, `VEREVICA`], [`MARMELADA`, `MARMALADA`, `MERMELADA`, `MARMELEDA`, `MRAMELADA`], [`HELIKOPTER`, `HELIKOTPER`, `HEIKOPTER`, `HELIKOPTAR`, `HELKIOPTER`], [`ŽIRAFA`, `ŽIRFAA`, `ŽARIFA`, `ZIRAFA`, `ŽIRAVA`], [`FRIŽIDER`, `FRIŽDER`, `FIRŽIDER`, `FRIŽIDAR`, `FRIZIDER`], [`ČOKOLADA`, `ČOKOALDA`, `ČOKOLEDA`, `COKOLADA`, `ČOKLOADA`], [`PROTIVPOŽARNI`, `PROTIPOŽARNI`, `PROTIVPOŽRANI`, `PROTIVOPOŽARNI`, `PORTIVPOŽARNI`], [`DINOSAURUS`, `DINOSARUS`, `DINOSAUROS`, `DIONSAURUS`, `DINASAURUS`], [`KIŠOBRAN`, `KIŠOBARN`, `KIŠOBRAM`, `KIŠBORAN`, `KISOBRAN`], [`PALATALIZACIJA`, `PALATIZACIJA`, `PALATALIZACJA`, `PALATALAZICIJA`, `PALTALIZACIJA`], [`ŠPAGETE`, `ŠPAGEDE`, `ŠAPGETE`, `ŠPEGATE`, `SPAGETE`]]
-  , un = class extends k {
+;
+for (const word of `PAPRIKA JAGODA LIMUNADA KROFNA KOKICE SENDVIČ BUREK ČEVAPČIĆ TULUMBA LUBENICA
+    KENGUR NOSOROG PINGVIN LEOPARD KROKODIL PAPAGAJ MEDVED DELFIN LEPTIR ZEBRA
+    STUDENJAK MENZAŠ KOLOKVIJUM SKRIPTA INDEKS PROFESOR BIBLIOTEKA FAKULTET ČITAONICA CIMERKA
+    SEMAFOR AUTOBUS TRAMVAJ BICIKL AUTOMOBIL AVION KAMION RASKRSNICA TROLEJBUS ROLERKOSTER
+    KOŠARKA ODBOJKA FUDBAL GOLMAN STADION ZVIŽDALJKA TRENER MARATON KLIZALJKE TERETANA
+    PLANINA ČARAPA SUNCOKRET RANAC JASTUK BATERIJA OGLEDALO TELEFON MERDEVINE TASTATURA`.split(/\s+/)) {
+    const variants = new Set();
+    for (let i = 1; i < word.length; i++) {
+        if (word[i] !== word[i - 1])
+            variants.add(word.slice(0, i - 1) + word[i] + word[i - 1] + word.slice(i + 1));
+        variants.add(word.slice(0, i) + word.slice(i + 1));
+    }
+    ln.push([word, ...variants]);
+}
+var un = class extends k {
     constructor(...e) {
         super(...e),
         b(this, `hideTimer`, !0),
@@ -3813,9 +3967,9 @@ var nn = class {
             this.kind = this.kinds.pop(),
             this.left = 2 + o(6),
             this.kind === `emoji`) {
-                let e = l(sn);
-                this.good = e[0],
-                this.fake = () => v(e.slice(1)),
+                this.good = Ut(sn, emoji => 'fastEmoji:' + emoji);
+                const others = l(sn.filter(emoji => emoji !== this.good));
+                this.fake = () => others.pop();
                 this.rule = `Pritisni kad vidiš ${this.good}`
             }
             if (this.kind === `color`) {
@@ -3847,7 +4001,7 @@ var nn = class {
                 this.rule = `Pritisni kad je račun TAČAN`
             }
             if (this.kind === `word`) {
-                let e = v(ln);
+                let e = Ut(ln, group => 'fastWord:' + group[0]);
                 this.good = e[0],
                 this.fake = () => v(e.slice(1)),
                 this.rule = `Pritisni kad piše tačno ${e[0]}`
@@ -6202,7 +6356,7 @@ var wn = 8, Tn = class extends k {
         this.teamScore(t)
     }
 }
-, Gn = `🕹️`, F = [...arenaGames(k, gameArt), ...newGames(k, gameArt), {
+, Gn = `🕹️`, F = [...visualGames(k, { ...gameArt, pick: Ut }), ...partyGames(k, { ...gameArt, pick: Ut }, { words, geography, atlas, familiar: bank.words.map(item => item.word) }), ...arenaGames(k, gameArt), ...newGames(k, gameArt), {
     id: `race`,
     name: `Formule`,
     emoji: `🏎️`,
@@ -6233,8 +6387,8 @@ var wn = 8, Tn = class extends k {
     min: 2,
     limit: 150,
     color: `#c9804a`,
-    desc: `Meci se odbijaju od zidova – mogu da pogode i tebe! Tri runde.`,
-    keys: [[Gn, `Vožnja levo`], [`🎯`, `Nišani desno`], [`💥`, `Pucaj samo na dodir`]],
+    desc: `Tenk puca u smeru vožnje. Pusti džojstik da staneš i zadržiš nišan. Pazi na odbijene metke! Tri runde po 45 sekundi.`,
+    keys: [[Gn, `Vozi i nišani`], [`💥`, `Dodir za hitac`]],
     make: e => new Ot(e)
 }, {
     id: `sumo`,
@@ -6318,6 +6472,18 @@ var wn = 8, Tn = class extends k {
     keys: [[`🤫`, `Pogledaj tajno`], [`🗳️`, `Glasaj`]],
     music: `tense`,
     make: e => new Yt(e)
+}, {
+    id: 'inkLiar',
+    name: 'Impostor 2',
+    emoji: '🕵️',
+    min: 3,
+    team: false,
+    color: '#7841bc',
+    startOnPlay: true,
+    limit: 300,
+    desc: 'Svi osim impostora znaju reč. Redom dopunite isti crtež, svako po 8 sekundi. Potom glasajte za impostora. Tri runde!',
+    keys: [['✏️', 'Dodaj mali deo'], ['🗳️', 'Glasaj']],
+    make: env => new DrawingImpostor(env)
 }, {
     id: `timer`,
     name: `Tajmer`,
@@ -6757,6 +6923,54 @@ var wn = 8, Tn = class extends k {
 const display = document.getElementById('display');
 const practice = document.getElementById('practice');
 const controller = document.getElementById('controller');
+const pauseButton = document.getElementById('pause-game');
+const breakPanel = document.getElementById('break');
+let paused = false;
+function roster() {
+    const list = document.getElementById('roster');
+    list.replaceChildren();
+    if (testing) return;
+    for (const player of B) {
+        const button = document.createElement('button');
+        button.className = 'remove-player';
+        button.style.backgroundColor = player.col;
+        button.textContent = `${player.id === V ? '👑 ' : ''}${player.name}  ✕`;
+        button.setAttribute('aria-label', `Izbaci ${player.name}`);
+        button.onclick = () => removePlayer(player, true);
+        list.append(button);
+    }
+}
+function pauseGame(value) {
+    if (value === paused || (value && !Rr() && L !== 'board')) return;
+    paused = value;
+    pauseButton.hidden = value || !(Rr() || L === 'board');
+    breakPanel.hidden = !value;
+    Qn.inert = value;
+    document.getElementById('retry').disabled = value;
+    document.getElementById('stop-game').textContent = testing ? 'Izbor igara' : 'Završi partiju';
+    if (paused) {
+        document.getElementById('break-note').textContent = '';
+        roster();
+        D.set(false);
+        document.getElementById('resume-game').focus();
+    } else {
+        D.set(H.sound);
+        si = performance.now();
+        ci = 0;
+        if (testing) controller.focus();
+    }
+    for (const player of B) {
+        player.zero();
+        player.send({ t: 'paused', value });
+    }
+}
+pauseButton.onclick = () => pauseGame(true);
+document.getElementById('resume-game').onclick = () => pauseGame(false);
+document.getElementById('stop-game').onclick = () => {
+    if (testing) return location.assign('/test');
+    pauseGame(false);
+    Z('lobby');
+};
 let testSize = 4;
 new Kn,
 new Kn,
@@ -6801,6 +7015,11 @@ function Dr(e) {
     Q(),
     Or()
 }
+const returning = new Map();
+const nameKey = name => name.normalize('NFC').toLowerCase();
+function nameTaken(name, id) {
+    return [...B, ...returning.values()].some(p => p.id !== id && nameKey(p.name) === nameKey(name));
+}
 function Or() {
     kr()
 }
@@ -6820,7 +7039,7 @@ function kr() {
         inMatch: e,
         fin: L === `podium`,
         mid: [`wheel`, `intro`, `count`, `play`, `pick`].includes(L),
-        players: B.filter(e => !e.bot).map(e => ({
+        players: [...B, ...returning.values()].filter(e => !e.bot).map(e => ({
             id: e.id,
             name: e.name,
             color: e.color,
@@ -6831,6 +7050,7 @@ function kr() {
     })
 }
 function Ar(e, t) {
+    if (ar && ar !== e) returning.clear();
     ar = e,
     or = t,
     z?.close(),
@@ -6859,6 +7079,7 @@ function Ar(e, t) {
     ,
     z.onmsg = Fr,
     z.oninput = (e, t) => {
+        if (paused) return;
         let n = B.find(t => t.id === e);
         n && (n.on || Mr(n, !0),
         n.packet(t))
@@ -6866,12 +7087,12 @@ function Ar(e, t) {
     ,
     z.onleave = e => {
         let t = B.find(t => t.id === e);
-        t && Mr(t, !1)
+        if (t) removePlayer(t);
     }
     ,
     z.onpeers = e => {
         for (let t of B)
-            t.bot || e.includes(t.id) || Mr(t, !1)
+            if (!t.bot && !e.includes(t.id)) removePlayer(t);
     }
     ,
     z.sock.open(),
@@ -6905,6 +7126,9 @@ function Fr(e, t) {
                 t: `hostold`
             }));
         let r = String(t.name || ``).replace(/\s+/g, ` `).trim().slice(0, 12) || `Igrač`;
+        const saved = returning.get(e);
+        if (saved) r = saved.name;
+        if ((!n || t.edit) && nameTaken(r, e)) return z.send(e, { t: 'taken' });
         if (n)
             L === `lobby` && t.edit && (n.name = r,
             n.color = Pr(u(t.color | 0, 0, de.length - 1), n),
@@ -6918,20 +7142,18 @@ function Fr(e, t) {
                     });
                 Lr(t)
             }
-            n = new Xn(e,r),
-            n.color = Pr(u(t.color | 0, 0, de.length - 1)),
-            n.avatar = fe(t.avatar),
+            n = saved ?? new Xn(e,r);
+            returning.delete(e);
+            n.color = Pr(saved?.color ?? u(t.color | 0, 0, de.length - 1)),
+            n.avatar = saved?.avatar ?? fe(t.avatar),
             B.push(n),
             Nr(n),
             D.play(`join`),
             Y(`Ušao: ${r}`)
         }
-        if (B.some(e => e !== n && e.name === n.name)) {
-            let e = 2
-              , t = n.name.slice(0, 10);
-            for (; B.some(r => r !== n && r.name === `${t} ${e}`); )
-                e++;
-            n.name = `${t} ${e}`
+        if (L === 'podium') {
+            _r = Kr();
+            gi();
         }
         t.fresh && n.newSession(),
         n.on = !0,
@@ -6957,21 +7179,16 @@ function Fr(e, t) {
         Q(),
         n.resend(),
         Or()
-        if (L === 'play' && W.id === 'draw' && n.view.v === 'draw') {
-            for (const op of G.art.ops) {
-                if (!op.pts) n.send({ t: 'ink', gen: n.gen, ...op });
-                else for (let i = 0; i < op.pts.length; i += 2000) {
-                    n.send({ t: 'ink', gen: n.gen, c: op.c, w: op.w, extend: i > 0, pts: op.pts.slice(i, i + 2000) });
-                }
-            }
-        }
+        n.send({ t: 'paused', value: paused });
+        if (paused) roster();
+        if (L === 'play' && n.view.v === 'draw' && G.art) replayInk(n, G.art);
         if (testing && L === 'lobby' && B.length === 1) {
             for (let i = 1; i < testSize; i++) Di();
             Vr();
         }
     } else
         n ? (n.on || Mr(n, !0),
-        t.t === `bye` ? Mr(n, !1) : t.t === `act` && zr(n, t)) : z.send(e, {
+        t.t === `bye` ? removePlayer(n) : t.t === `act` && zr(n, t)) : z.send(e, {
             t: `who`
         })
 }
@@ -6984,8 +7201,43 @@ function Lr(e) {
     B = B.filter(t => t !== e),
     V === e.id && (V = X().find(player => !player.bot)?.id || ``)
 }
+function removePlayer(player, kicked = false) {
+    if (!B.includes(player)) return;
+    if (kicked) player.send({ t: 'kicked' });
+    player.on = false;
+    player.zero();
+    Lr(player);
+    if (!testing && !kicked && !player.bot) {
+        player.view = null;
+        player.stat = player.lastHud = '';
+        returning.set(player.id, player);
+    }
+    hr.delete(player);
+    if (L === 'board' && gr.includes(player.name)) gr = 'Rezultati';
+    if (K.includes(player) && Rr() && L !== 'end') {
+        // The mini-games own fixed arrays of actors, teams and roles. Rebuild only
+        // this round rather than letting a removed character influence its outcome.
+        ur.pop();
+        if (X().length < W.min) {
+            if (paused) pauseGame(false);
+            Gr(`Za nastavak je potrebno ${W.min} igrača`);
+        } else {
+            Z('pick', W);
+            if (paused) document.getElementById('break-note').textContent = 'Ova igra kreće ispočetka. Dosadašnji poeni ostaju.';
+        }
+    } else {
+        if (L === 'podium') {
+            _r = Kr();
+            gi();
+        }
+        Q();
+        Or();
+    }
+    if (paused) roster();
+}
 var Rr = () => [`pick`, `wheel`, `intro`, `count`, `play`, `end`].includes(L);
 function zr(e, t) {
+    if (paused) return;
     let n = e.id === V;
     if ([`choice`, `text`, `draw`, `clear`, `undo`, `fill`, `answer`, `route`, `clock`].includes(t.a))
         L === `play` && G && K.includes(e) && t.gen === e.gen && Wr( () => G.act(e, t));
@@ -7017,12 +7269,7 @@ function zr(e, t) {
         if (t.a === `start` && L === `lobby` && X().length >= 2 && Vr(),
         t.a === `kick` && [`lobby`, `board`].includes(L)) {
             let n = B[t.i];
-            n && n !== e && n.name === t.n && (n.send({
-                t: `kicked`
-            }),
-            Lr(n),
-            Q(),
-            Or())
+            if (n && n !== e && n.name === t.n) removePlayer(n, true);
         }
         if (t.a === `crown` && [`lobby`, `board`].includes(L)) {
             let e = B[t.i];
@@ -7032,10 +7279,7 @@ function zr(e, t) {
         }
         t.a === `sound` && (H.sound = !H.sound,
         D.set(H.sound)),
-        L === `board` && (t.a === `next` && t.k === U && Br(),
-        t.a === `pause` && (dr = !dr,
-        R = dr ? R : 1,
-        Q())),
+        L === `board` && t.a === `next` && t.k === U && Br(),
         t.a === `reset` && [`board`, `podium`].includes(L) && (X().length >= 2 ? Vr() : Z(`lobby`)),
         t.a === `main` && [`board`, `podium`].includes(L) && Z(`lobby`)
     }
@@ -7064,7 +7308,7 @@ function Vr() {
         Z('lobby');
         return;
     }
-    for (let e of B)
+    for (let e of [...B, ...returning.values()])
         e.score = 0,
         e.stats = Yn();
     const count = Math.min(H.len, pool.length);
@@ -7082,18 +7326,21 @@ function Hr() {
     const preferred = choices.filter(game => game.team === lr[U]);
     return v(preferred.length ? preferred : choices);
 }
-function Z(e) {
+function Z(e, replay) {
+    if (paused && ['home', 'lobby', 'podium'].includes(e)) pauseGame(false);
+    pauseButton.hidden = paused || ['home', 'lobby', 'podium'].includes(e);
     if (L = e,
     R = 0,
     Qn.className = e,
     pr = 0,
     e === `lobby`) {
+        dr = false;
         G = null,
         K = [],
         lr = [],
         U = 0,
         q.clear();
-        for (let e of B)
+        for (let e of [...B, ...returning.values()])
             e.score = 0,
             e.team = 0;
         B = B.filter(e => e.on || e.awayT < 60),
@@ -7106,14 +7353,14 @@ function Z(e) {
             e.clearPresses();
         G = null,
         q.clear(),
-        W = Hr(),
+        W = replay ?? Hr(),
         ur.push(W.id),
         yr.add(W.id),
         wr().every(e => yr.has(e.id)) && yr.clear(),
         ti(),
         D.music(`menu`),
         Ur(`Biramo igru…`, `🎲`)
-        if (testing) {
+        if (testing || replay) {
             if (W.team) Jr();
             for (const player of K) player.ready = player.bot;
             return Z('intro');
@@ -7237,6 +7484,13 @@ function qr() {
             e.stats.last++;
         let o = r.filter(e => t.sc.get(e) === t.sc.get(r[0]));
         gr = i ? `Svi isto!` : `${o.map(e => e.name).join(` i `)} ${o.length > 1 ? `dele pobedu!` : `pobeđuje!`}`
+    }
+    for (const player of hr.keys()) {
+        if (!B.includes(player)) {
+            if (returning.has(player.id)) player.score += hr.get(player);
+            if (gr.includes(player.name)) gr = 'Rezultati';
+            hr.delete(player);
+        }
     }
     for (let[e,t] of hr)
         e.score += t;
@@ -7405,6 +7659,7 @@ function ti() {
 }
 var ni = 0;
 function ri(e) {
+    if (paused) return;
     R += e;
     let t = performance.now();
     if (ni += e,
@@ -7413,13 +7668,11 @@ function ri(e) {
         for (let e of B)
             e.rate()
     }
-    for (let n of B)
-        n.stale(t),
-        n.on && !n.bot && z && z.sock.ws?.readyState === 1 && !z.known.has(n.id) && n.idle(t) > 4e3 && Mr(n, !1),
-        n.bot && n.think(e, e => zr(n, e)),
-        n.on || (n.awayT += e,
-        L === `lobby` && n.awayT > 45 && (Lr(n),
-        Q()));
+    for (let n of B) {
+        n.stale(t);
+        if (n.bot) n.think(e, e => zr(n, e));
+        if (!n.on) n.awayT += e;
+    }
     let n = B.find(e => e.id === V);
     if ((!n || !n.on && n.awayT > 12 || n.bot && X().some(e => !e.bot)) && X().some(e => e.id !== V) && (V = X().find(e => !e.bot)?.id || X()[0].id,
     Q(),
@@ -7552,6 +7805,11 @@ let sampleAt = si, renders = 0, steps = 0;
 let fpsText = 'Merenje…';
 function ui(now) {
     requestAnimationFrame(ui);
+    if (paused) {
+        sampleAt = si = now;
+        renders = steps = 0;
+        return;
+    }
     // The TV clock never depends on phone packets or monitor refresh rate.
     ci += Math.min(.1, Math.max(0, now - si) / 1000);
     si = now;
@@ -7598,7 +7856,6 @@ function Q() {
             t.setView({
                 v: `board`,
                 host: n,
-                paused: dr,
                 title: i == null ? `Pauza između igara` : `+${i} poena`,
                 sub: `${r + 1}. mesto · ${t.score} ukupno`,
                 emoji: r === 0 ? `👑` : i == null ? `👀` : `⭐`,
@@ -7704,7 +7961,7 @@ function gi() {
             length: capacity
         }, (e, t) => {
             let n = B[t];
-            return n ? `<div class="slot" style="background:${n.col};opacity:${n.on ? 1 : .45}">${Sr(n, `happy`, 130)}<b>${n.id === V ? `👑 ` : ``}${be(n.name)}</b></div>` : `<div class="slot empty"><span>+</span><b>Skeniraj QR</b></div>`
+            return n ? `<div class="slot" style="background:${n.col};opacity:${n.on ? 1 : .45}">${Sr(n, `happy`, 130)}<b>${n.id === V ? `👑 ` : ``}${be(n.name)}</b><button class="kick" data-seat="${t}" aria-label="Izbaci ${be(n.name)}">✕</button></div>` : `<div class="slot empty"><span>+</span><b>Skeniraj QR</b></div>`
         }
         ).join(``)}</div>
     <div class="sets"><b>Broj igara</b>${lengths.map(len => `<button class="gsel" data-length="${len}" aria-pressed="${H.len === len}">${len}</button>`).join('')}
@@ -7716,6 +7973,10 @@ function gi() {
         document.getElementById(`gsel`).onclick = () => {
             _i = !0,
             gi()
+        }
+        for (const btn of Qn.querySelectorAll('[data-seat]')) {
+            const player = B[Number(btn.dataset.seat)];
+            btn.onclick = () => removePlayer(player, true);
         }
         for (const btn of Qn.querySelectorAll('[data-length]')) btn.onclick = () => {
             H.len = Number(btn.dataset.length);
@@ -7735,6 +7996,7 @@ function gi() {
             z.close();
             ar = V = '';
             B = [];
+            returning.clear();
             Z('home');
         };
     } else if (L === `pick`)
@@ -7838,11 +8100,23 @@ async function wi() {
 }
 function Ti() {
     D.unlock(),
-    D.set(H.sound),
+    D.set(!paused && H.sound),
     wi()
 }
+controller.addEventListener('load', () => {
+    if (!testing) return;
+    controller.contentWindow.addEventListener('keydown', event => {
+        if (event.code === 'KeyP' && !event.repeat && !event.ctrlKey && !event.altKey && !event.metaKey &&
+            !event.target.matches('input, textarea')) pauseGame(!paused);
+    });
+});
 addEventListener(`pointerdown`, Ti),
 addEventListener(`keydown`, e => {
+    if (e.code === 'KeyP' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        pauseGame(!paused);
+        return;
+    }
+    if (paused) return;
     Ti(),
     (e.key === `n` || e.key === `N`) && ji(),
     e.key !== `b` && e.key !== `B` || e.repeat || (e.shiftKey ? Oi() : Di()),
@@ -7873,14 +8147,13 @@ V = $.hostId,
 lr = $.plan,
 U = $.idx,
 ur = $.usedGames,
-B = $.players.map(e => {
+$.players.forEach(e => {
     let t = new Xn(e.id,e.name);
-    return t.color = e.color,
+    t.color = e.color,
     t.avatar = e.avatar,
     t.score = e.score,
     t.stats = e.stats,
-    Nr(t),
-    t
+    returning.set(t.id, t)
 }
 ),
 Ar($.code, $.key),
@@ -7893,7 +8166,7 @@ var Ei = [`Bot Ana`, `Bot Marko`, `Bot Mina`, `Bot Luka`, `Bot Sara`, `Bot Pera`
 function Di() {
     if (L !== 'lobby' || !ar || B.length >= capacity)
         return Y(`Nema sobe ili je soba puna`);
-    let e = Ei.find(e => !B.some(t => t.name === e)) || `Bot`
+    let e = Ei.find(e => !nameTaken(e)) || `Bot`
       , t = new Xn(`bot` + le(6),e);
     t.bot = !0,
     t.on = !0,

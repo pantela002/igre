@@ -4,7 +4,7 @@ import { escapeText as esc } from './paint-4vwk3EW5.js';
 export function challengePad(root, view, act, signal) {
   const { kind, round, prompt, size, puzzle } = view;
   const answer = value => act('answer', { round, value });
-  const title = puzzle ? 'Signalna mreža' : `Runda ${round} / 3`;
+  const title = `Runda ${round} / ${view.rounds}${puzzle ? ` · ${esc(prompt)}` : ''}`;
   const send = '<button class="btn confirm" type="submit">Potvrdi ✓</button>';
   if (kind === 'dots') {
     root.innerHTML = `<div class="estimate"><b>${title}</b><h2>Koliko tačkica?</h2>
@@ -20,9 +20,9 @@ export function challengePad(root, view, act, signal) {
   }
   if (kind === 'split') {
     root.innerHTML = `<div class="estimate"><b>${title}</b><h2>${esc(prompt)}</h2>
-      <p>Označi rastojanje od žutog kraja.</p>
+      <p>Meri od žutog kraja ka belom i dalje.</p>
       <form><div class="ruler ${view.right ? 'right' : ''}">
-        <input type="range" min="0" max="1000" value="500" aria-label="Položaj na liniji">
+        <input type="range" min="-500" max="1500" value="500" aria-label="Položaj na liniji i produžecima">
       </div>${send}</form></div>`;
     const slider = root.querySelector('input');
     slider.oninput = () => slider.parentElement.classList.add('moved');

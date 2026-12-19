@@ -1,0 +1,137 @@
+import { escapeText as esc } from './paint-4vwk3EW5.js';
+
+let atlas;
+async function mapPad(root, view, submit, signal) {
+  root.innerHTML = `<h2>${view.round}/5 · ${esc(view.name)}</h2>
+    <div class="world">Učitavanje karte…</div>
+    <small>Raširi prste za zum · prevuci kartu · tapni državu</small>
+    <div class="zoom"><button class="btn alt" data-zoom=".6">−</button>
+    <button class="btn alt" data-zoom="0">Ceo svet</button><button class="btn alt" data-zoom="1.7">+</button></div>
+    <button class="btn confirm" disabled>Potvrdi oznaku</button>`;
+  if (!atlas) {
+    const response = await fetch('/atlas.json');
+    if (!response.ok) throw Error(`Karta: ${response.status}`);
+    atlas = await response.json();
+  }
+  if (signal.aborted) return;
+  const world = root.querySelector('.world');
+  const confirm = root.querySelector('.confirm');
+  world.innerHTML = `<svg aria-label="Karta sveta" viewBox="0 0 3600 1800">${atlas.map(c =>
+    `<path data-id="${c.id}" d="${c.path}" fill-rule="evenodd"/>`).join('')}</svg>`;
+  const svg = world.firstElementChild;
+  let z = 1, x = 1800, y = 900, selected, dragged;
+  const pointers = new Map();
+  const unit = () => Math.min(svg.clientWidth / 3600, svg.clientHeight / 1800) * z;
+  function paint() {
+    x = Math.max(1800 / z, Math.min(3600 - 1800 / z, x));
+    y = Math.max(900 / z, Math.min(1800 - 900 / z, y));
+    svg.setAttribute('viewBox', `${x - 1800/z} ${y - 900/z} ${3600/z} ${1800/z}`);
+  }
+  function zoom(factor, dx = 0, dy = 0) {
+    const old = unit();
+    z = Math.max(1, Math.min(32, z * factor));
+    x += dx * (1 / old - 1 / unit());
+    y += dy * (1 / old - 1 / unit());
+    paint();
+  }
+  for (const b of root.querySelectorAll('[data-zoom]')) b.onclick = () => zoom(Number(b.dataset.zoom));
+  svg.onwheel = e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    zoom(e.deltaY < 0 ? 1.4 : .72, e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2);
+  };
+  svg.onpointerdown = e => {
+    if (!pointers.size) dragged = false;
+    else dragged = true;
+    pointers.set(e.pointerId, e);
+    svg.setPointerCapture(e.pointerId);
+  };
+  svg.onpointermove = e => {
+    const before = pointers.get(e.pointerId);
+    if (!before) return;
+    const dx = e.clientX - before.clientX, dy = e.clientY - before.clientY;
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    dragged = true;
+    const other = [...pointers.values()].find(p => p !== before);
+    if (other) {
+      const dist = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
+      const r = svg.getBoundingClientRect();
+      zoom(dist(e) / Math.max(dist(before), 1), other.clientX - r.left - r.width/2, other.clientY - r.top - r.height/2);
+    } else {
+      x -= dx / unit();
+      y -= dy / unit();
+      paint();
+    }
+    pointers.set(e.pointerId, e);
+  };
+  svg.onpointerup = e => {
+    pointers.delete(e.pointerId);
+    const path = document.elementFromPoint(e.clientX, e.clientY)?.closest('path[data-id]');
+    if (dragged || !path || !svg.contains(path)) return;
+    selected?.classList.remove('marked');
+    selected = path;
+    path.classList.add('marked');
+    confirm.disabled = false;
+  };
+  svg.onlostpointercapture = e => pointers.delete(e.pointerId);
+  confirm.onclick = () => submit(Number(selected.dataset.id));
+}
+
+export function partyPad(root, view, act, signal) {
+  const submit = (value, draft = false) => act('answer', { value, draft });
+  const button = '<button class="btn confirm" type="submit">Potvrdi ✓</button>';
+  if (view.kind === 'atlas') {
+    mapPad(root, view, submit, signal).catch(error => {
+      console.error(error);
+      if (!signal.aborted) root.textContent = 'Karta se nije učitala. Proveri vezu.';
+    });
+    return;
+  }
+  if (view.kind === 'geo') {
+    root.innerHTML = `<h2>Slovo ${esc(view.letter)} · <span data-time>75</span> s</h2>
+      <small>Može i bez kvačica. Odgovori se čuvaju dok pišeš.</small>
+      <form class="geo-list">${view.fields.map((name, i) => name ?
+        `<label>${esc(name)}<input name="${i}" maxlength="42" autocomplete="off" autocorrect="off" spellcheck="false"></label>` : '').join('')}
+      ${button}</form>`;
+    const form = root.querySelector('form');
+    const values = () => view.fields.map((name, i) => name ? form.elements.namedItem(String(i)).value : '');
+    form.oninput = () => submit(values(), true);
+    form.onsubmit = e => { e.preventDefault(); submit(values()); };
+    return;
+  }
+  if (view.kind === 'report') {
+    root.innerHTML = `<h2>Ukupno: ${view.total}</h2>${view.fields.map((field, i) => field ?
+      `<p>${esc(field)} · ${esc(view.row[i] || '—')} <b>+${view.points[i]}</b></p>` : '').join('')}`;
+    return;
+  }
+  if (view.kind === 'review') {
+    root.innerHTML = `<h2>Glasanje · <span data-time>30</span> s</h2><p>Van baze · označi samo tačne.</p>
+      <form class="geo-list">${view.items.map((item, i) => item ?
+        `<label class="vote"><input type="checkbox" value="${i}">${esc(item)}</label>` : '').join('')}${button}</form>`;
+    root.querySelector('form').onsubmit = e => {
+      e.preventDefault();
+      submit([...root.querySelectorAll(':checked')].map(el => Number(el.value)));
+    };
+    return;
+  }
+  const five = view.kind === 'five';
+  const rows = five ? Array.from({ length: 6 }, (_, i) => {
+    const row = view.rows[i];
+    return Array.from({ length: 5 }, (_, j) =>
+      `<b class="mark${row?.marks[j] ?? ''}">${esc(row?.word[j] || '')}</b>`).join('');
+  }).join('') : '';
+  root.innerHTML = five ? `<h2>Pet tragova</h2><div class="letter-board">${rows}</div>
+    <small>🟩 Na mestu · 🟨 Drugo mesto · ⬜ Nema ga</small>` :
+    `<h2>Kaladont · <span data-time>${view.seconds}</span> s</h2><p>${esc(view.previous)}</p>
+    <strong>${esc(view.prefix.toUpperCase()) || 'Slobodna reč'}…</strong><p>Bez završetka KA</p>`;
+  root.insertAdjacentHTML('beforeend', `<form class="word-form"><input required maxlength="${five ? 5 : 24}"
+    autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Reč"
+    placeholder="${five ? '5 slova' : 'Tvoja reč'}">${button}</form><p role="alert">${esc(view.error)}</p>`);
+  const input = root.querySelector('input');
+  root.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    submit(input.value);
+    input.select();
+  };
+  input.focus();
+}

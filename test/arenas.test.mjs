@@ -9,7 +9,7 @@ class Game {
     this.ts = [0, 0];
     this.sc = new Map(ps.map(p => [p, 0]));
     this.t = 0;
-    this.fx = { confetti() {} };
+    this.fx = { confetti() {}, ring() {} };
   }
   team(n) { return this.ps.filter(p => p.team === n); }
   pad() {}
@@ -20,9 +20,9 @@ function start(id, count = 4) {
   const ps = Array.from({ length: count }, (_, i) => ({
     team: i % 2, name: `Igrač ${i}`, on: true, x: 0, y: 0, aim: [{ x: 0, y: 0 }],
     pressed() { return this.tap; }, holding() { return this.hold; },
-    hud() {}, setView(view) { this.view = view; }, fx() {}, buzz() {}
+    hud() {}, setView(view) { this.view = view; }, send(msg) { this.last = msg; }, fx() {}, buzz() {}
   }));
-  const game = arenaGames(Game, { teams: ['red', 'blue'], shuffle: a => [...a], clamp: (n, a, b) => Math.max(a, Math.min(n, b)) })
+  const game = arenaGames(Game, { teams: ['red', 'blue'], collide() {}, shuffle: a => [...a], clamp: (n, a, b) => Math.max(a, Math.min(n, b)) })
     .find(g => g.id === id).make({ ps });
   game.start();
   return game;
@@ -34,6 +34,52 @@ function step(g, count = 1) {
     for (const p of g.ps) p.tap = false;
   }
 }
+
+test('ice rush locks a private choice, launches everyone together and awards the last survivor', () => {
+  const g = start('iceRush', 2);
+  const [a, b] = g.skaters;
+  Object.assign(a, { x: 1080, y: 475 });
+  Object.assign(b, { x: 700, y: 475 });
+  Object.assign(a.p, { x: 1, tap: true });
+  step(g);
+  a.p.x = -1;
+  step(g, 358);
+  assert.equal(g.phase, 'plan');
+  assert.equal(a.x, 1080);
+  assert.equal(b.p.view.v, 'pad');
+  b.p.y = .4;
+  step(g);
+  assert.equal(g.phase, 'reveal');
+  step(g, 48);
+  assert(a.x > 1080 && b.y > 475);
+  step(g, 30);
+  assert(g.over);
+  assert.equal(g.sc.get(b.p), 1);
+  assert.equal(g.sc.get(a.p), 0);
+});
+
+test('eight penguins have extra starting space without moving closer to the edge', () => {
+  const g = start('iceRush', 8);
+  assert(g.radius > start('iceRush', 4).radius);
+  assert(489 + g.radius + 4 <= 900);
+  for (const [i, s] of g.skaters.entries()) {
+    const next = g.skaters[(i + 1) % 8];
+    assert(Math.hypot(next.x - s.x, next.y - s.y) > 180);
+    assert(g.radius - Math.hypot(s.x - 800, s.y - 475) >= 150);
+  }
+});
+
+test('ice rush shrinks and resets choices even when everyone stays still', () => {
+  const g = start('iceRush');
+  const initial = g.radius;
+  for (const p of g.ps) p.tap = true;
+  step(g, 169);
+  assert.equal(g.turn, 2);
+  assert(Math.abs(initial - g.radius - 35) < .01);
+  assert(g.skaters.every(s => !s.locked && s.p.view.v === 'pad'));
+  step(g, 60 * 100);
+  assert(g.over);
+});
 
 test('all team splits can measure the same 3–15 s goal in whole seconds', () => {
   for (let n = 2; n <= 8; n++) {
@@ -72,21 +118,39 @@ test('relay accepts two taps per player in order, rotates the starter and ends a
   assert(g.over);
 });
 
-test('relay timeouts pass the turn and a 2:2 decider uses the shortest legal share', () => {
+test('relay shows a personal target and auto-starts instead of skipping an idle player', () => {
   const g = start('relay', 8);
   g.ts = [2, 2];
   g.next();
   assert.equal(g.lanes[0].goal, 1);
-  step(g, 360);
-  assert.equal(g.lanes[0].missed, 1);
-  assert.equal(g.lanes[0].active, g.lanes[0].players[1]);
+  const lane = g.lanes[0], first = lane.active;
+  step(g, 180);
+  for (const p of lane.players) {
+    assert.equal(p.view.goal, 'Izmeri 1 sekundu');
+    assert.equal(p.last.left, .5);
+  }
+  step(g, 180);
+  assert.equal(lane.missed, 0);
+  assert.equal(lane.active, first);
+  assert(first.view.auto && first.view.running);
+  g.act(first, { a: 'clock', running: false });
+  step(g, 60);
+  g.act(first, { a: 'clock', running: true });
+  assert.deepEqual(lane.times, [60]);
+  assert.equal(lane.active, lane.players[1]);
+  step(g, 720);
+  assert.equal(lane.missed, 1);
+  assert(lane.players[1].view.missed);
+  assert.equal(lane.active, lane.players[2]);
 });
 
 test('a blade in an occupied slot costs a throw but awards no point', () => {
   const g = start('blades', 8);
   const p = g.ps[0];
   p.tap = true;
-  step(g, 12);
+  step(g, 5);
+  assert.equal(g.sc.get(p), 0);
+  step(g);
   assert.equal(g.sc.get(p), 1);
   assert.equal(g.spots[0].left, 7);
   const s = g.spots[0];
@@ -108,10 +172,37 @@ test('arrows are released only on a shot and the last survivor wins', () => {
   assert.equal(g.shots.length, 0);
   a.p.hold = false;
   a.p.tap = true;
-  step(g, 10);
+  step(g, 15);
   assert(g.over);
   assert(!b.alive);
   assert(g.sc.get(a.p) > g.sc.get(b.p));
+});
+
+test('all yellow strips launch the archer without damage or repeated impulses on contact', () => {
+  for (const [x,y,dir] of [[12,230,1],[848,230,-1],[425,482,0],[318,568,0],[532,568,0]]) {
+    const g = start('arrows', 2);
+    const a = g.balls[0];
+    Object.assign(a, {x,y,vy:100});
+    step(g);
+    assert.equal(Math.sign(a.vx), dir);
+    assert(a.vy < -300 && !a.grounded);
+    const launch = a.vy;
+    step(g);
+    assert(a.vy > launch);
+    assert(a.alive && a.hp === 3 && !g.over);
+  }
+});
+
+test('normal jumps clear a high platform and horizontal movement stays below 180 units per second', () => {
+  const g = start('arrows', 2);
+  const a = g.balls[0];
+  Object.assign(a, { x: 245, y: 568, grounded: true });
+  a.p.y = -1;
+  step(g, 52);
+  assert(a.y < 410 && a.y > 380);
+  a.p.x = 1;
+  step(g, 40);
+  assert(a.vx > 140 && a.vx < 180);
 });
 
 test('Trivia has 500 unique prompts with four distinct answers', () => {

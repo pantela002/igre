@@ -23,7 +23,7 @@ export function validRoute(path, puzzle) {
   return true;
 }
 
-export function makePuzzle(shuffle) {
+export function makePuzzle(shuffle, round) {
   // Reversing a prefix at a neighbour of the first cell preserves a continuous full path.
   let path = cells.map(i => Math.floor(i / 5) % 2 ? i + 4 - 2 * (i % 5) : i);
   for (let i = 0; i < 60; i++) {
@@ -33,13 +33,20 @@ export function makePuzzle(shuffle) {
     if (Math.random() < .5) path.reverse();
   }
   const stops = [0, 4, 9, 14, 19, 24].map(i => path[i]);
-  const spare = [];
+  const branches = [], blocked = [];
   for (const cell of cells) {
     for (const other of [cell + 1, cell + 5]) {
       if (other < 25 && adjacent(cell, other) && Math.abs(path.indexOf(cell) - path.indexOf(other)) !== 1) {
-        spare.push(edge(cell, other));
+        const a = path.indexOf(cell), b = path.indexOf(other);
+        const prefix = path.slice(0, Math.min(a, b) + 1);
+        const alternate = path[Math.max(a, b)];
+        const legal = validRoute([...prefix, alternate], { stops, walls: [] });
+        (legal ? branches : blocked).push(edge(cell, other));
       }
     }
   }
-  return { path, puzzle: { stops, walls: shuffle(spare).slice(0, 7) } };
+  // Leave progressively more legal detours along the generated solution.
+  const open = [1, 4, 9][round - 1];
+  const walls = shuffle(branches).slice(open).concat(shuffle(blocked).slice(0, 2));
+  return { path, puzzle: { stops, walls } };
 }

@@ -17,6 +17,16 @@
     <div id="stage">
       <canvas id="cv" width="1600" height="900" aria-label="Glavni ekran igre"></canvas>
       <div id="ui"><noscript>Za igru je potreban JavaScript.</noscript></div>
+      <button id="pause-game" class="btn alt" hidden>Ⅱ Pauza · P</button>
+      <section id="break" hidden aria-label="Pauza">
+        <div class="card">
+          <h2>Pauza</h2>
+          <div id="roster"></div>
+          <p id="break-note"></p>
+          <button class="btn big" id="resume-game">▶ Nastavi</button>
+          <button class="btn alt" id="stop-game">Završi partiju</button>
+        </div>
+      </section>
       <div id="net" role="alert"></div>
     </div>
   </main>

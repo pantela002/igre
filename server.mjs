@@ -9,7 +9,7 @@ import { WebSocket, WebSocketServer } from 'ws';
 function assets() {
   const files = new Map();
   const types = {
-    js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
+    js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', jpg: 'image/jpeg', png: 'image/png',
     html: 'text/html; charset=utf-8', json: 'application/json', woff2: 'font/woff2'
   };
   function add(name, path) {
@@ -20,7 +20,9 @@ function assets() {
   }
   for (const file of ['index.html', 'play.html', 'main-BlyVmzhI.js', 'paint-4vwk3EW5.js',
     'paint-Np6RRdCZ.css', 'local.css', 'phone.js', 'controls.js', 'circuits.js', 'sr.json',
-    'challenges.js', 'challenge-pad.js', 'grid.js', 'arenas.js']) {
+    'challenges.js', 'challenge-pad.js', 'grid.js', 'arenas.js', 'party.js', 'party-pad.js',
+    'reci.json', 'atlas.json', 'geography.json', 'visual.js', 'toon-mask.png',
+    ...Array.from({ length: 8 }, (_, i) => `moment${i}.jpg`)]) {
     add(file, `./public/${file}`);
   }
   for (const lang of ['latin', 'latin-ext']) {
