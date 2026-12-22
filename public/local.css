@@ -95,6 +95,8 @@ button:disabled { cursor: default; opacity: .55 }
 }
 
 .phone { line-height: 1.2; height: 100dvh }
+/* No double-tap zoom anywhere on the phone; :where lets the pads keep touch-action: none. */
+:where(.phone, .phone *) { touch-action: manipulation }
 .phone button { touch-action: manipulation }
 .phone .btn { font-size: 19px; padding: 10px; line-height: 1.15; min-height: 44px }
 .phone #app { gap: 13px }

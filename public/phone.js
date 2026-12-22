@@ -29,6 +29,13 @@ if (!testing && seat?.code !== code) profile.name = savedSeat(code)?.name ?? pro
 let id = seat?.code === code ? seat.id : newId();
 let socket, view, gen, events, paper, ping, popup, lastLatency = 0;
 
+// iOS Safari ignores user-scalable=no, and a zoomed controller loses its buttons.
+const block = event => event.preventDefault();
+for (const name of ['gesturestart', 'gesturechange', 'dblclick']) document.addEventListener(name, block, { passive: false });
+document.addEventListener('touchmove', event => {
+  if (event.touches.length > 1) event.preventDefault();
+}, { passive: false });
+
 function notice(text) {
   net.textContent = text;
   net.classList.toggle('show', !!text);
