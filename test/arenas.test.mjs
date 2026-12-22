@@ -55,9 +55,26 @@ test('ice rush locks a private choice, launches everyone together and awards the
   step(g, 48);
   assert(a.x > 1080 && b.y > 475);
   step(g, 30);
-  assert(g.over);
+  assert.equal(g.phase, 'done');
   assert.equal(g.sc.get(b.p), 1);
   assert.equal(g.sc.get(a.p), 0);
+});
+
+test('ice rush plays three rounds with everyone back on the ice and adds up the points', () => {
+  const g = start('iceRush', 2);
+  const [a, b] = g.ps;
+  for (let round = 1; round <= 3; round++) {
+    assert.equal(g.round, round);
+    assert(!g.over);
+    assert(g.skaters.every(s => s.alive));
+    assert(g.ps.every(p => p.view.v === 'pad'));
+    g.skaters[1].x = 1300;
+    a.tap = b.tap = true;
+    step(g, 240);
+    assert.equal(g.sc.get(a), round);
+  }
+  assert(g.over);
+  assert.equal(g.sc.get(b), 0);
 });
 
 test('eight penguins have extra starting space without moving closer to the edge', () => {
@@ -79,7 +96,8 @@ test('ice rush shrinks and resets choices even when everyone stays still', () =>
   assert.equal(g.turn, 2);
   assert(Math.abs(initial - g.radius - 35) < .01);
   assert(g.skaters.every(s => !s.locked && s.p.view.v === 'pad'));
-  step(g, 60 * 100);
+  step(g, 60 * 360);
+  assert.equal(g.round, 3);
   assert(g.over);
 });
 

@@ -169,6 +169,12 @@ export function arenaGames(Base, art) {
   class IceRush extends Base {
     start() {
       this.hideTimer = true;
+      this.round = 0;
+      this.nextRound();
+    }
+    nextRound() {
+      this.round++;
+      this.result = '';
       this.radius = 385 + 5 * clamp(this.ps.length - 6, 0, 2);
       const startRadius = this.radius - 151;
       this.turn = 0;
@@ -201,6 +207,12 @@ export function arenaGames(Base, art) {
     }
     update(dt) {
       this.left--;
+      if (this.phase === 'done') {
+        if (this.left) return;
+        if (this.round === 3) this.over = true;
+        else this.nextRound();
+        return;
+      }
       const active = this.skaters.filter(s => s.alive);
       if (this.phase === 'plan') {
         for (const s of active) {
@@ -254,7 +266,8 @@ export function arenaGames(Base, art) {
       const survivors = active.filter(s => s.alive);
       for (const s of survivors) this.add(s.p, active.length - survivors.length);
       if (survivors.length <= 1) {
-        this.over = true;
+        this.phase = 'done';
+        this.left = 180;
         this.result = survivors.length ? `${survivors[0].p.name} pobeđuje!` : 'Istovremeno ispadanje!';
         this.sfx('good');
       } else if (!this.left) this.plan();
@@ -300,7 +313,7 @@ export function arenaGames(Base, art) {
       }
       const planning = this.phase === 'plan';
       box(ctx, 50, 350, 300, 210, 32, ink);
-      text(ctx, `Potez ${this.turn}`, 200, 397, 30, '#fff');
+      text(ctx, `Runda ${this.round}/3 · Potez ${this.turn}`, 200, 397, 30, '#fff', { max: 270 });
       text(ctx, this.result || (planning ? 'Izaberi zalet' : this.phase === 'reveal' ? 'Spremi se!' : 'Klizanje!'),
         200, 456, 38, gold, { max: 265 });
       if (planning) {
@@ -560,8 +573,8 @@ export function arenaGames(Base, art) {
   }
 
   return [
-    { id: 'iceRush', emoji: '🐧', name: 'Sumo na ledu 2', color: '#068fb5', limit: 110, team: false, min: 2, startOnPlay: true,
-      desc: 'Povuci dalje za jači zalet. Pusti prst da zadržiš smer, pa potvrdi. Posle 6 s svi kreću zajedno. Poslednji pingvin na ledu pobeđuje!',
+    { id: 'iceRush', emoji: '🐧', name: 'Sumo na ledu 2', color: '#068fb5', limit: 360, team: false, min: 2, startOnPlay: true,
+      desc: 'Povuci dalje za jači zalet. Pusti prst da zadržiš smer, pa potvrdi. Posle 6 s svi kreću zajedno. Tri runde, poeni se sabiraju. Poslednji pingvin na ledu dobija rundu!',
       keys: [['🕹️', 'Smer i snaga'], ['🔒', 'Potvrdi zalet']], make: env => new IceRush(env) },
     { id: 'blades', emoji: '🎯', name: 'Vrtlog sečiva', color: '#c34383', limit: 30, team: false, min: 2,
       desc: 'Baci osam noževa sa svog mesta u rotirajući disk. Pogodi prazninu između drški. Svaki uspešan pogodak vredi poen.',

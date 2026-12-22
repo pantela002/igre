@@ -151,7 +151,8 @@ CILJ I KOMANDE
 31. Sumo na ledu 2 — imaš 6 sekundi za tajni zalet. Povuci džojstik
     u željenom smeru; dalje od centra znači jače. Pusti i dodirni POTVRDI
     ili sačekaj istek vremena. Svi pingvini kreću zajedno. Svetli obod
-    nestaje posle svakog zaleta. Poslednji na ledu pobeđuje.
+    nestaje posle svakog zaleta. Poslednji na ledu dobija rundu. Igraju se
+    tri runde i poeni se sabiraju.
 32. Pet tragova — svi traže istu reč od 5 slova, sa najviše 6 pokušaja
     za 90 sekundi. Tražene reči nemaju kvačice ni dvoslove. Zeleno je
     na mestu, žuto na drugom mestu, sivo nema više u reči. Prvi pokušaj
