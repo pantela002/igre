@@ -6,7 +6,7 @@ Probaj.cmd ili Pokreni.cmd. Za izvorni kod prati uputstvo na kraju.
 PROBA NA JEDNOM RAČUNARU
 
 Otvori Probaj.cmd ili http://127.0.0.1:3212/test ako je proba već pokrenuta.
-Izaberi broj igrača (ti i botovi), pa jednu od 40 igara. Sa desne strane je
+Izaberi broj igrača (ti i botovi), pa jednu od 42 igre. Sa desne strane je
 kontroler. Pritisni SPREMAN/NA! i prati sliku na glavnom ekranu. Ponovi
 vraća istu igru na početak, a Izbor igara vraća katalog.
 
@@ -33,7 +33,7 @@ IGRA SA TELEFONIMA
    Dugme Samo na telefonu bira jednu konkretnu igru. Nema ponavljanja unutar
    partije; ako je izbor manji, igra se onoliko koliko je dostupno.
 5. U sobi ima mesta za 2–8 učesnika, uključujući botove. Ko laže? traži
-   najmanje tri. Timske igre raspoređuju ekipe točkom. U Posadi broda
+   najmanje tri, kao i Pola-pola. Timske igre raspoređuju ekipe točkom. U Posadi broda
    četvrti član ekipe, kopilot, preuzima turbo.
 6. Za pauzu na računaru klikni „Pauza“ ili pritisni P. Nastavi pomoću
    istog tastera ili dugmeta „Nastavi“. Telefoni ne mogu menjati pauzu.
@@ -189,6 +189,16 @@ CILJ I KOMANDE
     Nema brisanja. Posle poslednjeg poteza imate 20 sekundi za glasanje.
     Impostor je uhvaćen samo ako sam ima najviše glasova. Ako pobegne,
     dobija 5 poena. Ostali dobijaju 2 za tačan glas i 2 ako je uhvaćen.
+41. Ukleta kuća — do šest pitanja iz trivije. Ko od živih pogreši ide u sobu
+    iskušenja: otrovne čaše, tajna šifra, brza računica ili ukleti broj.
+    Ko ne preživi postaje duh: i dalje odgovara, truje čaše i proklinje
+    brojeve. Na kraju je bekstvo: tačan odgovor je korak ka izlazu, najbrži
+    ide dva. Duh koji prestigne živog otima mu telo. Samo živ može pobeći,
+    i taj pobeđuje.
+42. Pola-pola — 3–8 igrača. Jedan dopunjava dilemu („…, ali …“) ponuđenim
+    ili svojim nastavkom, ostali glasaju da li pristaju. Autor dobija više
+    poena što je podela ravnomernija: do 10, i još 3 za savršenu podelu.
+    Jednoglasno ne donosi ništa. Do četiri igrača svako je autor dvaput.
 
 U igrama 37–39 igraju se tri runde. Poslednja promena klizača se računa
 ako vreme istekne pre potvrde. Najbliži dobija onoliko poena koliko ima

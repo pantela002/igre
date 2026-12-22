@@ -21,7 +21,7 @@ function assets() {
   for (const file of ['index.html', 'play.html', 'main-BlyVmzhI.js', 'paint-4vwk3EW5.js',
     'paint-Np6RRdCZ.css', 'local.css', 'phone.js', 'controls.js', 'circuits.js', 'sr.json',
     'challenges.js', 'challenge-pad.js', 'grid.js', 'arenas.js', 'party.js', 'party-pad.js',
-    'reci.json', 'atlas.json', 'geography.json', 'visual.js', 'toon-mask.png',
+    'reci.json', 'atlas.json', 'geography.json', 'visual.js', 'lounge.js', 'toon-mask.png',
     ...Array.from({ length: 8 }, (_, i) => `moment${i}.jpg`)]) {
     add(file, `./public/${file}`);
   }

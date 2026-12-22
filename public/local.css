@@ -456,3 +456,10 @@ button:disabled { cursor: default; opacity: .55 }
     .player-tag, .pad-head .stat { padding-inline: 6px; font-size: 12px }
     .phone #app.pad .pbtn { font-size: 16px }
 }
+/* Ukleta kuća and Pola-pola controllers. Long lists scroll instead of clipping. */
+.phone #app.party:is(.task-pick,.task-author) { justify-content: safe center; overflow-y: auto }
+.party h2.prompt { font-size: clamp(19px,4.8vmin,28px); overflow-wrap: anywhere }
+.party .picks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; width: min(100%,480px); margin-inline: auto }
+.party .picks.one { grid-template-columns: 1fr }
+.party .picks .btn { min-width: 0; min-height: clamp(52px,11dvh,110px); padding: 8px; font-size: clamp(15px,4.2vmin,22px); line-height: 1.1; overflow-wrap: anywhere }
+.party .picks.one .btn { min-height: 48px }

@@ -154,6 +154,37 @@ export function partyPad(root, view, act, signal) {
     };
     return;
   }
+  if (view.kind === 'pick') {
+    root.innerHTML = `<span><b data-time>${view.seconds}</b> s</span><h2 class="prompt">${esc(view.title)}</h2>
+      <p>${esc(view.note)}</p><div class="picks">${view.options.map((label, i) =>
+        `<button class="btn opt o${i % 5}" data-pick="${i}">${esc(label)}</button>`).join('')}</div>`;
+    for (const choice of root.querySelectorAll('[data-pick]')) choice.onclick = () => submit(Number(choice.dataset.pick));
+    return;
+  }
+  if (view.kind === 'entry') {
+    root.innerHTML = `<span><b data-time>${view.seconds}</b> s</span><h2>${esc(view.title)}</h2><p>${esc(view.note)}</p>
+      <form class="word-form"><input required maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Broj">${button}</form>`;
+    const input = root.querySelector('input');
+    root.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      submit(input.value);
+    };
+    input.focus();
+    return;
+  }
+  if (view.kind === 'author') {
+    root.innerHTML = `<span><b data-time>${view.seconds}</b> s</span><h2 class="prompt">${esc(view.title)}, ali…</h2>
+      <p>Izaberi nastavak ili smisli svoj. Cilj je da se ekipa podeli!</p>
+      <div class="picks one">${view.options.map((label, i) =>
+        `<button class="btn opt o${i % 5}" data-pick="${i}">${esc(label)}</button>`).join('')}</div>
+      <form class="word-form"><input required minlength="3" maxlength="90" autocomplete="off" aria-label="Tvoj nastavak" placeholder="Tvoj nastavak">${button}</form>`;
+    for (const choice of root.querySelectorAll('[data-pick]')) choice.onclick = () => submit(view.options[Number(choice.dataset.pick)]);
+    root.querySelector('form').onsubmit = event => {
+      event.preventDefault();
+      submit(root.querySelector('input').value);
+    };
+    return;
+  }
   if (view.kind === 'report') {
     root.innerHTML = `<h2>Ukupno: ${view.total}</h2>${view.fields.map((field, i) => field ?
       `<p>${esc(field)} · ${esc(view.row[i] || '—')} <b>+${view.points[i]}</b></p>` : '').join('')}`;

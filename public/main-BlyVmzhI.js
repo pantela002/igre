@@ -3545,6 +3545,7 @@ import { newGames } from './challenges.js';
 import { arenaGames } from './arenas.js';
 import { partyGames } from './party.js';
 import { visualGames } from './visual.js';
+import { loungeGames } from './lounge.js';
 const [words, geography, atlas] = await Promise.all(['reci', 'geography', 'atlas'].map(async file => {
     const response = await fetch(`/${file}.json`);
     if (!response.ok) throw Error(`Greška pri učitavanju ${file}: ${response.status}`);
@@ -6356,7 +6357,7 @@ var wn = 8, Tn = class extends k {
         this.teamScore(t)
     }
 }
-, Gn = `🕹️`, F = [...visualGames(k, { ...gameArt, pick: Ut }), ...partyGames(k, { ...gameArt, pick: Ut }, { words, geography, atlas, familiar: bank.words.map(item => item.word) }), ...arenaGames(k, gameArt), ...newGames(k, gameArt), {
+, Gn = `🕹️`, F = [...visualGames(k, { ...gameArt, pick: Ut }), ...partyGames(k, { ...gameArt, pick: Ut }, { words, geography, atlas, familiar: bank.words.map(item => item.word) }), ...loungeGames(k, { ...gameArt, pick: Ut }, { questions: bank.questions }), ...arenaGames(k, gameArt), ...newGames(k, gameArt), {
     id: `race`,
     name: `Formule`,
     emoji: `🏎️`,
